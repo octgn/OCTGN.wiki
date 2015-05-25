@@ -199,9 +199,9 @@ The `<card>` tag defines the appearance and content fields of the game cards. Th
 
 ### `<property>`
 
-Each custom card property used in the set definitions require a `<property>` tag to define them.  The following attributes
+Each custom card property used in the set definitions require a `<property>` tag to define them.  The following attributes, which contain information like _cost to play_, _rules_, _rarity_, or anything else the game needs, are defined by tags.
 
-which contain information like cost to play, rules, rarity, or anything else the game needs are defined by tags. A field "name" is always implicitly defined by OCTGN. The following attributes are used:
+IMPORTANT: These property names are reserved in OCTGN for specific usage, and cannot be used as a custom property name: **name**, **set**, **id**, **size**.
 
 | Attribute | Description | Accepted Values
 | --- | --- | ---
