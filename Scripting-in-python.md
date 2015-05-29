@@ -8,7 +8,7 @@ It is possible to directly interact with game elements from scripts written in P
 
 # Limitations
 
-Such scripts execute in a secure sandboxed environnement. Because of that it's impossible to access any resource such as a file on disk or the network. The only thing allowed is drive OCTGN's behavior.
+Such scripts execute in a secure sand-box environment. Because of that it's impossible to access any resource such as a file on disk or the network. The only thing allowed is for the scripts written to drive OCTGN's behavior.
 
 # About Python
 
@@ -20,8 +20,11 @@ Please note that the version of Python embedded inside OCTGN is mostly 2.7 with 
 
 # Known Problems
 
-* As of OCTGN 0.9, because of the security sandbox, many errors can't be passed from the Python environment to OCTGN's main program. This has no impact on correct programs but sometimes makes debugging Python code painful.
-* As of OCTGN 0.9, the Python scripts do not enforce controlship on the object they manipulate. It is not safe to change the state of cards or groups you don't control, even though the script would let you do that.
+* As of OCTGN 0.9, because of the security of its sandbox environment, many errors can't be passed from the Python environment to OCTGN's main program. This has no impact on correct programs but sometimes makes debugging Python code painful.
+* As of OCTGN 0.9, the Python scripts do not enforce controller-ship on the object that they manipulate. It is not safe to change the state of cards or groups you don't control, even though the script would let you do that.
 
-The only functions that are safe to use on elements you don't control are target, highlight, counters and markers manipulations. Of course you can read the state of any element.
-So be very careful to always filter the cards you touch. DO NOT use (c for c in table); DO use (c for c in table if c.controller == me).
+The only functions that are safe to use on elements you don't control are target, highlight, as well as counter and marker manipulations. Of course you can still read the state of any element.
+
+So be very careful to always filter the cards you touch. Always write code which will catch such errors / mishaps as below.
+
+DO NOT use (c for c in table); DO use (c for c in table if c.controller == me).
