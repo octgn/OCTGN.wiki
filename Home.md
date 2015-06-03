@@ -21,7 +21,7 @@ This is the OCTGN project wiki.  This wiki is mainly community-driven, so please
 * [[Game Developer's Guide to the new 3.1.X.X update]]
 * [[Game definition]] ([[o8g]])
  * [[definition.xml]]
- * [[Scripting in Python]] ([[Octgn python api reference]])
+ * [[Scripting in Python]] ([3.1.0.1 API Reference](OCTGN-Python-3.1.0.1-API-Reference))
   * [Live python Api File](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn/Scripting/Versions/3.1.0.1.py)
   * [Test python Api File](https://github.com/octgn/OCTGN/blob/test/octgnFX/Octgn/Scripting/Versions/3.1.0.1.py)
 * [[Card package]] ([[o8c]])
