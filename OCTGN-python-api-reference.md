@@ -1219,7 +1219,7 @@ print alternate
 ```
 
 <a name="cardsize" />
-## card.size
+## card.size()
 
 Returns the **STRING** identifier name assigned to the card's custom size.  If the card is using the default card size, it returns "default".
 
