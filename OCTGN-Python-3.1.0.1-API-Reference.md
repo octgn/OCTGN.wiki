@@ -1,4 +1,4 @@
-This documents the Python API to be used in OCTGN's scripting engine.  There are multiple versions of the API which affect compatibility of certain functions, changes to these API calls will be described in their sections.
+This document outlines the Python API version **3.1.0.1** used by OCTGN's scripting engine.  Previous API versions are no longer documented or officially supported by OCTGN.
 
  **CONTENTS:** ||
 -------- | --- |
@@ -1657,8 +1657,6 @@ This event triggers when the table is initially loaded, as well as during a game
 <a name="onplayerconnect" />
 ## OnPlayerConnect
 
-**IN VERSIONS 3.1.0.1 AND UP**
-
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | player | [Player object](#playerClass) | The player that reconnected to the game. |
@@ -1669,8 +1667,6 @@ This event triggers when a player successfully reconnects to the game.
 
 <a name="onplayerleavegame" />
 ## OnPlayerLeaveGame
-
-**IN VERSIONS 3.1.0.1 AND UP**
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
