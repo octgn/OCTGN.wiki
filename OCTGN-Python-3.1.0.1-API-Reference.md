@@ -13,9 +13,6 @@ This document outlines the Python API version **3.1.0.1** used by OCTGN's script
 
 **CHANGES MADE TO API FUNCTIONS**
 
-* 2015-01-19 askCard accepts lists of cards
-* 2015-01-19 added askString, card.size
-
 ----------
 
 <a name="globalClass"/>
