@@ -1068,7 +1068,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [isFaceUp](#cardisfaceup) | Returns or Sets the card's visibility status. |
 [alternate](#cardalternate) | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |
 [anchor](#cardanchor) | Anchors the card to the table, preventing players from manually moving it | 2015/01/14 3.1.157
-[size](#cardsize) | Returns the name of the card's current custom size | 2015/01/19 3.1.159
+[size()](#cardsize) | Returns the name of the card's current custom size | 2015/01/19 3.1.159
 [alternates()](#cardalternates) | Returns a LIST of all Alternate forms of the card, identified by their 'type' string. |
 [alternateProperty()](#cardalternateproperty) | Returns a property value from an alternate form of the card. | 2013/05/24 3.1.35
 [switchTo()](#cardswitchto) | Switches a card to the specified Alternate form |
