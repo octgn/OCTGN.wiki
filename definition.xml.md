@@ -1,5 +1,7 @@
 This is the only file found in the root directory of the [[Game Definition]].  It is an XML file which contains all of the data and properties that OCTGN requires to locate the game on a feed, play the game, or use the deck editor.  This page outlines and documents the structure of the XML.
 
+NOTE: ALL files, images, and other assets used by the game definition must be placed in folders, as only the only file allowed in the root directory is this XML (definition.xml).  When defining the source URL links to these files, use the _relative path_ from the root directory.  For example, if you have a Python file called `scripts.py` in the `Scripts` folder, use `Scripts/scripts.py` as the src. (Case-sensitive, note that there is no slash at the beginning of the URL)
+
 ## XML Structure
 
 [[o8build]] requires the child elements of ``<game>``  to be in a _specific order_ as listed below.  Child elements that are mandatory will have a * denoting so.
@@ -44,16 +46,18 @@ Every game must have a root xml element called `game`. These are the following a
 
 ##  1. <a name="scripts">`<scripts>`</a>
 
-One can load several Python files. Function that are declared inside those files can then be used by game actions (see [Action Definition](Action-Definition)).
+Defines any Python scripting files used by the game.  Each script file has its own ``<script>`` tag, and contains the following attributes:
 
-Scripts are referenced inside a scripts tag, which contains a collection of script tags. Each tag has the following attributes:
+* `src` (The relative path of the script file)
 
-* src (The id of the relationship defined in game.xml.rels pointing to the Python script file.)
+see [Scripting in Python](scripting in python) for more information on the Python scripting engine.
 
-A relationship to a Python script should have the http://schemas.octgn.org/script type. Here's an example of a correct relationship:
-
+An example of the ``<scripts>`` tag:
 ```XML
-<Relationship Target="scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
+<scripts>
+    <script src="Scripts/scripts.py"/>
+    <script src="Scripts/actions.py"/>
+</scripts>
 ```
 
 ## 2. <a name="events">`<events>`</a>
