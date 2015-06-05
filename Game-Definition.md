@@ -6,7 +6,6 @@ Game Definitions use the `.nupkg` or `.o8g` file extensions, but are simply `.ZI
 
 Game Definitions must be built using the following file structure.  Additional folders may be included as specified in [[definition.xml]] Note that file and folder names should only use the characters a-z, A-Z, 0-9, and CANNOT contain spaces.
 
-
     ROOT DIRECTORY
     | definition.xml *Only file allowed in this folder
     | + Sets
@@ -17,6 +16,8 @@ Game Definitions must be built using the following file structure.  Additional f
         | set.xml *Only file allowed in this folder
 
 Often module creators define additional folders like "groups", "counters" and "scripts" to organize the files, images, and other assets utilized by the game definition.
+
+# Game Definition Contents
 
 For further documentation on specific elements of the Game Definition, see:
   * [[definition.xml]]  - defines the game properties
