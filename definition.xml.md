@@ -46,11 +46,11 @@ Every game must have a root xml element called `game`. These are the following a
 
 ##  1. <a name="scripts">`<scripts>`</a>
 
-Defines any Python scripting files used by the game.  Each script file has its own ``<script>`` tag, and contains the following attributes:
+Defines any Python scripting files used by the game. See [Scripting in Python](scripting in python) for more information on the Python scripting engine.
+
+Each script file has its own ``<script>`` tag, and contains the following attributes: 
 
 * `src` (The relative path of the script file)
-
-see [Scripting in Python](scripting in python) for more information on the Python scripting engine.
 
 An example of the ``<scripts>`` tag:
 ```XML
@@ -62,27 +62,32 @@ An example of the ``<scripts>`` tag:
 
 ## 2. <a name="events">`<events>`</a>
 
-You can hook on to specific OCTGN game events by declaring them in the events section here. You can also hook up multiple event hooks to a single event, allowing for more specialized functions.
+OCTGN can call specific Python script functions when certain in-game events are triggered, such as a player ending their turn, loading a deck, restarting the game, or moving a card.  This allows a game's Python scripting to provide customized functionality to in-game events.
 
-You can view a list of all the available events for <a href="https://github.com/octgn/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a>
+The events are associated with a specific Python API version, as declared in the `<game>`'s `scriptVersion`.  The events may behave differently depending on the API version.
 
-Each event hook is registered with the following syntax
-```
+Each game event may pass specific parameters, such as the card objects, player triggering the event, or various properties of the card, to the assigned python function.  It is important that your python function includes the correct parameters for the given event, otherwise you will receive errors.  To view a list of all the available events for a given API version, as well as the required parameters, <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">CLICK HERE.</a>
+
+Each event has its own ``<event>`` tag, and contains the following attributes: 
+
+* `name` (The exact name of the event to be triggered)
+* `action` (The name of the Python function to pass the event's parameters to)
+
+NOTE: You may use the same event more than once, if you wish to pass the parameters to more than one python function.
+
+Here's a practical example of implementing an `OnChangeCounter` event into a game:
+
+```xml
 <events>
-    <event name="eventName" action="pythonFunctionToCall"/>
-    <event name="eventName" action="pythonFunctionToCall2"/>
-    <event name="eventName2" action="pythonFunctionToCall3"/>`
+    <event name="OnMoveCards" action="moveCardEvent"/>
+    <event name="OnMoveCards" action="anotherMoveCardEvent"/>
+    <event name="OnChangeCounter" action="counterChangeEvent"/>`
 </events>
 ```
 
-* name (The name of the event(which you can find in the <a href="https://github.com/octgn/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a> lists.
+This is what the parameters for the OnChangeCounter event looks like (from <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Game Events Reference</a>):
 
-* action (the python function to call when the event happens. You can find a list of parameters you can use for <a href="https://github.com/octgn/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a>
-
-A simple example using the event by using an event to catch when someone changes a Counter value
-
-In the <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a> you can see the following xml
-```
+```xml
 <event name="OnChangeCounter">
     <param name="player" type="Player"/>
     <param name="counter" type="Counter"/>
@@ -90,51 +95,61 @@ In the <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library
 </event>
 ```
 
-this would coorilate to the following event attribute in your game definition file
+When the event is triggered, OCTGN will will pass the (player, counter, oldValue) parameters to the `counterChangeEvent` function defined in your Python script file(s):
 
-`<event name="OnChangeCounter" action="onTheCounterChanges"/>`
-
-and the following python function
-
+```python
+def counterChangeEvent(player,counter,oldValue):
+    notify("{} changes {} counter from {} to {}".format(player,counter,oldValue,counter.value))
 ```
-def onTheCounterChanges(player,theCounter,theOldValue):
-    notify("{} changes {}={} to equal {}".format(player,theCounter,theOldValue,theCounter.value))
-```
-
-Which if our nickname was "bob" and we changed the Counter "faceCount" from 1 to 2 would write
-
-`bob changes faceCount=1 to equal 2`
 
 ## 3. <a name="sounds">`<sounds>`</a>
 
-Defines sound files which are available to use in-game via the [playSound() python API](https://github.com/octgn/OCTGN/wiki/OCTGN%20python%20api%20reference#playsound) (Available to subscribers only). 
+Defines sound files which are available to use in-game via the [playSound() python API function](https://github.com/octgn/OCTGN/wiki/OCTGN%20python%20api%20reference#playsound) (only subscribers can hear sounds). 
 
-You can use .wav, .mp3 or .ogg files.
+The supported sound files are `.wav`, `.mp3` or `.ogg`.
+
+XML example:
 
 ```XML
 <sounds>
-    <sound name="tim" src="sounds/soundfile.wav"/>
+    <sound name="doorbell" src="Sounds/doorbell.wav"/>
 </sounds>
 ```
 
 ##  4. <a name="fonts">`<fonts>`</a>
-You can add up to two custom fonts to include with your game definition. One font affects the context menu (right click menu) the other will affect the chat window.  The fonts must be included in your game definition, and cannot simply reference fonts already installed on a user's computer. Both fonts need to be TrueType (file extension is .ttf). Both fonts can be named anything you want. Preferably they should keep the original filename. In order for the game to see these fonts you must do the following.
+You can include multiple fonts in your game definition, which some games have used to include game-specific symbols or styles to their games.  The fonts must be included in the game definition, so you cannot reference fonts which may be installed on the user's computer.  Only TrueType fonts, `.ttf` are allowed.
+
+The following attributes are used in the `<font>` tags:
+
+* src (the relative path to the font file)
+* size (the size of the font to display)
+* target (the area within OCTGN to apply the font to)
+
+There are four areas within OCTGN that you can apply custom fonts to, as specified by the `target` attribute (Note that each `target` can only be assigned once):
+
+ * `context` (the input section of the in-game chat box)
+ * `chat` (the logged chat messages in the in-game chat box)
+ * `notes` (the game notes functionality)
+ * `deckeditor` (the text displayed within the deck editor's card database
 
 ```xml
   <fonts>
-    <!-- Sets the font for the chat input in game -->
     <font src="fonts/Western-Regular.ttf" size="11" target="context" />
-    <!-- Sets the font for the chat in game -->
     <font src="fonts/Western-Regular.ttf" size="11" target="chat" />
-    <!-- Sets the font for the notes in game -->
     <font src="fonts/Western-Regular.ttf" size="11" target="notes"/>
-    <!-- Sets the font for the deck editor -->
     <font src="fonts/Western-Regular.ttf" size="11" target="deckeditor" />
   </fonts>
 ```
 
 ##  5. <a name="proxygen">`<proxygen>`</a>
-See [proxy Generator] (proxyGenerator)
+Defines the location of the proxy template XML definition. See See [proxy Generator] (proxyGenerator) for more detailed explanation of this functionality.
+
+The following attributes are used:
+
+* `definitionsrc` (the relative path of the proxy template XML definition)
+
+NOTE: the `definitionsrc` attribute is within the `<proxygen>` tag; there are no child elements.
+
 ##  6. <a name="documents">`<documents>`</a>
 The Game Definition can define plain text or html documents to serve various functions in-game, such as "Game Rulebook" and/or "Game Help".  These are specialized buttons that appears under the "Help" tab of the in-game ribbon.
 
