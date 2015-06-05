@@ -1,40 +1,46 @@
-This page outlines the full structure of the XML game definition.
+This is the only file found in the root directory of the [[Game Definition]].  It is an XML file which contains all of the data and properties that OCTGN requires to locate the game on a feed, play the game, or use the deck editor.  This page outlines and documents the structure of the XML.
 
 ## XML Structure
-root: <a href="#game">`<game>`</a>
-  1. <a href="#scripts">`<scripts>`</a>
-  2. <a href="#events">`<events>`</a>
-  3. <a href="#sounds">`<sounds`</a>
-  4. <a href="#fonts">`<fonts>`</a>
-  5. <a href="#proxygen">`<proxygen>`</a>
-  6. <a href="#documents">`<documents>`</a>
-  7. <a href="#gamemodes">`<gameModes>`</a>
-  8. <a href="#globalvariables">`<globalvariables>`</a>
-  9. <a href="#card">`<card>`</a>
-  10. <a href="#table">`<table>`</a>
-  11. <a href="#player">`<player>`</a>
-  12. <a href="#shared">`<shared>`</a>
-  13. <a href="#deck">`<deck>`</a>
-  14. <a href="#shareddeck">`<sharedDeck>`</a>
+
+[[o8build]] requires the child elements of ``<game>``  to be in a _specific order_ as listed below.  Child elements that are mandatory will have a * denoting so.
+
+
+<a href="#game">`<game>`</a>*
+*  <a href="#scripts">`<scripts>`</a>
+*  <a href="#events">`<events>`</a>
+*  <a href="#sounds">`<sounds>`</a>
+*  <a href="#fonts">`<fonts>`</a>
+*  <a href="#proxygen">`<proxygen>`</a>
+*  <a href="#documents">`<documents>`</a>
+*  <a href="#gamemodes">`<gameModes>`</a>
+*  <a href="#globalvariables">`<globalvariables>`</a>
+*  <a href="#card">`<card>`</a>*
+*  <a href="#table">`<table>`</a>*
+*  <a href="#player">`<player>`</a>*
+*  <a href="#shared">`<shared>`</a>
+*  <a href="#deck">`<deck>`</a>
+*  <a href="#shareddeck">`<sharedDeck>`</a>
+
+``</game>``
 
 ## <a name="game">`<game>`</a>
 
 Every game must have a root xml element called `game`. These are the following attributes for `game`.
 * `name` - This is the name of your game
-* `id` - This is a [Guid](http://www.guidgenerator.com/). Every game must have a unique guid id.
-* `octgnVersion` - This is the minimum version of OCTGN your game can run on. It can be denoted by <del>`1.2.3` or</del>(3 digits instead of 4 is no longer valid) `1.2.3.4`([More info on versioning](http://en.wikipedia.org/wiki/Software_versioning))
-* `version` - This is the version of your game. It is recommended that you increase the version number every time you put out a new release, otherwise it may no install properly. It can be denoted by <del>`1.2.3` or</del>(3 digits instead of 4 is no longer valid) `1.2.3.4`([More info on versioning](http://en.wikipedia.org/wiki/Software_versioning))
-* `scriptVersion` - Sets the API version your game is going use. You can see [which versions are available here](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn/Scripting/ApiVersions.xml) and [which events each version supports here](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml). If the version number you use does not exist (for example, if that version has expired from OCTGN), OCTGN will default to the lowest version available. 
-* `markersize` - The size of your markers. 25 seems like a good default if you're not sure.
-* `setsurl` - This is a url where users can go to download [Card packages](Card package). 
-* `gameurl` - This is the main url for your game. If users want to download the latest version, get in contact with you, or anything else related to your game, this is the link they will use to do so.
-* `authors` - This is a comma separated list of authors of a game, for example `Joe, Jim`.
-* `description` - This is a short description of your game. This will give users a taste of what your game is about before they download it.
-* `tags` - This is a space separated list of tags that will help users find your game, for example `cards chicken`. If a user searches for either, your game will show up somewhere in the list.
-* `iconurl` - This is a url to an image file on the web, so that your game can have an associated icon. A good size is 64x64 or more, as long as it's square(preferably not to big, or whenever someone finds your game it may take awhile to download the image).
-* `usetwosidedtable` - **Optional** - Default: True - If this is true any game played with this definition will use a two sided table, otherwise it won't.
-* `noteBackgroundColor` - **Optional** - Sets the background color for notes. Uses hex values, with the first value pair being opacity. Ex. #AAFF0000 . Solid red background that's not completely opaque.
-* `noteForegroundColor` - **Optional** - Sets the foreground color for notes. Uses hex values, with the first value pair being opacity. Ex. #AAFF0000 . Solid red background that's not completely opaque.
+* `id` - This is a [GUID](http://www.guidgenerator.com/) used to uniquely identify this game. Every game must have a unique GUID.
+* `octgnVersion` - This is the minimum version of OCTGN that your game is compatible with.  You must use OCTGN's 4 digit versioning system, i.e. `3.1.70.0`
+* `version` - This is the version of your game.  You must use the 4 digit versioning system, i.e. `3.1.70.0`.  OCTGN will always install/update the largest game version it can find within its installed feeds.  It is recommended that you increase the version number every time you put out a new release, otherwise some players may not receive the update. Note that players will not be able to play together if their game's versions differ by the first two digits.
+* `scriptVersion` - This is the specific version of the Python API version that your game scripts will use. You can see [which versions are available here](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn/Scripting/ApiVersions.xml) and [which events each version supports here](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml). If the version number you use does not exist (for example, if that version has expired from OCTGN), OCTGN will default to the oldest version available.
+* `markersize` - The height value that markers will size to on cards.  The value is the same unit as the defined height of the card, and all marker images will resize to the same height value.
+* `setsurl` - This is a URL where users can go to find available [image packages](Card package) for the game. It is not currently used by OCTGN.
+* `gameurl` - This is the main URL for your game, and will appear in the game' information panel in the game feeds.  It provides a useful link for the user to find more information online about the game.  It is also the link that OCTGN will provide the user if there is an error with the game definition.
+* `authors` - This is a comma separated list of authors of a game, for example `Joe, Jim`.  It is displayed in the information panel on the game feed.
+* `description` - This is a short description of your game that appears in the information panel on the game feed. This will give users a taste of what your game is about before they download it.
+* `tags` - This is a space separated list of searchable tags that will help users find your game.  It currently has no functionality in OCTGN.
+* `iconurl` - This is a URL to an image file on the internet, to be displayed as the game icon in the game feeds.  OCTGN fits the icon into a 64x64 space, so a square-shaped image is recommended.
+* `usetwosidedtable` - **Optional**, defaults to True.  This sets the default setting for whether or not the table will be two-sided.  Users can change this value while in the pre-game lobby.
+* `noteBackgroundColor` - **Optional** - Sets the background color for notes. Uses hex values, with the first value pair being the transparency value. Ex. #AAFF0000 . Solid red background that's not completely opaque.
+* `noteForegroundColor` - **Optional** - Sets the foreground color for notes. Uses hex values, with the first value pair being the transparency value. Ex. #AAFF0000 . Solid red background that's not completely opaque.
 
 ##  1. <a name="scripts">`<scripts>`</a>
 
