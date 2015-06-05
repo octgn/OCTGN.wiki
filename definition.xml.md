@@ -104,7 +104,7 @@ def counterChangeEvent(player,counter,oldValue):
 
 ## 3. <a name="sounds">`<sounds>`</a>
 
-Defines sound files which are available to use in-game via the [playSound() python API function](https://github.com/octgn/OCTGN/wiki/OCTGN%20python%20api%20reference#playsound) (only subscribers can hear sounds). 
+Defines sound files which are available to use in-game via the [playSound() python API function](https://github.com/octgn/OCTGN/wiki/OCTGN%20python%20api%20reference#playsound). 
 
 The supported sound files are `.wav`, `.mp3` or `.ogg`.
 
@@ -130,7 +130,7 @@ There are four areas within OCTGN that you can apply custom fonts to, as specifi
  * `context` (the input section of the in-game chat box)
  * `chat` (the logged chat messages in the in-game chat box)
  * `notes` (the game notes functionality)
- * `deckeditor` (the text displayed within the deck editor's card database
+ * `deckeditor` (the text displayed within the deck editor's card database)
 
 ```xml
   <fonts>
