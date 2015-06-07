@@ -8,6 +8,7 @@ NOTE: ALL files, images, and other assets used by the game definition must be pl
 
 
 <a href="#game">`<game>`</a>*
+
 *  <a href="#scripts">`<scripts>`</a>
 *  <a href="#events">`<events>`</a>
 *  <a href="#sounds">`<sounds>`</a>
@@ -23,11 +24,12 @@ NOTE: ALL files, images, and other assets used by the game definition must be pl
 *  <a href="#deck">`<deck>`</a>
 *  <a href="#shareddeck">`<sharedDeck>`</a>
 
-``</game>``
+`</game>`
 
 ## <a name="game">`<game>`</a>
 
 Every game must have a root xml element called `game`. These are the following attributes for `game`.
+
 * `name` - This is the name of your game
 * `id` - This is a [GUID](http://www.guidgenerator.com/) used to uniquely identify this game. Every game must have a unique GUID.
 * `octgnVersion` - This is the minimum version of OCTGN that your game is compatible with.  You must use OCTGN's 4 digit versioning system, i.e. `3.1.70.0`
@@ -53,7 +55,8 @@ Each script file has its own ``<script>`` tag, and contains the following attrib
 * `src` (The relative path of the script file)
 
 An example of the ``<scripts>`` tag:
-```XML
+
+```xml
 <scripts>
     <script src="Scripts/scripts.py"/>
     <script src="Scripts/actions.py"/>
@@ -151,52 +154,117 @@ The following attributes are used:
 NOTE: the `definitionsrc` attribute is within the `<proxygen>` tag; there are no child elements.
 
 ##  6. <a name="documents">`<documents>`</a>
-The Game Definition can define plain text or html documents to serve various functions in-game, such as "Game Rulebook" and/or "Game Help".  These are specialized buttons that appears under the "Help" tab of the in-game ribbon.
+The game definition can include documents to serve various uses in-game, such as a a game rulebook or user guide.  Each document will be listed inside the `documents` menu of the game table.
 
-For each button, you MUST define the label name, icon image, and source path.  The XML tags look like this:
+Documents can be in `.pdf`, `.txt`, `.html` formats.  Other format types may be supported depending on a user's system.  If you use HTML documents, you can do any complex function that HTML supports, for example hyperlinking or redirecting. You can even use it to include images in your documentation.  The default width of the documents window will be 800px.
+
+
+The following attributes are used:
+
+* `name` (the label name of the document item in the menu)
+* `icon` (the relative path of an icon used to identify the document)
+* `src` (the relative path of the document file)
+
+NOTE: The `icon` attribute is REQUIRED, however OCTGN does not currently have a use for it yet.
+
 
 ```xml
-    <documents>
-        <document name="{Label}" icon="icon/mypic.jpg" src="documents/thedoc.txt" />
-        <document name="document name2" icon="icon/mypic2.jpg" src="documents/thedoc2.txt" />
-    </documents> 
+  <documents>
+    <document name="Game Rules" icon="icon/mypic.jpg" src="documents/rules.pdf" />
+    <document name="Plugin Guide" icon="icon/mypic2.jpg" src="documents/guide.txt" />
+  </documents> 
 ```
-
-Documents will appear in a window width of 800px.
-
-If you use HTML documents, you can do any complex function that HTML supports, for example hyperlinking or redirecting. You can even use it to include images in your documentation.
-
-The icon won't appear, but it's still required (see [#876](https://github.com/octgn/OCTGN/issues/876)
 
 ##  7. <a name="gamemodes">`<gameModes>`</a>
 
-The `gameModes` tag lists the different `gameMode`'s available for your game.
+Defines all of the available game modes that are available for the game.  These appear in the Matchmaking mode of game hosting, and users can choose a specific game type to join.
 
-###gameMode
-* name (The name of the game mode. Can be anything you want. (ex: Texas Holdem, Go Fish, Blackjack)
-* shortDescription (A short description of the game mode. Lets the user know what it means.)
-* image (Relative path to an image for the game mode.)
-* playerCount (The number of players required to start the game. Can be less/more in custom, but must be exact in matchmaking)
+The following attributes are used:
+
+* `name` (The name of the game mode. Can be anything you want. (ex: Texas Holdem, Go Fish, Blackjack) )
+* `shortDescription` (A short description of the game mode. Lets the user know more information about the game mode.)
+* `image` (Relative path to an image used for the game mode button. OCTGN will resize to 64x64px, so a square-shaped image works best)
+* `playerCount` (The number of players required to start the game.  Must be specific integer values, cannot use a range or minimum/maximum)
 
 ##  8. <a name="globalvariables">`<globalvariables>`</a>
 
-OCTGN maintains its own type of Global Variables, which are truly global as all players are able to read and write them.  This differs from Python's own Global Variable system, which are only stored locally and do not broadcast to other players.
+Defines all of the global variables that the game's Python scripting can read and write from.  These are different from Python's built-in global variable methods, as OCTGN's global variables will be shared among all players in the game. (Python's global variables, by contrast, are only stored locally)
 
-This is used to assign initial conditions to the global variables are readable and writable by all players.  The variables are referenced in globalvariable tags, and are written as such:
+The pros of using OCTGN's global variables over Python's global variables:
 
-```XML
+1. They are readable and writable by all players in the game, thus are *shared*.
+2. They will not reset when a player is temporarily disconnected.
+3. They will only reset to their *default* values when a player resets the game.
+
+The cons:
+
+1. They are *networked* methods, thus they can potentially slow down the performance of the game's scripting or cause some lag to the player.
+2. They must be stored as **STRING** values.  If other datatypes are being used by the variable (integer, list, dictionary, etc), you MUST convert them to strings before setting them.
+
+The following attributes are used:
+
+* `name` (the **STRING** name assigned to the variable)
+* `value` (the default **STRING** value for the variable)
+
+```xml
 <globalvariables>
     <globalvariable name="dealer" value="1" /> 
 </globalvariables>
 ```
 
-in Python, use [```getGlobalVariable(name)](OCTGN python api reference#getGlobalVariable) to retrieve a global variable, and [```setGlobalVariable(name, value)](OCTGN python api reference#setGlobalVariable) to store one.  All players are able to read and write to the OCTGN global variables, so be wary of this while designing more complicated Python scripts using Global Variables.
-
-Global Variables will all reset to their default values when a game is restarted.
-
-NOTE: The global variables are always stored as a string, and must be converted via python if you wish to treat them as another variable type such as a dictionary.  Use ```str(variable)``` to convert to a string, then eval(string) to convert back to the original type.
+in Python, use [`getGlobalVariable()`](OCTGN python api reference#getGlobalVariable) to retrieve a global variable, and [`setGlobalVariable()`](OCTGN python api reference#setGlobalVariable).  All players are able to read and write to the OCTGN global variables, so be wary of this while designing more complicated Python scripts using Global Variables.
 
 ##  9. <a name="card">`<card>`</a>
+
+Contains all the data relevant for defining the behavior and appearance of cards in the game.
+
+The following attributes are allowed within the <card> tag, which define the properties of the **DEFAULT** card size:
+
+* `front` (the relative path of the default image for the card's front face, used when the identity of the card is not known to the player)
+* `height` (the unit height of the card's front face)
+* `width` (the unit width of the card's front face)
+* `cornerRadius` (the unit radius of the circle used to round the corners of the card. DEFAULTS to 0)
+* `back` (the relative path of the default image for the card's back/facedown face, used when the identity of the card is not known to the player)
+* `backHeight` (the height of the card's back/facedown face)
+* `backWidth` (the width of the card's back/facedown face)
+* `backCornerRadius` (the unit radius of the circle used to round the corners of the card. DEFAULTS to 0)
+
+`<card>` also contains the `<property>` and `<size>` child tags
+
+### `<property>`
+
+These define all of the different properties that are available to a card, for example "Cost", "Collector Number", "Type", "Rules Text".  The property values provided by the [set definitions](Set Definition) will require these.
+
+The following attributes are used:
+
+* `name` (The name of the property, i.e. "Cost" )
+* `type` (The dataType of the property.  Accepted values are "String" and "Integer", and changes how OCTGN handles the property values)
+* `ignoreText` (Boolean, if True, the property will be ignored by text searches within the View Piles and Python askCard() game windows)
+* `textKind` (Defines how the sealed editor will manipulate the property's values in its filters.) Accepted values are:
+	* `Tokens` (Property contains space-separated values and will be split apart for filters. Example, "Human Warrior" will be split into "Human" and "Warrior" filter values)
+	* `Enum` (Property value is treated as a complete string and will be filtered exactly as-is.)
+	* `Free` (DEFAULT, property is ignored by the sealed editor)
+* `hidden` (Boolean, if True the property column is hidden from the deck editor. Defaults False)
+
+
+**IMPORTANT**: Certain property names are reserved in OCTGN for specific usage, and cannot be used as a custom property name: **name**, **set**, **id**, **size**.
+
+
+### `<size>`
+
+Defines custom card sizes used by the game, which allows your cards to be different sizes in a game.  These will override the default values assigned in the <a href="#card">`<card>`</a> tag.
+
+The following attributes are used:
+
+* `name` (the name assigned to this custom size.  The set definition will use this value to associate a card with a specific custom size)
+* `front` (the relative path of the default image for the card's front face, used when the identity of the card is not known to the player)
+* `height` (the unit height of the card's front face)
+* `width` (the unit width of the card's front face)
+* `cornerRadius` (the unit radius of the circle used to round the corners of the card. DEFAULTS to 0)
+* `back` (the relative path of the default image for the card's back/facedown face, used when the identity of the card is not known to the player)
+* `backHeight` (the height of the card's back/facedown face)
+* `backWidth` (the width of the card's back/facedown face)
+* `backCornerRadius` (the unit radius of the circle used to round the corners of the card. DEFAULTS to 0)
 
 
 ```xml
@@ -209,95 +277,94 @@ NOTE: The global variables are always stored as a string, and must be converted 
   </card>
 ```
 
-
-The `<card>` tag defines the appearance and content fields of the game cards. The following attributes are available:
-
-| Attribute | Description | Accepted Values
-| --- | --- | ---
-| width | The width in mm of the card | any **INTEGER** value
-| height | The height in mm of the cad |any **INTEGER** value
-| front | the image resource for the unloaded front of the card | root filepath to the image
-| back | the image resource for the back of the card | root filepath to the image
-| cornerRadius | The rounded corners radius of the card, in mm. Optional and defaults to 0 - square corners | any **INTEGER** value
-
-`<card>` also includes the `<property>` and `<size>` child tags:
-
-### `<property>`
-
-Each custom card property used in the set definitions require a `<property>` tag to define them.  The following attributes, which contain information like _cost to play_, _rules_, _rarity_, or anything else the game needs, are defined by tags.
-
-IMPORTANT: These property names are reserved in OCTGN for specific usage, and cannot be used as a custom property name: **name**, **set**, **id**, **size**.
-
-| Attribute | Description | Accepted Values
-| --- | --- | ---
-| name | The name of the property, i.e. "Cost", "Rules" | any **String** value; a-z A-Z 0-9 - _
-| type | The datatype of the property | "String" , "Integer"
-| ignoreText | Boolean; if True the property is hidden from python searches | "True" , "False" (default)
-| textKind | Defines how string properties are sorted in the Sealed deck editor | "Free" (default), "Tokens", "Enum"
-| hidden | Boolean; if True the property column is hidden from the deck editor | "True", "False" (default)
-
-NOTES: 
-* ignoreText will only hide String properties from python functions such as askCard() textKind="Tokens"
-
-* textKind="Free" is any text, and will not appear as a filter in the sealed deck editor.
-* textKind="Tokens" means that the property contains space-separated values (e.g. card type may be "Human Warrior", or color may be "Blue Yellow").  Each individual value will be its own searchable item.
-* textKind="Enum" means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").  The whole string will be a searchable item.
-
-### `<size>`
-
-Defines all custom card sizes used by the game, which allows your cards to be different sizes in a game.  The attributes are similar to those in the `<card>` tag
-
-| Attribute | Description | Accepted Values
-| --- | --- | ---
-| name | the name identifier used to flag cards with this custom size | any **STRING** value; a-z A-Z 0-9 - _
-| width | The width in mm of the card | any **INTEGER** value
-| height | The height in mm of the cad |any **INTEGER** value
-| front | the image resource for the unloaded front of the card | root filepath to the image
-| back | the image resource for the back of the card | root filepath to the image
-| cornerRadius | The rounded corners radius of the card, in mm. Optional and defaults to 0 - square corners | any **INTEGER** value
-
-
-
-
 ##  10. <a name="table">`<table>`</a>
 
-The table tag defines the characteristics of the virtual card table and the actions that are available from it. The following attributes are available:
+Defines the characteristics of the Play Table, and the game actions that are available to the Table.
 
-* visibility (The default visibility of cards in this group. Usually "undefined")
-* ordered (True if the order of the cards in the group is important, false otherwise.)
-* width (The width of the group in mm.)
-* height (The height of the group in mm.)
-* hidden (When true, this property should never be displayed to the user. Isn't 100% working right now, e.g. it still appears in the deck builder.)
+The following attributes are available:
 
-Defining the Group and Card actions is explained in the [Action Definition](Action-Definition) article.
+* `name` (A custom name to give to the Table)
+* `visibility` (The initial visibility of cards on the table. Players not included in the visibility will only see the face-down image of the card, but can peek at them.  While customizeable, it is recommended to keep this at "undefined" or "all" due to the nature of the table.) Accepted values:
+	* `none` (Default, nobody has visibility)
+	* `me` (only the owner has visiblity. Nobody owns the table, so this is functionally identical to `none`)
+	* `all` (forces everyone to have visibility)
+	* `undefined` (no visibility assigned, all players will have visibility)
+* `width` (Sets the minimum viewable unit width of the table)
+* `height` (Sets the minimum viewable unit height of the table)
+* `background` (The relative path to an image file, which sets the wallpaper background of the table)
+* `backgroundStyle` (Sets the rendering style of the background image) Accepted values:
+	* `tile` (tiles the image to fill the entire table area, does not resize or stretch)
+	* `uniform` (Resizes to fill the table dimensions while preserving its aspect ratio. Will leave black space if the aspect ratio of the table is different from the image)
+	* `uniformToFill` (Resizes to fill the table dimensions while preserving its aspect ratio. If the aspect ratio of the table is different from the image, the image will clipped to fit in the destination dimensions.)
+	* `stretch` (will stretch the dimensions of the image to fit the entire table area.  Does not maintain the aspect ratio of the image.
+* `board` (The relative path of an image to be used as a game board, which locks to the table's coordinate grid)
+* `boardPosition` (defines the X, Y, Width, and Height values of the game board as a tuple)
+
+NOTE: The height and width values of the table are used to define the visible ranges of the coordinate grid at the 1X zoom level, based on the pixel length and width of the table when the play window is first loaded.  The width unit, height unit, and (x,y) position of cards on the table will be with respect to this grid.
+
+The `<table>` tag can include any number of `<action>` child tags. See the [Action Definition](Action-Definition) article for documentation.
 
 ##  11. <a name="player">`<player>`</a>
 
-The tag defines the Hand, Counters, player-specific Global Variables and Groups available to each individual player. 
-For details on Counter definitions, consult the [Counter Definition](Counter-Definition)article.
+This defines the characteristics of the Player, and includes counters, global variables, the hand group, and custom pile groups.
 
-The player specific Global Variables are used to set initial values to the player's personal set of global variables.  These are writable only by the player but are still readable to other players.  They are defined as such:
+The only attribute used in `<player>` is `summary`.  This is a string which is displayed next to the player's name in each player tab. You can include references to a player's counter values, or the number of cards in their hand or piles. The syntax for this is {#VALUE}, where value is the full name of the pile, hand, or counter.  For example: `summary="Hand:{#Hand}|Score:{#Score}"`
 
-```XML
-<globalvariable name="standing" value="1" /> 
-```
+The `<player>` tag supports the following children tags: `<counter>`, `<globalvariable>`, `<hand>`, `<group>`.
 
-The details on the Hand and Group definitions are explained in the [Group Definition](Group-Definition) article.
-It also accepts the following attribute:
+### `<counter>`
 
-* summary which describes the key indicators displayed inside the player tabs. Text is free, but {#name} placeholders are replaced by either the card count or the counter value of the corresponding object. E.g. {#Score}/{#Hand} may display 5/2 meaning a score of 5 and a hand count of 2 (if the Score counter and the Hand group are defined).
+Defines the counters that appear in the player tab, which can keep track of values (such as a player's score or health value).  These are editable integer values, and include buttons to manually increment or decrease the value.
+
+The following attributes are used:
+
+* `name` (the name of the counter)
+* `icon` (the relative path of the icon used for the counter)
+
+### `<globalvariable>`
+
+These function similarly to the global variables defined in the <a href="#globalvariables">`<globalvariables>`</a> tag.  Each player will receive their own named global variable, which can be get or set independent of those from other players.
+
+### `<group>`
+
+Defines a pile, or a deck of cards. The visibility of a pile determines which players are able to see the top card in the players tab, otherwise it'll appear face-down.
+
+The following attributes are used:
+
+* `name` (the name of the pile)
+* `icon` (the relative path of an icon image to associate with that pile)
+* `visibility` (The initial visibility of cards in the pile. Players not included in the visibility will only see the face-down image of the card, but can peek at them.  For piles, only the top card of the pile is shown in the player tab.) Accepted values:
+	* `none` (Default, nobody has visibility)
+	* `me` (only the owner has visiblity.)
+	* `all` (everyone has visibility)
+	* `undefined` (no visibility assigned, all players will have visibility)
+* `ordered` (Boolean, True if the order of the cards in the pile are important.  If True, a message will be sent to the chat log indicating that the player has reordered the contents of that pile)
+* `collapsed` (Boolean, True will collapse the pile.  Collapsed piles are listed on the right side, and will take up less space in the player tab.)
+
+The `<group>` tag can include any number of `<action>` child tags. See the [Action Definition](Action-Definition) article for documentation.
+
+### `<hand>`
+
+The Hand group is a specialized group, which displays the cards from left-to-right instead of in a traditional pile.    You may only have 1 `<hand>` tag included, but it is not required.
+
+`<hand>` uses the same attributes and child tags as `<group>`.
+
+The `<hand>` tag can include any number of `<action>` child tags. See the [Action Definition](Action-Definition) article for documentation.
+
 
 ##  12. <a name="shared">`<shared>`</a>
 
-The &lt;shared&gt; tag defines common elements all players share among each other. It contains [Counter Definition](Counter-Definition) and [Group Definition](Group-Definition).
+The `<shared>` tag defines the global player, which is a player controlled by the "server".  It shares the same attributes and child tags as <player>, except no global variables.
 
 ##  13. <a name="deck">`<deck>`</a>
 
-The <deck> tag defines the deck format. It consists of one or more &lt;section&gt; child-tags that structure the deck into multiple parts like "Main Deck" and "Side Deck". The &lt;section&gt; tags require the following attributes:
+Defines the deck sections used in the deck editor to organize deck contents.  Multiple deck sections can load their cards into the same group.
 
-* name (The name of the deck section.)
-* group (The name of the group into which the sections should be moved when a deck is loaded.)
+The `<section>` child tags contain the following attributes:
+
+* `name` (The name of the deck section that is displayed in the deck editor)
+* `group` (The name of the defined pile (or Hand) that cards in this section should be loaded into when a player loads the deck in a game)
 
 ##  14. <a name="shareddeck">`<sharedDeck>`</a>
 
-The &lt;sharedDeck&gt; tag uses exactly the same format as the &lt;deck&gt; tag.
+Works the same as the `<deck>` tag, except these deck sections will load the cards into the global player's piles instead of local player piles.
