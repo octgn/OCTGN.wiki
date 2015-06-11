@@ -1793,8 +1793,9 @@ This event triggers when a global variable gets changed via the python [`setGlob
 | mouseButton | integer | the mouse button which clicked the card |
 | keysDown | list<string> | A list of **STRING** key names |
 
-This event triggers whenever a card is clicked.  mouseButton is an integer value, with `1` being the left button and `2` being the right button.  keysDown is a list of all key names being held while the card is clicked.
+This event triggers whenever a card is clicked.  mouseButton is an integer value, with `0` being the left button and `2` being the right button.  keysDown is a list of all key names being held while the card is clicked.
 
+NOTE: The 'middle' mouse button (scroll wheel) has reserved usage in OCTGN and will not trigger this event.
 
 <a name="oncarddoubleclick" />
 ## OnCardDoubleClick
@@ -1806,8 +1807,9 @@ This event triggers whenever a card is clicked.  mouseButton is an integer value
 | mouseButton | integer | the mouse button which clicked the card |
 | keysDown | list<string> | A list of **STRING** key names |
 
-This event triggers whenever a card is double-clicked.  `mouseButton` is an **integer**, with `1` being the left button and `2` being the right button.  `keysDown` is a **list** of all key names being held while the card is clicked.
+This event triggers whenever a card is double-clicked.  `mouseButton` is an **integer**, with `0` being the left button.  `keysDown` is a **list** of all key names being held while the card is clicked.
 
+NOTE: The 'middle' mouse button (scroll wheel) has reserved usage in OCTGN and will not trigger this event.  The 'right' mouse button does not trigger this event either.
 
 <a name="onmarkerchanged" />
 ## OnMarkerChanged
