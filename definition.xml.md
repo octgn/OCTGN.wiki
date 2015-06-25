@@ -320,6 +320,8 @@ The following attributes are used:
 
 * `name` (the name of the counter)
 * `icon` (the relative path of the icon used for the counter)
+* `default` (an integer, default is `0`. The initial value for the counter)
+* `reset` (a boolean, default is `True`.  If True, it will reset the counter's to the default value when the game gets reset)
 
 ### `<globalvariable>`
 
