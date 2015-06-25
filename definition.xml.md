@@ -186,7 +186,7 @@ The following attributes are used:
 * `shortDescription` (A short description of the game mode. Lets the user know more information about the game mode.)
 * `image` (Relative path to an image used for the game mode button. OCTGN will resize to 64x64px, so a square-shaped image works best)
 * `playerCount` (The number of players required to start the game.  Must be specific integer values, cannot use a range or minimum/maximum)
-* `usetwosidedtable` (a
+* `usetwosidedtable` (**Optional**, defaults to True.  This sets the default setting for whether or not the table will be two-sided.  Users can change this value while in the pre-game lobby.)
 
 ##  8. <a name="globalvariables">`<globalvariables>`</a>
 
