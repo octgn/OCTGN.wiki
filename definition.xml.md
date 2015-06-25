@@ -46,6 +46,7 @@ Every game must have a root xml element called `game`. These are the following a
 * `noteBackgroundColor` - **Optional** - Sets the background color for notes. Uses hex values, with the first value pair being the transparency value. Ex. #AAFF0000 . Solid red background that's not completely opaque.
 * `noteForegroundColor` - **Optional** - Sets the foreground color for notes. Uses hex values, with the first value pair being the transparency value. Ex. #AAFF0000 . Solid red background that's not completely opaque.
 
+
 ##  1. <a name="scripts">`<scripts>`</a>
 
 Defines any Python scripting files used by the game. See [Scripting in Python](scripting in python) for more information on the Python scripting engine.
@@ -185,6 +186,7 @@ The following attributes are used:
 * `shortDescription` (A short description of the game mode. Lets the user know more information about the game mode.)
 * `image` (Relative path to an image used for the game mode button. OCTGN will resize to 64x64px, so a square-shaped image works best)
 * `playerCount` (The number of players required to start the game.  Must be specific integer values, cannot use a range or minimum/maximum)
+* `usetwosidedtable` (a
 
 ##  8. <a name="globalvariables">`<globalvariables>`</a>
 
@@ -342,6 +344,7 @@ The following attributes are used:
 	* `undefined` (no visibility assigned, all players will have visibility)
 * `ordered` (Boolean, True if the order of the cards in the pile are important.  If True, a message will be sent to the chat log indicating that the player has reordered the contents of that pile)
 * `collapsed` (Boolean, True will collapse the pile.  Collapsed piles are listed on the right side, and will take up less space in the player tab.)
+* `shortcut` (An optional hotkey value to assign to this group.  When assigned, the CTRL+hotkey will move a hovered card to the top of this group, and CTRL+ALT+hotkey will move it to the bottom.)
 
 The `<group>` tag can include any number of `<action>` child tags. See the [Action Definition](Action-Definition) article for documentation.
 
