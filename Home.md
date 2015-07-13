@@ -22,6 +22,7 @@ This is the OCTGN project wiki.  This wiki is mainly community-driven, so please
  * [[definition.xml]]
  * [set.xml](Set Definition)
  * [[Scripting in Python]]
+    * [3.1.0.2 API Reference](OCTGN-Python-3.1.0.2-API-Reference)
     * [3.1.0.1 API Reference](OCTGN-Python-3.1.0.1-API-Reference)
     * [Live python Api File](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn/Scripting/Versions/3.1.0.1.py)
    * [Proxy Template Definition](ProxyGenerator)
