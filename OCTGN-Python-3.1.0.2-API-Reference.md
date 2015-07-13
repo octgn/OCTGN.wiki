@@ -19,32 +19,33 @@ This document outlines the Python API version **3.1.0.1** used by OCTGN's script
 # GLOBAL CLASS
  FUNCTION | DESCRIPTION | LAST REVISION   
 ----------|-------------|---------------
- [askCard()](#askcard) | Shows a dialog box of cards for the user to choose | 2015/01/19 3.1.159
- [askChoice()](#askchoice) | Shows a dialog box with multiple buttons that the user can choose from | 2013/05/27 3.1.35
+ [askCard()](#askcard) | Shows a dialog box of cards from the database matching certain parameters |
+ [selectCard()](#selectcard) | Shows a dialog box of card objects from a list for the user to choose from |
+ [askChoice()](#askchoice) | Shows a dialog box with multiple buttons that the user can choose from |
  [askInteger()](#askinteger) | Creates a dialog box to input a number |
  [askMarker()](#askmarker) | Shows a dialog box so that the user can choose a marker type and quantity |
- [askString()](#askstring) | Creates a dialog box to input a string | 2015/01/19 3.1.159
+ [askString()](#askstring) | Creates a dialog box to input a string |
  [currentGameName()](#currentgamename) | returns the user-defined name for this game |
  [confirm()](#confirm) | Creates a yes/no dialog box |
  [gameVersion](#gameversion) | Returns the game definition's current version |
  [getGlobalVariable()](#getglobalvariable) | Returns the value of a game-defined global variable |
- [getSetting()](#getsetting) | Returns a saved game setting | 2013/07/30 3.1.56
+ [getSetting()](#getsetting) | Returns a saved game setting |
  [mute()](#mute) | Mute's OCTGN's automatic chat log notifications |
  [notify()](#notify) | Sends a notification message to all players |
  [notifyBar()](#notify) | Sends a notification message to all players |
  [openUrl()](#openurl) | Opens the URL in your default browser |
- [getPlayers()](#getplayers) | Returns a list of all players in the game | 2013/11/22 3.1.110
+ [getPlayers()](#getplayers) | Returns a list of all players in the game | 
  [playSound()](#playsound) | Plays a pre-defined sound file |
- [remoteCall()](#remotecall) | Invokes a function remotely for a specific player | 2013/09/08 3.1.87
- [resetGame()](#resetgame) | Reset the game | 2014/12/20 3.1.127
+ [remoteCall()](#remotecall) | Invokes a function remotely for a specific player |
+ [resetGame()](#resetgame) | Reset the game |
  [rnd()](#rnd) | Generates a random number between two integers |
  [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
- [setSetting()](#setsetting) | Saves a game setting | 2013/07/30 3.1.56
+ [setSetting()](#setsetting) | Saves a game setting |
  [turnNumber()](#turnnumber) | Returns the internal turn count |
  [version](#version) | Returns OCTGN's current version |
  [webRead()](#webread) | Reads the contents of a URL and the HTTP status code |
  [whisper()](#whisper) | Sends a notification message to the local player |
- [update()](#update) | Forces the Python engine to wait until OCTGN's queued networking processes are finished. | 2013/09/11 3.1.92
+ [update()](#update) | Forces the Python engine to wait until OCTGN's queued networking processes are finished. |
 
 <a name="mute" />
 ## mute()
@@ -283,11 +284,10 @@ print choice
 NOTE: The colors list must be the exact same length as the choice list, as they correspond to the same indexes.  If the lengths are different, then the colors will not appear.
 
 <a name="askcard" />
-## askCard(properties = {}, operator = None, title = "Choose card") / askCard(cardList, question = None, title = "Choose card")
+## askCard(properties = {}, operator = None, title = "Choose card")
 
-**IMPORTANT**: askCard() is now an overloaded method which behaves differently depending on if you pass a **List** or a **Dictionary** as its first parameter.  This API documentation will detail both cases individually.
 
-### METHOD 1: Dictionary of property values
+**FUNCTION**; Displays a dialog so that the user can choose a card and quantity.  Cards are pulled from the card database and filtered based on property matches listed in the dictionary.
 
 | Argument | Type    |Description |
 |----------|---------|------------|
@@ -296,8 +296,6 @@ NOTE: The colors list must be the exact same length as the choice list, as they 
 | title | string | **(OPTIONAL)** A custom title to give to the dialog box. |
 
 _This function is case insensitive_
-
-Displays a dialog so that the user can choose a card type and quantity.  Cards are pulled from the card database and filtered based on property matches listed in the dictionary.
 
 Returns a **tuple** (guid, quantity), where **STRING** *guid* is the GUID of the chosen card, and **INTEGER** *quantity* is the chosen quantity.  (None, 0) will be returned if the user doesn't choose a card (closes the window).
 
@@ -327,27 +325,33 @@ card, quantity = askCard({"Color":"Red","Rank":["Queen", "King"]}, "and")
 >>> choices are [Queen of Hearts, Queen of Diamonds, King of Hearts, King of Diamonds]
 ```
 
-### METHOD 2: List of card objects
+<a name="selectcard" />
+selectCard(cardList, min = 1, max = 1, title = "Choose card", question = None)
+
+**FUNCTION**; Displays a dialog box with the cards contained in the passed cardList, allowing the user to choose one or more of those cards.
+
 
 | Argument | Type    |Description |
 |----------|---------|------------|
 | cardList | List | A list of [Card object](#cardClass)s to select from |
+| min | integer | **OPTIONAL** the minimum number of cards allowed to be selected.
+| max | integer | **OPTIONAL** the maximum number of cards allowed to be selected.
+| title | string | **OPTIONAL** A custom title to give to the dialog box. |
 | question | string | **OPTIONAL** text to display inside the dialog box. |
-| title | string | **(OPTIONAL)** A custom title to give to the dialog box. |
 
-Creates a dialog box displaying images of all the cards in the ordered **List** cardList.
+Returns the selected cards from the dialog as a **list** of [Card objects](#cardClass).
 
-If a *question* is specified, that text will display in the dialog box, above the displayed card images.
+The optional *max* and *min* values determine the quantity of cards allowed to be selected.  If the selected cards fall outside the range, then the confirm button will be disabled.  By default, the dialog will only accept a single selected card (but will still return it in a **List**).
 
 The optional *title* is a **STRING** title given to the dialog box.  The default value is "Choose card".
 
-Returns the [Card object](#cardClass) of the selected card.
+If a *question* is specified, that text will display in the dialog box, above the displayed card images.
 
-WARNING: The dialog box will ignore any cards in the list that the player does not have visibility of.  Make sure you force visibility of all cards in the list before executing this function.
+WARNING: The dialog box will show the card image, even if the card is not currently visible to the player.  Ensure that hidden cards are filtered out of the cardList if they are not supposed to be able to see them.
 
 **Example:** 
 ```python
-card = askCard([c for c in me.Discard], "These cards are in your discard pile:", "Select a Card" )
+card = chooseCard([c for c in me.Discard], "These cards are in your discard pile:", "Select a Card" )
 return card
  >> "Three of Hearts"
 ```
@@ -557,10 +561,11 @@ When scripts are to refer to the local player, ALWAYS use ``me``.
 [getGlobalVariable()](#playergetglobalvariable) | Returns the value of a player's game-defined global variable |
 [hand](#playerhand) | Returns the player's HAND object for further manipulations |
 [hasInvertedTable()](#playerhasinvertedtable) | Returns TRUE if the player is on the "inverted" side B of a two-sided table. |
-[isActivePlayer](#playerisactiveplayer) | Returns TRUE if it's currently the player's turn (Active Player) |
+[isActive](#playerisactive) | Returns TRUE if it's currently the player's turn (Active Player) |
+[setActive()](#playersetactive) | Passes the Active Turn status to another player. |
+[isSubscriber](#playerissubscriber) | Checks if the player is a subscriber. |
 [name](#playername) | Returns the player's name. |
 [piles](#playerpiles) | Returns dictionary of all the player's piles and their OBJECTS for manipulations |
-[setActivePlayer()](#playersetactiveplayer) | Passes the Active Turn status to another player. |
 [setGlobalVariable()](#playersetglobalvariable) | Sets the LOCAL PLAYER ONLY's game-defined global variable. |
 
 
@@ -643,31 +648,35 @@ print isInverted
 >>> True
 ```
 
-<a name="playerisactiveplayer" />
-## player.isActivePlayer
+<a name="playerisactive" />
+## player.isActive
 
-Returns a boolean value determining if it is the player's turn (if it is currently that player's turn);
+**READ-ONLY PROPERTY**; returns `True` if the player is currently set as the active player (if it is their turn).
 
 ```python
-isActive = me.isActivePlayer
+isActive = me.isActive
 print isActive
 >>> False
 ```
 
-<a name="playersetactiveplayer" />
-## player.setActivePlayer()
+<a name="playersetactive" />
+## player.setActive()
 
-Will pass the turn to the indicated player.  This function works identically to clicking the green "end turn" buttons on the player tabs, and will do nothing if you try to pass to the player who is already the active player.
+**FUNCTION**; passes the turn to the player.  This function works identically to clicking the green "end turn" buttons on the player tabs, and will do nothing if you try to pass to the player who is already the active player.
 
-NOTE: You cannot use this to take control of the turn, so me.setActivePlayer() will NEVER DO ANYTHING!
-
-For 2 player games, you can use `players[1].setActivePlayer()` to pass the turn to your opponent (since they will always be the [1] index of the players list).
+NOTE: You cannot use this to take control of the turn, so me.setActive() will NEVER DO ANYTHING!
 
 ```python
-players[1].setActivePlayer()
+players[1].setActive()
 notify("{} passes the turn to {}.".format(me, players[1]))
->>> "Hugo passes the turn to Vincent."
+>>> "Hugo passes the turn to Gamer331."
 ```
+
+<a name="playerissubscriber" />
+## player.isSubscriber
+
+**READ-ONLY PROPERTY**; returns True if the player is a subscriber.
+
 
 <a name="playergetglobalvariable" />
 ## player.getGlobalVariable(name)
@@ -728,10 +737,9 @@ The``<groupaction>` game action defined by the game definition will pass the Gro
 [name](#groupname) | Returns the group's name. |
 [player](#groupplayer) | Returns the owner of the group. |
 [random()](#grouprandom) | Returns a random card inside the group. |
-[controller](#groupcontroller) | Returns the active controller of the group. | 2013/09/12 3.1.92
-[setController()](#groupsetcontroller) | Sets the active controller of the group. | 12/09/2013 3.1.92
-[visibility](#groupvisibility) | Return the visibility of the group | 3.1.127 ??/??/?? (Implementing Soon)
-[setVisibility](#groupsetvisibility) | Sets the visibiliy of the group | 3.1.127 ??/??/?? (Implementing Soon)
+[controller](#groupcontroller) | Returns the active controller of the group. |
+[setController()](#groupsetcontroller) | Sets the active controller of the group. |
+[visibility](#groupvisibility) | the visibility setting of the group |
 [viewers](#groupviewers) | Returns a list of players who can see the group | 3.1.127 ??/??/?? (Implementing Soon)
 [addViewer()] (#groupaddviewer) | Show group cards to a player | 3.1.127 ??/??/?? (Implementing Soon)
 [removeViewer()] (#groupremoveviewer) | Hide group cards from a player| 3.1.127 ??/??/?? (Implementing Soon)
@@ -787,16 +795,20 @@ Sets the active controller of the group to the specified [Player object](#player
 <a name="groupvisibility" />
 ## group.visibility
 
-Returns the visibility of the pile (none, all, custom, me, or undefined)
+**PROPERTY**; the visibility of the pile. There are four available visibility settings available:
 
-<a name="groupsetvisibility" />
-## group.setVisibility(visibility)
+ - `none` - no player can see the card
+ - `all` - every player can see the card
+ - `me` - only the local player can see the card
+ - `undefined` - the default visibility setting
 
-| Argument | Type    |Description |
-|----------|---------|------------|
-| visibility | string | The value to set the visibility to. |
+**GET**
 
-Sets the visibility of the group to the specified value.  Valid arguments are 'all', 'none', 'me', or 'undefined'.
+an additional visibility setting, `custom`, can occur if a player has manually added themselves to the list of viewers (via right-click menu).
+
+**SET**
+
+Will set the visibility to one of the four settings.  Note that `me` will change visibility exclusively to the player calling the function, removing the other players from visibility.
 
 <a name="groupviewers" />
 ## group.viewers
@@ -860,10 +872,9 @@ The `<groupaction>` game action defined by the game definition will pass the Tab
  FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
 [create()](#tablecreate) | creates new cards onto the table, then Returns those cards |
-[offset()](#tableoffset) | Returns a new tuple (x,y) slightly offset from the input (x,y) |
 [isTwoSided()](#tableistwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled. |
-[isInverted()](#tableisinverted) | Returns TRUE if if the table is inverted at the given y coordinate |
-[setBoardImage()](#tablesetboardimage) | Changes the Board Image of the table | 2013/08/17 3.1.69
+[invertBackground](#tableinvertbackground) | Inverts the background image |
+[setBoardImage()](#tablesetboardimage) | Changes the Board Image of the table |
 
 <a name="tablecreate" />
 ## table.create(guid, x, y, quantity = 1, persist = False)
@@ -899,20 +910,6 @@ notify("{} created {}.".format(me, card))
 >>> "Bruce created Cakezilla."
 ```
 
-<a name="tableoffset" />
-## table.offset(x, y)
-
-| Argument | Type    |Description |
-|----------|---------|------------|
-| x | integer | The x-value of the card |
-| y | integer | the y-coordinate of the card |
-
-Returns a tuple (x,y) of **INTEGER** coordinates, slightly offset with respect to the input x and y parameters.
-
-This method does a non-trivial work as it takes into account whether the table is two-sided, if y is in the inverted zone and the size of the cards.
-
-{needs an example}
-
 <a name="tableistwosided" />
 ## table.isTwoSided()
 
@@ -926,16 +923,19 @@ else:
 >>> "The table is NOT two-sided.")
 ```
 
-<a name="tableisinverted" />
-## table.isInverted(y)
+<a name="tableinvertbackground" />
+## table.invertbackground
 
-| Argument | Type    |Description |
-|----------|---------|------------|
-| y | integer | a y-coordinate on the table |
+**PROPERTY**; the inverted status of the background.
 
-Checks to see if the local player's Table is inverted at the specified y-coordinate, and will return True if it is inverted, else False.
+**GET**
 
-{practical example needed}
+Returns `True` if the local player's background is inverted, else `False`.
+
+**SET**
+
+If `True`, inverts the background for the local player.  `False` will set the background to its normal orientation.
+
 
 <a name="tablesetboardimage" />
 ## table.setBoardImage(path)
@@ -1059,35 +1059,38 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [model](#cardmodel) | Returns the GUID of the card |
 [properties](#cardproperties) | Returns dictionary of all the card's custom properties and their values |
 [owner](OCTGN #cardowner) | Returns the player OBJECT of the card's owner. |
-[controller](#cardcontroller) | Returns the player OBJECT of the card's current controller. |
+[controller](#cardcontroller) | the player OBJECT of the card's current controller. |
 [group](#cardgroup) | Returns the group OBJECT that the card is currently located in. |
 [markers](#cardmarkers) | Returns a DICTIONARY of all markers which can be edited via python. |
 [isFaceUp](#cardisfaceup) | Returns or Sets the card's visibility status. |
-[alternate](#cardalternate) | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |
-[anchor](#cardanchor) | Anchors the card to the table, preventing players from manually moving it | 2015/01/14 3.1.157
-[size()](#cardsize) | Returns the name of the card's current custom size | 2015/01/19 3.1.159
-[alternates()](#cardalternates) | Returns a LIST of all Alternate forms of the card, identified by their 'type' string. |
-[alternateProperty()](#cardalternateproperty) | Returns a property value from an alternate form of the card. | 2013/05/24 3.1.35
-[switchTo()](#cardswitchto) | Switches a card to the specified Alternate form |
-[highlight](#cardhighlight) | Returns or Sets the current highlight color as a string in #HEX color format. |
+[alternate](#cardalternate) | The card's alternate form. |
+[alternates](#cardalternates) | a LIST of all alternate forms of the card, identified by their 'type' string. |
+[alternateProperty()](#cardalternateproperty) | Returns a property value from an alternate form of the card. |
+[anchor](#cardanchor) | Anchors the card to the table, preventing players from manually moving it |
+[size](#cardsize) | Returns the name of the card's current custom size |
+[width](#cardwidth) | Returns the card's width as defined by the game. |
+[height](#cardheight) | Returns the card's height as defined by the game. |
+[filter](#cardfilter) | the current filter color as a string in #HEX color format. |
+[highlight](#cardhighlight) | the current highlight color as a string in #HEX color format. |
 [orientation](#cardorientation) | Returns or Sets the current rotation of a card in 90 degree intervals. |
 [position](#cardposition) | Returns the x,y coordinates of the card. |
 [moveToTable()](#cardmovetotable) | Moves a card to specified coordinates on the table. |
 [moveTo()](#cardmoveto) | Moves a card to a specified group. Top of piles if index = None. | 
 [moveToBottom()](#cardmovetobottom) | Moves a card to the BOTTOM of a specified PILE. |
 [arrow()](#cardarrow) | Draws an arrow from the card to another card. active = False will remove the arrow. |
-[setController()](#cardsetcontroller) | Changes a card's controller. |
-[getIndex](#cardgetindex) | Returns the current index (z-value) of the card in a group. |
-[setIndex()](#cardsetindex) | Sets the current index (z-value) of the card in a group. |
+[index](#cardindex) | the current index (z-value) of the card in the group it is in. |
 [select()](#cardselect) | Adds the card to the current selection. |
 [target()](#cardtarget) | Targets the card, or removes target if active = False. |
 [targetedBy](#cardtargetedby) | Returns the player OBJECT who is targeting the card. |
-[width()](#cardwidth) | Returns the card's width as defined by the game. |
-[height()](#cardheight) | Returns the card's height as defined by the game. |
 [sendToBack()](#cardsendtoback) | Sends the card behind all other cards on the TABLE ONLY |
 [sendToFront()](#cardsendtofront) | Sends the card in front of all other cards on the TABLE ONLY |
+[set](#cardset) | The name of the expansion set that the card belongs to |
+[setId](#cardsetId) | The GUID of the expansion set that the card belongs to |
 [peek()](#cardpeek) | Reveals the identity of the card to the local player while keeping it face-down. |
-[delete()](#carddelete) | Eliminates the card from the game. | 2013/09/10 3.1.91
+[delete()](#carddelete) | Eliminates the card from the game. | 
+[offset()](#cardoffset) | a new coordinate tuple (x,y) slightly offset from the card's current position |
+[isInverted()](#cardisinverted) | Checks to see if the card would be inverted at the given y coordinate |
+[resetProperties()](#cardresetproperties) | Clears all changes made to card properties, restoring their original values |
 
 <a name="cardid" />
 ## card._id
@@ -1137,6 +1140,11 @@ print card.Suit
 >>> 'Hearts'
 ```
 
+<a name="resetproperties" />
+## card.resetProperties()
+
+**FUNCTION**; Removes all changes made to a card's properties, restoring them to their original values (from the set definition).
+
 <a name="cardowner" />
 ## card.owner
 
@@ -1151,12 +1159,24 @@ notify("{} is the owner of {}.".format(owner, card))
 <a name="cardcontroller" />
 ## card.controller
 
-Returns the [Player object](#playerClass) of the player who currently controls that card.  The controller is the player who can manipulate the card.
+**PROPERTY**; the [Player object](#playerClass) of the player who currently controls that card.  Only the controller is able to manipulate the card manually, and Python will return a warning message if a script attempts to manipulate a card its controller does not control.
 
+**GET**
 ```python
 controller = card.controller
 notify("{} is the controller of {}.".format(owner, card))
 >>> Sam is the controller of Ace of Spades.
+```
+**SET**
+
+Setting control to a player mimics the functionality of the "pass control to --> " menu option when you right-click a card.  The [Player object](#playerClass) will become the controller of the card.
+
+While it is possible to take control of other player's cards, this will soon be removed from the code base.
+
+```python
+card.controller = players[1]   #will pass control to your opponent (in two-player games)
+notify("{} passes control of {} to {}.".format(me, card, players[1]))
+>>> Joseph passes control of Six of Hearts to Jane.
 ```
 
 <a name="cardgroup" />
@@ -1207,30 +1227,47 @@ notify("{} flips {} face-down.".format(me, card))
 <a name="cardalternate" />
 ## card.alternate
 
-Returns the **STRING**  Alternate Form that the card is currently in, as defined by the alternate's Type in the set xml.  If the card is in its standard Form, it will return a blank string instead.
+**PROPERTY**; the **STRING**  Alternate Form that the card is currently in, as defined by the alternate's Type in the [set XML](set-definition#alternates).
 
+The card's default Form is denoted as an empty string.
+
+**GET**
 ```python
 alternate = card.alternate
 print alternate
 >>> ''
 ```
 
-<a name="cardsize" />
-## card.size()
-
-Returns the **STRING** identifier name assigned to the card's custom size.  If the card is using the default card size, it returns "default".
-
+**SET**
+```python
+card.alternate = 'alt1'
+```
 
 <a name="cardalternates" />
-## card.alternates()
+## card.alternates
 
-Returns a **List** of all Alternate Forms of a card, as defined by the alternate's Type in the set xml.  If the card has no alternate forms, the list will be empty.
+**READ-ONLY PROPERTY**; The **List** of all Alternate Forms available on a card, as defined by the alternate's Type in the [set XML](set-definition#alternates).  If the card has no alternate forms, the list will be empty.
 
 ```python
-alternateList = card.alternates()
+alternateList = card.alternates
 print alternateList
 >>> ['altA', 'altB']
 ```
+
+<a name="cardsize" />
+## card.size
+
+**READ ONLY PROPERTY**; the **STRING** identifier name assigned to the card's custom size.  If the card is using the default card size, it returns ``"Default"``.
+
+<a name="cardwidth" />
+## card.width
+
+**READ ONLY PROPERTY**; the current **INTEGER** width value of the card as defined by the card's custom size data in [game definition](#definition.xml#wiki-card).
+
+<a name="cardheight" />
+## card.height
+
+**READ ONLY PROPERTY**; the current **INTEGER** height value of the card as defined by the card's custom size data in [game definition](#definition.xml#wiki-card).
 
 <a name="cardalternateproperty" />
 ## card.alternateProperty(alt, prop)
@@ -1248,19 +1285,30 @@ print altProperty
 >>> "Hearts"
 ```
 
-<a name="cardswitchto" />
-## card.switchTo(type = None)
+<a name="cardset" />
+## card.set
 
-| Argument | Type    |Description |
-|----------|---------|------------|
-| type | String | **(OPTIONAL)** The Alternate Form to switch to. |
+**READ-ONLY PROPERTY**; the **STRING** name of the expansion set that the card belongs to.
 
-This will swap the card to the specified Alternate Form 'type', if one exists.
-
-if no *type* is specified, the card will revert to its standard form.
+**GET**
 
 ```python
-card.switchTo('altA')
+cardSet = card.set
+print cardSet
+>>> "Base Set"
+```
+
+<a name="cardsetid" />
+## card.setId
+
+**READ-ONLY PROPERTY**; the **STRING** GUID of the expansion set that the card belongs to.
+
+**GET**
+
+```python
+cardSetId = card.setId
+print cardSetId
+>>> "6fafefa7-ca00-4a40-9940-4a57d8d26ae1"
 ```
 
 <a name="cardpeek" />
@@ -1278,24 +1326,6 @@ if not card.isFaceUp:
     card.peek()
     notify("{} is peeking at {}.".format(me, card))
 >>> Diane is peeking at Queen of Spades.
-```
-
-<a name="cardsetcontroller" />
-## card.setController(player)
-*New in Octgn 3*
-
-| Argument | Type    |Description |
-|----------|---------|------------|
-| player | [Player object](#playerClass) | the player to pass control to. |
-
-This function mimics the functionality of the "pass control to --> player name" menu option when you right-click a card.  The [Player object](#playerClass) will become the controller of the card.
-
-While it is possible to take control of other player's cards, this will soon be removed from the code base.
-
-```python
-card.setController(players[1])   #will pass control to your opponent (in two-player games)
-notify("{} passes control of {} to {}.".format(me, card, players[1]))
->>> Joseph passes control of Six of Hearts to Jane.
 ```
 
 <a name="cardorientation" />
@@ -1331,10 +1361,39 @@ notify("{} rotated {} by 90 degrees.".format(me, card))
 >>> Jacques rotated Ace of Spades by 90 degrees.
 ```
 
+<a name="cardfilter" />
+## card.filter
+
+**PROPERTY**; the color of the filter drawn over the card, affecting the visible tint of the card's image.
+
+Filter colors are formatted as **STRING** hex values with the convention `"#aarrggbb"`, where `aa` is the alpha transparency value of the filter (`ff` is fully opaque, `00` is fully transparent).   A color value of `"None"` means there is no filter on the card.
+
+**GET**
+
+```python
+color = card.filter
+return color
+>>> '#4433AAFF'
+```
+
+**SET**
+
+Sets the filter color for the card, replacing any previous color that may already be drawn.  Setting a value of `"None"` will remove the filter from the card.
+
+```python
+AttackFilter = "#44ff0000" # Red
+card.filter = AttackFilter
+```
+
+
 <a name="cardhighlight" />
 ## card.highlight
 
-Returns the color of the highlight that is currently drawn around the card.  The returning value is a **STRING** in HEX (#rrggbb) color format, or None if no highlight is currently on the card.
+**PROPERTY**; the color of the highlight border drawn around the card.
+
+Highlight colors are formatted as **STRING** hex values with the convention `"#rrggbb"`.  A color value of `"None"` means there is no highlight on the card.
+
+**GET**
 
 ```python
 color = card.highlight
@@ -1342,11 +1401,12 @@ return color
 >>> '#33AAFF'
 ```
 
-It can also Set a highlight color for the card, replacing any previous color that may already be drawn.  To simplify this, it is recommended to declare constants in your script file to refer to specific colors.
+**SET**
+
+Sets the highlight color for the card, replacing any previous color that may already be drawn.  Setting a value of `"None"` will remove the highlight from the card.
 
 ```python
 AttackColor = "#ff0000" # Red
-
 card.highlight = AttackColor
 ```
 
@@ -1371,37 +1431,59 @@ print y
 
 NOTE: This will NOT move the card around on the table, use [card.moveToTable()](#cardmovetotable) instead.
 
-<a name="cardgetindex" />
-## card.getIndex
+<a name="cardoffset" />
+## card.offset(x = card.position[0], y = card.position[1])
 
-Returns an **INTEGER** of the card's index in the group it is located in.  Index's are always **INTEGER** values of 0 or larger.
+**FUNCTION**; Returns a tuple (x,y) of **INTEGER** coordinates, slightly offset with respect to the passed card's position on the table.
 
-In a pile, an index of 0 is the top of the deck.
-
-In a hand, an index of 0 is the left-most card.
-
-On the table, an index of 0 is the card furthest to the back (behind all other cards).
-
-```python
-index = card.getIndex
-print index
->> 3
-```
-
-<a name="cardsetindex" />
-## card.setIndex(index)
+This method takes into account whether the table is two-sided, if the y coordinate is in the inverted area of the table, and the dimensions of the cards.
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| index | Integer | The index value to move the card to on the table. (Must be 0 or greater) |
+| x | integer | **OPTIONAL** x coordinate to offset from |
+| y | integer | **OPTIONAL** y coordinate to offset from |
 
-Moves the card to the specified *index* value on the table.  In OCTGN, a card's index determines the order in which cards are 'stacked' on other cards.  A card with an index of 0 is on the 'bottom', behind all other cards.
+An **OPTIONAL** set of x and y coordinates can be passed which will replace the x and y values pulled from the card's position.
+
+<a name="cardisinverted" />
+## card.isInverted(y = card.position[1])
+
+**FUNCTION**; Returns a **BOOLEAN** value if the card is inverted (upside down) on the table.
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| y | integer | **OPTIONAL** y-coordinate on the table|
+
+An **OPTIONAL** y coordinate argument can be passed.  The function will return **TRUE** if the card would be inverted at the specified y-coordinate.
+
+<a name="cardindex" />
+## card.index
+
+**PROPERTY**; the non-negative **INTEGER** index value of the card in the group it is currently located in.  
+
+On the table, an index of 0 is the card furthest to the back (behind all other cards).
+
+In a hand, an index of 0 is the left-most card.
+
+In a pile, an index of 0 is the top of the deck.
+
+**GET**
 
 ```python
-card.setIndex(5)
+cardIndex = card.index
+print cardIndex
+>> 3
+```
+**SET**
+
+Moves the card to the specified *index* value on the table.
+
+NOTE: This setter only works for cards on the table.  For cards in hands or piles, use [card.moveTo()](#cardmoveto) instead.
+
+```python
+card.index = 5
 ```
 
-NOTE: This function only works for cards on the table.  For cards in hands or piles, use [card.moveTo()](#cardmoveto) instead.
 
 <a name="cardsendtoback" />
 ## card.sendToBack()
@@ -1527,7 +1609,9 @@ Adds the card to current selection, or creates a selection if one is not already
 <a name="cardanchor" />
 ## card.anchor
 
-Returns True if the card is anchored to the table, preventing players from manually moving it via drag-clicking.  This will not prevent Python from moving the card via [``card.moveToTable()``](#cardmovetotable).  Will return False if the card is not anchored.
+**BOOLEAN Property**, anchors the card to the table, preventing players from manually moving it via drag-clicking. This will not prevent Python from moving the card via [``card.moveToTable()``](#cardmovetotable).
+
+**GET**
 
 ```python
 isAnchored = card.anchor
@@ -1535,7 +1619,7 @@ return isAnchored
 >>> False
 ```
 
-It can also Set the anchor status for the card, by setting it to True.  To turn off the anchor status, set it to False.
+**SET**
 
 ```python
 card.anchor = True
@@ -1576,16 +1660,6 @@ If `active` is set to *True*, this will draw an arrow from the card, pointing to
 
 If `active` is set to *False*, it will remove all targeting arrows originating from the card (currently, the `target` card is irrelevant in this case).  It will not remove arrows pointing to it.
 
-<a name="cardwidth" />
-## card.width()
-
-Returns the **INTEGER** width value of the card as defined in the [game definition](#definition.xml#wiki-card).
-
-<a name="cardheight" />
-## card.height()
-
-Returns the **INTEGER** height value of the card as defined in the [game definition](#definition.xml#wiki-card).
-
 <a name="carddelete" />
 ## card.delete()
 
@@ -1605,163 +1679,142 @@ These are specialized functions that are executed when specific game events are 
 The following events are listed by their XML EVENT NAME, as used in the `name` attribute in the `<event>` element. The name of the corresponding Python function is defined as you choose in the `action` attribute.  As an example:
 
 ```xml
-<event name="OnMoveCards" action="moveCards" />
+<event name="OnCardsMoved" action="moveCards" />
 ```
-would use the OnMoveCards event, which would pass the appropriate variables to your python function
+would use the OnCardsMoved event, and passes the arguments as a variable to the `action` python function:
 
 ```python
-def moveCards()
+def moveCards(args):
+    cards = args.cards
 ```
 
-NOTE: The variables, if any, are passed IN THE ORDER WHICH THEY ARE LISTED HERE.
+For events that include arguments, those arguments are stored in the `args` object which get passed to the python function.  If the event does not pass any arguments (the [OnTableLoaded](#ontableloaded) event, for example), then no arguments should be included in the python function.
 
  EVENT NAME | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
-[OnTableLoad](#ontableload) | Triggers when the table initally loads |
-[OnGameStart](#ongamestart) | Triggers  when the table initially loads, and after each game restart |
-[OnPlayerConnect](#onplayerconnect) | Triggers when a player reconnects to a game |
-[OnPlayerLeaveGame](#onplayerleavegame) | Triggers when a player leaves a game |
-[OnLoadDeck](#onloaddeck) | Triggers when a player loads a deck |
-[OnChangeCounter](#onchangecounter) | Triggers when a player adjusts one of their counters |
-[OnEndTurn](#onendturn) | Triggers when a player ends their turn |
-[OnTurn](#onturn) | Triggers when a player has interrupted the ending of a turn |
-[OnTargetCard](#ontargetcard) | Triggers when a player targets a card |
-[OnTargetCardArrow](#ontargetcardarrow) | Triggers when a player draws a target arrow between two cards |
+[OnTableLoaded](#ontableloaded) | Triggers when the table initally loads |
+[OnGameStarted](#ongamestarted) | Triggers  when the table initially loads, and after each game restart |
+[OnPlayerConnected](#onplayerconnected) | Triggers when a player reconnects to a game |
+[OnPlayerQuit](#onplayerquit) | Triggers when a player leaves a game |
+[OnDeckLoaded](#ondeckloaded) | Triggers when a player loads a deck |
+[OnCounterChanged](#oncounterchanged) | Triggers when a player adjusts one of their counters |
+[OnTurnPassed](#onturnpassed) | Triggers when a player ends their turn |
+[OnTurnPaused](#onturnpaused) | Triggers when a player has interrupted the ending of a turn |
+[OnCardTargeted](#oncardtargeted) | Triggers when a player targets a card |
+[OnCardArrowTargeted](#oncardarrowtargeted) | Triggers when a player draws a target arrow between two cards |
 [OnMoveCards](#onmovecards) | Triggers when a player moves cards |
-[OnScriptedMoveCards](#onscriptedmovecards) | Triggers when a player moves cards |
+[OnScriptedCardsMoved](#onscriptedcardsmoved) | Triggers when a player moves cards |
 [OnPlayerGlobalVariableChanged](#onplayerglobalvariablechanged) | Triggers when a player's global variable changes |
 [OnGlobalVariableChanged](#onglobalvariablechanged) | Triggers when a global variable changes |
-[OnCardClick](#oncardclick) | Triggers when a player clicks a card |
-[OnCardDoubleClick](#oncarddoubleclick) | Triggers when a player double-clicks a card |
+[OnCardClicked](#oncardclicked) | Triggers when a player clicks a card |
+[OnCardDoubleClicked](#oncarddoubleclicked) | Triggers when a player double-clicks a card |
 [OnMarkerChanged](#onmarkerchanged) | Triggers when a card's markers change |
 
+<a name="ontableloaded" />
+## OnTableLoaded
 
+Triggers when the table is loaded up for the first time.  It will not trigger when you restart a game.
 
-<a name="ontableload" />
-## OnTableLoad
+OnTableLoaded passes no arguments.
 
-This event triggers when the table is loaded up for the first time.  It will not trigger when you restart a game.
-
-It does not pass any variables.
-
-
-<a name="ongamestart" />
+<a name="ongamestarted" />
 ## OnGameStart
 
-This event triggers when the table is initially loaded, as well as during a game restart.  It does not pass any variables.
+Triggers when the table is initially loaded, as well as during a game restart.
 
+OnGameStart passes no arguments.
 
-<a name="onplayerconnect" />
-## OnPlayerConnect
+<a name="onplayerconnected" />
+## OnPlayerConnected
+
+Triggers when a player successfully reconnects to the game.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | player | [Player object](#playerClass) | The player that reconnected to the game. |
 
+<a name="onplayerquit" />
+## OnPlayerQuit
 
-This event triggers when a player successfully reconnects to the game.
-
-
-<a name="onplayerleavegame" />
-## OnPlayerLeaveGame
+This event triggers when a player leaves the game, either through a disconnection, or by terminating the game window (intentionally or through a crash).
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | player | [Player object](#playerClass) | The player leaving the game. |
 
-This event triggers when a player leaves the game, either through a disconnection, or by terminating the game window (intentionally or through a crash).
+NOTE that since the player is no longer in the game, elements of their [Player object](#playerClass) data may be unusable or missing.
 
-NOTE that since the player is no longer in the game, parts of the [Player object](#playerClass)'s data may be unusable or missing.
+<a name="ondeckloaded" />
+## OnDeckLoaded
 
-
-<a name="onloaddeck" />
-## OnLoadDeck
+Triggers when a player loads a deck.  Note that the event does not know which cards were loaded, just the groups in which cards were loaded into.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | player | [Player object](#playerClass) | The player that loaded the deck. |
 | groups | list\<[Group object](#cardClass)> | List of groups that cards were added to. |
 
-
-This event triggers when a player loads a deck.  Note that the event does not know which cards were loaded, just the groups in which cards were loaded into.
-
-
-
 <a name="onchangecounter" />
 ## OnChangeCounter
+
+Triggers when a player's counter is changed.  It does not pass the player who performed the change.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | player | [Player object](#playerClass) | The player whose counter was changed. |
 | counter | [Counter object](#playercounters) | The counter that was changed. |
-| oldValue | integer | The original value of the counter. |
-
-
-This event triggers when a player's counter is changed.  It does not pass the player who performed the change.
+| value | integer | The original value of the counter. |
+| scripted | boolean | True if the counter was changed via Python.
 
 Since `counter` is a [Counter object](#playercounters), it can be directly manipulated.  For example, to return the the new value of the counter, use `player.counter`.
 
+<a name="onturnpaused" />
+## OnTurnPaused
 
-
-<a name="onendturn" />
-## OnEndTurn
-
-| Parameter | Type    |Description |
-|----------|---------|------------|
-| player | [Player object](#playerClass) | The player whose turn is ending. |
-
-
-This event triggers when the player turn changes, and passes the player who is ending their turn.
-
-
-
-
-<a name="onTurn" />
-## OnTurn
-
-(UNFINISHED, NEEDS VERIFICATION)
+Triggers when a player interrupts the ending of a turn by toggling the yellow PAUSE symbol on the player tabs.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
-| player | [Player object](#playerClass) |  |
+| player | [Player object](#playerClass) | The player who toggled the pause. |
 
+<a name="onturnpassed" />
+## OnTurnPassed
 
-This event triggers when a player interrupts the ending of a turn by toggling the yellow PAUSE symbol on the player tabs.
+Triggers when the player passes the turn to another player.
 
-TODO: Verify if the event passes the player who is pausing the turn, or the player whose turn is being paused.
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | The player who passing the turn. |
 
+<a name="oncardtargeted" />
+## OnCardTargeted
 
-
-<a name="ontargetcard" />
-## OnTargetCard
+Triggers when a card is targeted, or de-targeted.  This will trigger for both the manual targetting (shift-click the card), and the python [`card.target()`](#cardtarget) function.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | player | [Player object](#playerClass) | The player targeting the card |
 | card | [Card object](#cardClass) | The card being targeted. |
-| isTargeted | boolean | True if the card was targeted, False if it was de-targeted. |
+| targeted | boolean | True if the card was targeted, False if it was de-targeted. |
+| scripted | boolean | True if the card was targeted via Python.
 
+<a name="oncardarrowtargeted" />
+## OnCardArrowTargeted
 
-This event triggers when a card is targeted, or de-targeted.  This will trigger for both the manual targetting (shift-click the card), and the python [`card.target()`](#cardtarget) function.
-
-
-<a name="ontargetcardarrow" />
-## OnTargetCardArrow
+Triggers when a target arrow is drawn between fromCard and toCard.  This will trigger for both the manual targetting (shift-drag one card to the other), and the python [`card.targetArrow()`](#cardtarget) function.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | player | [Player object](#playerClass) | The player targeting the card |
 | fromCard | [Card object](#cardClass) | The card at the base of the arrow. |
 | toCard | [Card object](#cardClass) | The card at the point of the arrow. |
-| isTargeted | boolean | True if the arrow was drawn, False if it was removed. |
-
-
-This event triggers when a target arrow is drawn between fromCard and toCard.  This will trigger for both the manual targetting (shift-drag one card to the other), and the python [`card.targetArrow()`](#cardtarget) function.
-
+| targeted | boolean | True if the arrow was drawn, False if it was removed. |
+| scripted | boolean | True if the card was targeted via Python.
 
 <a name="onplayerglobalvariablechanged" />
 ## OnPlayerGlobalVariableChanged
 
+Triggers when a player's global variable gets changed via the python [`player.setGlobalVariable()`](#playersetglobalvariable) function.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
@@ -1770,10 +1823,12 @@ This event triggers when a target arrow is drawn between fromCard and toCard.  T
 | oldValue | [Player object](#playerClass) | The original value of the variable |
 | value | [Player object](#playerClass) | The new value |
 
-This event triggers when a player's global variable gets changed via the python [`player.setGlobalVariable()`](#playersetglobalvariable) function.
+
 
 <a name="onglobalvariablechanged" />
 ## OnGlobalVariableChanged
+
+Triggers when a global variable gets changed via the python [`setGlobalVariable()`](#setglobalvariable) function.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
@@ -1781,59 +1836,51 @@ This event triggers when a player's global variable gets changed via the python 
 | oldValue | [Player object](#playerClass) | The original value of the variable |
 | value | [Player object](#playerClass) | The new value |
 
-This event triggers when a global variable gets changed via the python [`setGlobalVariable()`](#setglobalvariable) function.
+<a name="oncardclicked" />
+## OnCardClicked
 
-<a name="oncardclick" />
-## OnCardClick
-
+Triggers whenever a card is clicked.  mouseButton is an integer value, with `0` being the left button and `2` being the right button.  keysDown is a list of all key names being held while the card is clicked.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | card | [Card object](#cardClass) | The card being clicked |
 | mouseButton | integer | the mouse button which clicked the card |
 | keysDown | list<string> | A list of **STRING** key names |
-
-This event triggers whenever a card is clicked.  mouseButton is an integer value, with `0` being the left button and `2` being the right button.  keysDown is a list of all key names being held while the card is clicked.
 
 NOTE: The 'middle' mouse button (scroll wheel) has reserved usage in OCTGN and will not trigger this event.
 
-<a name="oncarddoubleclick" />
-## OnCardDoubleClick
+<a name="oncarddoubleclicked" />
+## OnCardDoubleClicked
 
+Triggers whenever a card is double-clicked.  `mouseButton` is an **integer**, with `0` being the left button.  `keysDown` is a **list** of all key names being held while the card is clicked.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | card | [Card object](#cardClass) | The card being clicked |
 | mouseButton | integer | the mouse button which clicked the card |
 | keysDown | list<string> | A list of **STRING** key names |
-
-This event triggers whenever a card is double-clicked.  `mouseButton` is an **integer**, with `0` being the left button.  `keysDown` is a **list** of all key names being held while the card is clicked.
 
 NOTE: The 'middle' mouse button (scroll wheel) has reserved usage in OCTGN and will not trigger this event.  The 'right' mouse button does not trigger this event either.
 
 <a name="onmarkerchanged" />
 ## OnMarkerChanged
 
-
-| Parameter | Type    |Description |
-|----------|---------|------------|
-| card | [Card object](#cardClass) | The card whose markers are changed |
-| markerName | string | the name of the marker being changed |
-| oldValue | integer | The old value of the marker |
-| newValue | integer | The new value of the marker |
-| isScriptChange | boolean | True if Python changed the values, False if manually changed |
-
-This event triggers whenever a marker's value is changed on a card.  Note that markerName is a string and not a Marker object, however the marker object can be returned by
+Triggers whenever a marker's value is changed on a card.  Note that markerName is a string and not a Marker object, however the marker object can be returned by
 
 ```python
 card.markers[markerName]
 ```
 
-Note that the isScriptChange parameter can be used to identify if the marker was manually changed by a player, of if Python changed the value.
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| card | [Card object](#cardClass) | The card whose markers are changed |
+| markerName | string | the name of the marker being changed |
+| value | integer | The old value of the marker |
 
+<a name="oncardsmoved" />
+## OnCardsMoved
 
-<a name="onmovecards" />
-## OnMoveCards
+Triggers when one or more cards are simultaneously moved from one location to another manually. As cards in a selection can be moved simultaneously, many of the arguments are passed as lists in a single trigger.  This will require the function to iterate through the lists to match up all values.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
@@ -1841,28 +1888,24 @@ Note that the isScriptChange parameter can be used to identify if the marker was
 | cards | list\<[Card object](#cardClass)> | the cards being moved |
 | fromGroups | list\<[Group object](#groupClass)> | the original groups of the cards |
 | toGroups | list\<[Group object](#groupClass)> | the new groups for the cards |
-| oldIndexs | list\<integer> | the original z-indexes of the cards |
-| indexs | list\<integer> | the new z-indexes of the cards |
-| oldX | list\<integer> | the old X coordinates of the cards |
-| oldY | list\<integer> | the old Y coordinates of the cards |
-| x | list\<integer> | the new X coordinates of the cards |
-| y | list\<integer> | the new Y coordinates of the cards |
+| indexs | list\<integer> | the original z-indexes of the cards |
+| xs | list\<integer> | the old X coordinates of the cards |
+| ys | list\<integer> | the old Y coordinates of the cards |
 | highlights | list\<string> | the original highlight colors on the cards |
 | markers | list\<dictionary> | the original marker dictionaries on the cards |
-| faceup | list\<boolean> |the faceup statuses of the card |
-This event triggers when one or more cards are simultaneously moved from one location to another. As cards in a selection can be moved simultaneously, the parameters `cards` `fromGroups` `toGroups` `oldIndexs` `indexs` `oldX` `oldY` `X` `Y` `highlights` `markers` and `faceup` are all passed as lists in a single trigger.  This will require the function to iterate through the lists to match up all values.
+| faceups | list\<boolean> |the faceup statuses of the card |
 
 An example of iterating through the lists, while matching the variables to the list index of the card:
 
 ```python
-def moveCardFunction(player, cards, fromGroups, toGroups, oldIndexs, oldX, oldY, X, Y, highlights, markers, faceup):
+def moveCardFunction(args):
 	index = 0
-	for card in cards:
-		oldCoords = (oldX[index], oldY[index])
-		newCoords = (X[index], Y[index])
-		group = toGroups[index]
-		highlight = highlights[index]
-		notify("{} moves {} to {}.".format(player, card, group))
+	for card in args.cards:
+		oldCoords = (args.xs[index], args.ys[index])
+		newCoords = (card.position[0], card.position[1])
+		group = args.toGroups[index]
+		highlight = args.highlights[index]
+		notify("{} moves {} to {}.".format(args.player, card, args.group))
 			>>> "Janson moves Ace of Spades to Deck"
 		index += 1
 ```
@@ -1871,10 +1914,10 @@ NOTE: the `highlight` list items will be in a **STRING** HEX (#rrggbb) color for
 
 The `marker` list items will be in a **STRING** equivalent of the [Marker object](#cardmarkers), and will need to be converted to the marker dictionary via eval()
 
-<a name="onscriptedmovecards" />
-## OnScriptedMoveCards
+<a name="onscriptedcardsmoved" />
+## OnScriptedCardsMoved
 
-(see previous)
+Triggers when one or more cards are simultaneously moved from one location to another via a python function.  See [OnCardsMoved](#oncardsmoved) for functionality.
 
 
 ----------
