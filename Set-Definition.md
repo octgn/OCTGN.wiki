@@ -49,6 +49,7 @@ Inside of a `card` element, you can have `property`'s. Here are the required att
 * `name` - Name of the property. Must have already been defined in the [Game Definition](Game Definition)
 * `value` - Value of the property. Can be almost anything you like.
 
+<a name="alternates" />
 # Card Alternates
 
 Any `card` can have alternate property sets(include name) defined in the set xml.
