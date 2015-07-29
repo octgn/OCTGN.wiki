@@ -1,28 +1,8 @@
-Set Definitions are simply xml files that define cards in a specific set of a game.
+The Set Definition (also called as Set Def, set xml, set.xml) is an `.xml` file which defines a single set (or expansion) of the game.  It originates from the modular nature of collectible card games, where new cards are periodically released in groups referred to as "sets" or "expansions".
 
-# File Structure
+The Set Definition contains the raw data for the cards used in a game, including all custom properties (defined in [[definition.xml]]) of the card.  It can also define specific properties of the set itself, such as the "booster pack" information required to generate card pools for [[Limited Game]] play.
 
-     + set.xml (Must be named exactly this)
-     + cards (Not required. You may include card images in a set, but it is prefered to use [Card Packages](Card package) so your definition isn't to large to download)
-     | + cardGuid.png (Unique GUID of a card.)
-     | + cardGuid.altType.png (Unique GUID of the same card, with the image for its 'altType' alternate form corresponding to that alternate's 'type' tag.)
-     |
-     + markers (If any markers come with your set, you could put them here)
-
-We will refer to this package as `SetPackage1`. Once you are complete with `SetPackage1`, you will need to include it into your [o8g](Game Definition). This is the strucure to do so.
-
-     + definition.xml
-     + Sets 
-     | + `SetPackage1` Guid (aka 8384b250-da8b-43cb-aa60-9605a3cc18f8)
-       | + set.xml
-       | + cards
-         | + cardGuid.png (Unique GUID of a card.)
-         | + cardGuid.altType.png (Unique GUID of a card.)
-       | + markers (If any markers come with your set, you could put them here)
-
-# set.xml
-
-For an example on how to write a `set.xml`, check out the [Dominoes set.xml](https://raw.githubusercontent.com/kellyelton/dominoes/master/dominoes.o8g/Sets/Dominoes/set.xml)
+# Set XML Structure
 
 The root element of a `set.xml` is the `set` element. These are the attributes(all are required)
 * `name` - Name of the set. Can be whatever you like
@@ -61,7 +41,7 @@ Here is an example
 
 ```xml
   <cards>
-    <card id="50d634aa-9aed-4583-81d6-c3097c090271" name="jim" size="Wide Card" >
+    <card id="50d634aa-9aed-4583-81d6-c3097c090271" name="jim" size="Wide" >
         <property name="fruit" value="banana"/>
         <property name="stamina" value="1"/>
     </card>
