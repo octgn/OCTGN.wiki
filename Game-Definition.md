@@ -27,7 +27,7 @@ The following is the required folder structure for the game definition:
 
 NOTES:
 - [[definition.xml]] is the ONLY file allowed in the root folder.  All other files should be placed within subfolders.  This includes all additional resources defined within [[definition.xml]] such as python scripts, images for Counters, Groups, table boards and backgrounds, and [[ProxyGenerator]] files.
-- [[set.xmll]] is the ONLY file allowed in the `{setName}` subfolders.
+- [[set.xml]] is the ONLY file allowed in the `{setName}` subfolders.
 - {GUID} file names for images must match to the GUID of the card/marker in set.xml that the image belongs to; remove the curly brackets. 
 - {alt} is used in the case of alternate cards, and should match the identifier name for the alternate card you want to link the image to.  If the image is linked to the "default" card, or there are no alternates for the card, ignore this section of the filename (i.e. use `{GUID}.{img}`).
 - {img} file extensions represent any supported image file type (`.jpg`, `.png`, `.bmp`)
