@@ -32,6 +32,27 @@ TODO
 
 ## <a name="cards">`<cards>`</a>
 
+
+```xml
+  <cards>
+    <card id="50d634aa-9aed-4583-81d6-c3097c090271" name="jim" size="Wide" >
+        <property name="fruit" value="banana"/>
+        <property name="stamina" value="1"/>
+    </card>
+    <card id="92abea24-1caa-49ee-bfbf-f696d64b20d3" name="joe">
+        <property name="fruit" value="pear"/>
+        <property name="stamina" value="12"/>
+        <alternate name="joe apple" type="altfruit1">
+            <property name="fruit" value="apple"/>
+        </alternate>
+        <alternate name="joe orange" type="altfruit2">
+            <property name="fruit" value="orange"/>
+            <property name="stamina" value="15"/>
+        </alternate>
+    </card>
+  <cards>
+```
+
 Contains any number of child `<card>` elements, each one representing a single card.
 
 ### `<card>`
@@ -58,30 +79,8 @@ Here are the required attributes for `<property>`:
 You do not need to assign a value to every defined custom property.  If you choose to omit certain properties, then OCTGN will consider the missing property's value to be empty.
 
 <a name="alternate" />
-# `<alternate>`
+### `<alternate>`
 
 Some cards may have "alternate" forms to them.  These are a different set of properties and images that are assigned to the same card object, which can be "swapped" back and forth in-game.  An example of this is a card with two faces, or a card which can "transform".  All alternates of a given card share the same GUID, since they are still the same card.
 
 The attributes and child elements of `<alternate>` are the same as for `<card>`, with one exception.  Instead of the `id` attribute for the GUID, an alternate uses the `type` attribute.  This is a identifier name associated with the specific alternate, which is used by python to switch back and forth between alternates.  It is also used to match alternates to different image files, using the filename syntax `{cardGUID}.{type}.{img}`.  The `type` identifier is unique within a card, but can be used by multiple cards.  Only alphanumerical characters are allowed.
-
-Here is an example of `<cards>` with all of its child elements:
-
-```xml
-  <cards>
-    <card id="50d634aa-9aed-4583-81d6-c3097c090271" name="jim" size="Wide" >
-        <property name="fruit" value="banana"/>
-        <property name="stamina" value="1"/>
-    </card>
-    <card id="92abea24-1caa-49ee-bfbf-f696d64b20d3" name="joe">
-        <property name="fruit" value="pear"/>
-        <property name="stamina" value="12"/>
-        <alternate name="joe apple" type="altfruit1">
-            <property name="fruit" value="apple"/>
-        </alternate>
-        <alternate name="joe orange" type="altfruit2">
-            <property name="fruit" value="orange"/>
-            <property name="stamina" value="15"/>
-        </alternate>
-    </card>
-  <cards>
-```
