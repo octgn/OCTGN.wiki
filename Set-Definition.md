@@ -25,10 +25,77 @@ Every set.xml file must have a root element called `set`. This contains all the 
 
 
 ## <a name="packaging">`<packaging>`</a>
-TODO
 
-## <a name="markers">`<markers`</a>
-TODO
+Defines the contents of the "booster" packs associated with this set, to be used by OCTGN's [[Limited Game]] functionality.  Any number of `<pack>` child elements can be included, each one representing a different type of pack.  The following is a sample of a set with two defined packaging options:
+
+```xml
+  <packaging>
+    <pack name="Booster" id="68a6bf36-13df-4b77-82fb-a20864043e59">
+      <options>
+        <option probability="0.25">
+          <pick qty="1" key="Rarity" value="Super Rare" />
+        </option>
+        <option probability="0.75">
+          <pick qty="1" key="Rarity" value="Rare" />
+        </option>
+      </options>
+      <pick qty="2" key="Rarity" value="Uncommon" />
+      <pick qty="5" key="Rarity" value="Common" />
+      <pick qty="1" key="Rarity" value="Basic Resource" />
+    </pack>
+    <pack name="Resource Pack" id="eb05cd61-ce9d-441d-9d41-738409f9b22a">
+      <pick qty="unlimited" key="Rarity" value="Basic Resource" />
+    </pack>
+  </packaging>
+```
+
+### `<pack>`
+
+This element defines the properties of a single pack.  It must include the following attributes:
+
+* `name` - the descriptive name of this pack. This will be used to identify the pack when players are choosing the packs they wish to use when they start a limited game.
+* `id` - a [[GUID]] identifier for this pack.  OCTGN requires this to be unique so that it can network the chosen packs to the other players.
+
+The `<pack>` element can also include any number of `<pick>` and `<options>` child elements.
+
+### `<pick>`
+
+Defines the subsection of cards in the set that should be considered to add to the contents of the pack.  It must include the following attributes:
+
+* `key` - The custom property to be filtering by when selecting cards to add to the pool
+* `value` - The property value from the specified key that must be matched by the filter
+* `qty` - The number of unique cards to be selected from the filtered list of matching cards.  If "unlimited" is used for the `qty` attribute, then the entire filtered selection of cards in this pick will be added to the pack, and players can an unlimited amount of those cards to their decks.
+
+Note that the pack generator will add a _unique _selection of cards for each individual instance of `<pick>` -- it will never duplicate them.  If the filtered selection of cards is less than the defined qty value, then the generated pack will be less than expected.
+
+For example, if a pack should contain 5 different cards where the "Rarity" value is equal to "Common", you would define it as:
+
+```xml
+ <pick qty="5" key="Rarity" value="Common">
+ ```
+
+### `<options>`
+
+This is used when certain slots of a pack has a probability of containing a different subset of cards.  For example, many games have booster packs which contain one "Rare" card, but there is a smaller probability that the card can be replaced by one of a higher rarity.
+
+The `<options>` element has no attributes and contains any number of `<option>` child elements.
+
+Each `<option>` element must include the `probability` attribute, which defines the decimal probability of selecting that option.  It can also include any number of `<pick>` child elements.
+
+All `probability` values MUST add together to equal 1.
+
+## <a name="markers">`<markers>`</a>
+
+Contains any number of child `<marker>` elements, each one representing a single marker object.  Markers are OCTGN's term for the counters (beads, indicators, coins, dice, etc) that players can place onto cards to indicate certain traits or quantities.
+
+Markers can be spread across multiple sets, however a good organizational strategy is to dedicate a single set definition to contain all of the markers your game will use.
+
+The `<marker>` child elements must each contain the following attributes:
+
+* `name` - the name of the marker.  This is the label that is associated with that marker, and will appear when you hover over any marker on a card.  It will also be used as the label in the askMarker python API dialog window.
+* `id` - the [[GUID]] assigned to this marker.  This is the GUID that you want image files to be linked to in order to match the image to the card.
+
+IMPORTANT: All markers defined in a set definition MUST have a corresponding image file located within the `/Markers` subfolder in order for OCTGN to function properly.  It is HIGHLY recommended to keep all marker images within the game definition, and NOT distribute them through [Image Packs](card-package).
 
 ## <a name="cards">`<cards>`</a>
 
