@@ -36,6 +36,6 @@ NOTES:
 
 For further documentation on specific elements of the Game Definition, see:
   * [[definition.xml]]  - defines the game properties
-  * [set.xml]  - defines the cards and/or markers contained within a set
+  * [[set.xml]]  - defines the cards and/or markers contained within a set
   * [Proxy Templates](proxyGenerator)  - Used by OCTGN to generate "Proxy" images of a card if is no image installed for that card
   * [Python Scripting Language](Scripting in Python)  - The scripting language used by OCTGN to provide  advanced scripting for gameplay
