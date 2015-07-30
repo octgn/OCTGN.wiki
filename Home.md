@@ -18,9 +18,9 @@ This is the OCTGN project wiki.  This wiki is mainly community-driven, so please
 * View [ChangeLog](https://github.com/octgn/OCTGN/blob/master/CHANGELOG.md) of OCTGN's update history
 
 # CREATE GAMES ON OCTGN
-* [Game Definition Package](Game Definition) (.o8g) (.nupkg)
+* [[Game Package]] (.o8g) (.nupkg)
  * [[definition.xml]]
- * [set.xml](Set Definition)
+ * [[set.xml]]
  * [[Scripting in Python]]
     * [3.1.0.2 API Reference](OCTGN-Python-3.1.0.2-API-Reference)
     * [3.1.0.1 API Reference](OCTGN-Python-3.1.0.1-API-Reference)
