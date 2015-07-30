@@ -16,14 +16,15 @@ The following is the required folder structure for the game definition:
     ├─ definition.xml
     ├─ {game resources}
     └─ Sets                            
-       └─ {SetName}                * Each "set" gets its own uniquely-named folder with the below contents
-          ├─ Markers               * contains images for markers defined in the set.xml
-          │  └─ {GUID}.{img}       * Marker images are named by their assigned GUID.
-          ├─ Cards                 * contains images for cards defined in the set.xml
-          │  └─ {GUID}.{alt}.{img} * Card images are name by their assigned GUID.
-          ├─ Crops                 * contains images of proxygen art crops for cards defined in the set.xml
-          |  └─ {GUID}.{alt}.{img} * Card crop images are named by their assigned GUID.
-          └─ set.xml
+       └─ {SetName}                   * Each "set" gets its own uniquely-named folder with the below contents
+          ├─ set.xml
+          ├─ Markers                  * contains images for markers defined in the set.xml
+          │  └─ {GUID}.{img}          * Marker images are named by their assigned GUID.
+          ├─ Cards                    * contains images for cards defined in the set.xml
+             ├─ {GUID}.{alt}.{img}    * Card images are name by their assigned GUID.
+             └─ Crops                 * contains images of proxygen art crops for cards defined in the set.xml
+                └─ {GUID}.{alt}.{img} * Card crop images are named by their assigned GUID.
+
 
 NOTES:
 - [[definition.xml]] is the ONLY file allowed in the root folder.  All other files should be placed within subfolders (marked in the structure as `{game resources}`.  This includes all additional resources defined within [[definition.xml]] such as python scripts, images for Counters, Groups, table boards and backgrounds, and [[ProxyGenerator]] files.
