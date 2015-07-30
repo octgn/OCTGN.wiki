@@ -1,34 +1,33 @@
-# Intro
-OCTGN games generate cards based on the info defined in [Sets](Set definition). If you would like to package real card images for your game, this is how you do it.
+OCTGN's [[Game Packages]] contain most of the required data for players to load up and play their favorite games.  However, most games do not include the actual image files for the cards, mainly due to the large nature of image files and the quantity of cards typically included with most games.
+
+The Card Package is a useful package for game developers so they can bundle together the card images for a game and distribute them to their players.  Card Packages use the file extension `.o8c` which is recognized by OCTGN, but are simply constructed as `.zip` archive files with a renamed extension.
 
 # Folder Structure
 
-     + GameId (aka 078eca8b-fdb9-49e3-a572-f2aa42d7535e)
-       | + Sets
-         | + SetId (aka 6d0d0242-f72b-4d1e-80f4-5bc13f33724d)
-           | + Cards
-             | + CardId.png (aka a650cf90-6c29-4f14-afc2-e3da0b440a4d)
-             | + CardId.png
-             | + CardId.png
-             | + CardId.png
-             |
-         | + SetId (aka 6d0d0242-f72b-4d1e-80f4-5bc13f33724d)
-           | + Cards
-             | + CardId.png (aka a650cf90-6c29-4f14-afc2-e3da0b440a4d)
-             | + CardId.png
-             | + CardId.png
-             | + CardId.png
-             |
+Card Packages mimic a similar folder and file naming structure as the [[Game Package]].  A card package can contain card images from multiple sets, by including those sets within the Sets folder.  Note that curly brackets are just used for notation in the below structure and should not be included in the actual file/folder names
+
+    root
+    └─ {gameGUID}
+       └─ Sets
+          └─ {SetGUID}                         
+              └─ Cards                        
+                 ├─ {cardGUID}.{alt}.{img}   
+                 └─ Crops                    
+                    └─ {cardGUID}.{alt}.{img}
+
+Notes:
+
+* All set folders must be named exactly as the GUID of the associated set.
+* {cardGUID} file names for ALL images must match to the GUID of the card (as defined in [[set.xml]]) that the image belongs to.
+* {alt} is used in the case of alternate cards, and should match the identifier name for the alternate card you want to link the image to. If the image is linked to the "default" card, or there are no alternates for the card, ignore this section of the filename (i.e. use {cardGUID}.{img}).
+* {img} file extensions represent any supported image file type (.jpg, .png, .bmp)
+
 #Packaging
 
-In order to distribute this Card Package, you would simply zip up the folder(making sure that if you open the zip file, the folder structure is the same as above) and name it `my name.o8c`.
+Card Packages must be compiled using standard `.ZIP` compression.  Rename the extension to o8c after compiling the folder.  Note that the ONLY item in the root of the archive should be the game's GUID folder.
+
+OCTGN will not accept the card packages during install if the contents of the package were modified after the initial ZIP compression was performed.  If you must make changes to the file, you need to create a new ZIP archive.
 
 #Installing card packs
 
-In the Games Manager page, there will be a button for installing card packages.  Click it, navigate to the location of your card package, load it, then wait for the images to install (could take a while, get a coffee)
-
-#Alternate Images
-
-Some cards may have alternate forms, which have been defined in the [[set definition#card-alternates]].  To include images for alternate forms, you must add 'type' to the end of the GUID in the filename.
-
-For example, if your card's name is 6b50a1da-3234-4008-9735-54c0067be855.jpg, and it has an alternate form with type="backside", then the filename for the alternate's image would be 6b50a1da-3234-4008-9735-54c0067be855.backside.jpg .
+In the Games Manager page, there will be a button for installing card packages.  Click it, navigate to the location of your card package, load it, then wait for the package to install.  Depending on the size and quantity of the packages selected, it could take many minutes to install.
