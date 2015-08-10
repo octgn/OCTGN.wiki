@@ -1,4 +1,4 @@
-This document outlines the Python API version **3.1.0.1** used by OCTGN's scripting engine.  Previous API versions are no longer documented or officially supported by OCTGN.
+This document outlines the Python API version **3.1.0.2** used by OCTGN's scripting engine.  Previous API versions are no longer documented or officially supported by OCTGN.  Note that as of this writing, 3.1.0.2 is NOT available outside of the [[Test build]].
 
  **CONTENTS:** ||
 -------- | --- |
@@ -1333,10 +1333,10 @@ if not card.isFaceUp:
 
 Returns the current orientation, or rotation, value of the card as an **INTEGER** value between 0 and 3.  OCTGN has four pre-defined *constants* that represent each of these values, which are interchangable:
 
-0 = Rot0
-1 = Rot90
-2 = Rot180
-3 = Rot270
+* 0 = Rot0
+* 1 = Rot90
+* 2 = Rot180
+* 3 = Rot270
 
 ```python
 rotation = card.orientation
