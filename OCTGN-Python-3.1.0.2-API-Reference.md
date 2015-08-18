@@ -20,7 +20,7 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
  FUNCTION | DESCRIPTION | LAST REVISION   
 ----------|-------------|---------------
  [askCard()](#askcard) | Shows a dialog box of cards from the database matching certain parameters |
- [selectCard()](#selectcard) | Shows a dialog box of card objects from a list for the user to choose from |
+ [cardDlg()](#carddlg) | Creates a dialog box of card objects from a list for the user to choose from |
  [askChoice()](#askchoice) | Shows a dialog box with multiple buttons that the user can choose from |
  [askInteger()](#askinteger) | Creates a dialog box to input a number |
  [askMarker()](#askmarker) | Shows a dialog box so that the user can choose a marker type and quantity |
@@ -325,35 +325,50 @@ card, quantity = askCard({"Color":"Red","Rank":["Queen", "King"]}, "and")
 >>> choices are [Queen of Hearts, Queen of Diamonds, King of Hearts, King of Diamonds]
 ```
 
-<a name="selectcard" />
-selectCard(cardList, min = 1, max = 1, title = "Choose card", question = None)
+<a name="carddlg" />
+## cardDlg(cardList)
 
-**FUNCTION**; Displays a dialog box with the cards contained in the passed cardList, allowing the user to choose one or more of those cards.
+**Class**; Creates a cardDlg object defining a customized card selection dialog window.
 
+Create a new cardDlg object by assigning it to a variable like so:
 
-| Argument | Type    |Description |
+```python
+dlg = cardDlg(cardList)
+```
+
+where `cardList` is a list of card objects.
+
+The following are optional properties of the cardDlg object which can be set to customize the appearance and functionality of the dialog window:
+
+| Property | Type    | Description |
 |----------|---------|------------|
-| cardList | List | A list of [Card object](#cardClass)s to select from |
-| min | integer | **OPTIONAL** the minimum number of cards allowed to be selected.
-| max | integer | **OPTIONAL** the maximum number of cards allowed to be selected.
-| title | string | **OPTIONAL** A custom title to give to the dialog box. |
-| question | string | **OPTIONAL** text to display inside the dialog box. |
+| title | string | Sets the title label of the dialog window (default is "Choose Card") |
+| text | string | Sets the contents of the multi-line text box inside the dialog window |
+| min | integer | Sets the minimum number cards allowed to be selected (default is 1) |
+| max | string | Sets the maximum number cards allowed to be selected (default is 1) |
 
-Returns the selected cards from the dialog as a **list** of [Card objects](#cardClass).
+Note that if min and max are both set to 1, the functionality of the dialog window will change to allow the user to double-click a card to confirm it.  If the selected cards fall outside the range, then the confirm button will be disabled.
 
-The optional *max* and *min* values determine the quantity of cards allowed to be selected.  If the selected cards fall outside the range, then the confirm button will be disabled.  By default, the dialog will only accept a single selected card (but will still return it in a **List**).
+### cardDlg.show()
 
-The optional *title* is a **STRING** title given to the dialog box.  The default value is "Choose card".
+```python
+cardsSelected = dlg.show()
+```
 
-If a *question* is specified, that text will display in the dialog box, above the displayed card images.
+To display the dialog window, call the `show()` function on the cardDlg object.  It will return a **list** of [Card objects](#cardClass) of the selected cards from the dialog window.
 
-WARNING: The dialog box will show the card image, even if the card is not currently visible to the player.  Ensure that hidden cards are filtered out of the cardList if they are not supposed to be able to see them.
+
+WARNING: The dialog box will show the card image of all cards in cardList, even if the card is not currently visible to the player (i.e. if it is face-down or in a hidden zone).  Ensure that hidden cards are filtered out of the cardList if the player is not supposed to be able to see them.
+
 
 **Example:** 
 ```python
-card = chooseCard([c for c in me.Discard], "These cards are in your discard pile:", "Select a Card" )
-return card
- >> "Three of Hearts"
+dlg = cardDlg([c for c in me.Discard]
+dlg.title = "These cards are in your discard pile:"
+dlg.text = "Select a Card"
+cards = dlg.show()
+return cards
+>>> ["Three of Hearts"]
 ```
 
 <a name="getplayers" />
@@ -874,7 +889,8 @@ The `<groupaction>` game action defined by the game definition will pass the Tab
 [create()](#tablecreate) | creates new cards onto the table, then Returns those cards |
 [isTwoSided()](#tableistwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled. |
 [invertBackground](#tableinvertbackground) | Inverts the background image |
-[setBoardImage()](#tablesetboardimage) | Changes the Board Image of the table |
+[board](#tableboard) | the current game board image layered over the table |
+[boards](#tableboards) | gets the list of all boards available in the game |
 
 <a name="tablecreate" />
 ## table.create(guid, x, y, quantity = 1, persist = False)
@@ -937,19 +953,37 @@ Returns `True` if the local player's background is inverted, else `False`.
 If `True`, inverts the background for the local player.  `False` will set the background to its normal orientation.
 
 
-<a name="tablesetboardimage" />
-## table.setBoardImage(path)
+<a name="tableboard" />
+## table.board
 
-| Argument | Type    |Description |
-|----------|---------|------------|
-| path | string | the path of the board image to switch to |
+**PROPERTY**; the **STRING** game board name that is currently set on the table, as defined by the game board's Name attribute in [the game definition](definition.xml#gameboards).
 
-Changes the board image for the local player. For example, if your game wants to flip the board image upside-down depending on certain game conditions.
+The default game board is always denoted as "Default".
 
-When writing the string for the path, a few important rules to keep in mind:
-- double backslashes \\ must be used as path separators.
-- If the image is bundled in the game definition, a relative path can be used.  Do not start the string with backslashes (i.e. use `table.setBoardImage('Board\\board2.jpg')`  )
-- Although not recommended, you can also target images on the drive (i.e. `table.setBoardImage('c:\\imagepath\\image.png')`  )
+**GET**
+```python
+board = table.board
+print board
+>>> 'Default'
+```
+
+**SET**
+```python
+table.board = 'altBoard'
+```
+
+NOTE: Changing the game board will network the board change to all other players.
+
+<a name="tableboards" />
+## table.boards
+
+**READ-ONLY PROPERTY**; The **List** of all game boards available for the table, as defined by the game board's Name attribute in [the game definition](definition.xml#gameboards).
+
+```python
+boardList = table.boards
+print boardList
+>>> ['Default', 'altBoard']
+```
 
 ----------
 
