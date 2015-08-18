@@ -18,6 +18,7 @@ NOTE: ALL files, images, and other assets used by the game definition must be pl
 *  <a href="#gamemodes">`<gameModes>`</a>
 *  <a href="#globalvariables">`<globalvariables>`</a>
 *  <a href="#card">`<card>`</a>*
+*  <a href="#gameboards">`<gameboards>`</a>
 *  <a href="#table">`<table>`</a>*
 *  <a href="#player">`<player>`</a>*
 *  <a href="#shared">`<shared>`</a>
@@ -279,6 +280,31 @@ The following attributes are used:
   </card>
 ```
 
+##  10. <a name="gameboards">`<gameboards>`</a>
+
+Defines the default game board that OCTGN places over the table.  The image will be re-sized proportionally to fit inside the rectangle drawn by the given attributes.
+
+The following attributes are required:
+
+* `src` (The relative path of the image)
+* `x` (The Leftmost x coordinate of the image to be placed on the table)
+* `y` (The Topmost y coordinate of the image to be placed on the table)
+* `width` (The horizontal unit width of the image's boundary)
+* `height` (The vertical unit height of the image's boundary)
+
+You can also define any number of additional game boards within `<gameboard>` child elements.  The Python API will be able to switch between game boards.
+
+`<gameboard>` share the same attributes as `<gameboards>`, with the addition of:
+
+* `name` (The identifying name used by the Python API to switch between boards.  Note that the default game board has the name `Default`, and cannot be used as a name by alternate boards)
+
+NOTE: The default game board used to be defined within the `<table>` element, which is still supported to provide backwards-compatibility but won't be documented anymore.
+
+```xml
+  <gameboards src="board/playmat2.png" x="-601" y="-214" width="1078" height="429">
+    <gameboard name="newboard" src="board/playmat.png" x="-300" y="-200" width="600" height="400"/>
+```
+
 ##  10. <a name="table">`<table>`</a>
 
 Defines the characteristics of the Play Table, and the game actions that are available to the Table.
@@ -299,8 +325,6 @@ The following attributes are available:
 	* `uniform` (Resizes to fill the table dimensions while preserving its aspect ratio. Will leave black space if the aspect ratio of the table is different from the image)
 	* `uniformToFill` (Resizes to fill the table dimensions while preserving its aspect ratio. If the aspect ratio of the table is different from the image, the image will clipped to fit in the destination dimensions.)
 	* `stretch` (will stretch the dimensions of the image to fit the entire table area.  Does not maintain the aspect ratio of the image.
-* `board` (The relative path of an image to be used as a game board, which locks to the table's coordinate grid)
-* `boardPosition` (defines the X, Y, Width, and Height values of the game board as a tuple)
 
 NOTE: The height and width values of the table are used to define the visible ranges of the coordinate grid at the 1X zoom level, based on the pixel length and width of the table when the play window is first loaded.  The width unit, height unit, and (x,y) position of cards on the table will be with respect to this grid.
 
