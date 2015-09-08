@@ -1752,11 +1752,11 @@ Triggers when the table is loaded up for the first time.  It will not trigger wh
 OnTableLoaded passes no arguments.
 
 <a name="ongamestarted" />
-## OnGameStart
+## OnGameStarted
 
 Triggers when the table is initially loaded, as well as during a game restart.
 
-OnGameStart passes no arguments.
+OnGameStarted passes no arguments.
 
 <a name="onplayerconnected" />
 ## OnPlayerConnected
