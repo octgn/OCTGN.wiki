@@ -1737,6 +1737,7 @@ For events that include arguments, those arguments are stored in the `args` obje
 [OnCardTargeted](#oncardtargeted) | Triggers when a player targets a card |
 [OnCardArrowTargeted](#oncardarrowtargeted) | Triggers when a player draws a target arrow between two cards |
 [OnMoveCards](#onmovecards) | Triggers when a player moves cards |
+[OnCardsMoved](#oncardsmoved) | Triggers when one or more cards are simultaneously moved from one location to another manually |
 [OnScriptedCardsMoved](#onscriptedcardsmoved) | Triggers when a player moves cards |
 [OnPlayerGlobalVariableChanged](#onplayerglobalvariablechanged) | Triggers when a player's global variable changes |
 [OnGlobalVariableChanged](#onglobalvariablechanged) | Triggers when a global variable changes |
