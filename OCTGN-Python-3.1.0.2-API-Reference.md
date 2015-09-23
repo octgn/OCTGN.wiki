@@ -1,4 +1,4 @@
-This document outlines the Python API version **3.1.0.2** used by OCTGN's scripting engine.  Previous API versions are no longer documented or officially supported by OCTGN.  Note that as of this writing, 3.1.0.2 is NOT available outside of the [[Test build]].
+This document outlines the Python API version **3.1.0.2** used by OCTGN's scripting engine.  Previous API versions are no longer documented or officially supported by OCTGN.
 
  **CONTENTS:** ||
 -------- | --- |
