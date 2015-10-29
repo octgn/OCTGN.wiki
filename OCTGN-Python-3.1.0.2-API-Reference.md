@@ -568,21 +568,23 @@ The Player class provides case-insensitive dynamic properties as shortcuts to ga
 When scripts are to refer to the local player, ALWAYS use ``me``.
 
 
- FUNCTION | DESCRIPTION | LAST REVISION
+ PROPERTY | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
 [_id](#playerid) | Returns the unique identifier for the player |
 [color](#playercolor) | Returns the color associated with that player |
 [counters](#playercounters) | Returns dictionary of all the player's counters and their values |
-[getGlobalVariable()](#playergetglobalvariable) | Returns the value of a player's game-defined global variable |
 [hand](#playerhand) | Returns the player's HAND object for further manipulations |
-[hasInvertedTable()](#playerhasinvertedtable) | Returns TRUE if the player is on the "inverted" side B of a two-sided table. |
 [isActive](#playerisactive) | Returns TRUE if it's currently the player's turn (Active Player) |
-[setActive()](#playersetactive) | Passes the Active Turn status to another player. |
+[isInverted](#playerisinverted) | Returns TRUE if the player is on the "inverted" side B of a two-sided table. |
 [isSubscriber](#playerissubscriber) | Checks if the player is a subscriber. |
 [name](#playername) | Returns the player's name. |
 [piles](#playerpiles) | Returns dictionary of all the player's piles and their OBJECTS for manipulations |
-[setGlobalVariable()](#playersetglobalvariable) | Sets the LOCAL PLAYER ONLY's game-defined global variable. |
 
+ FUNCTION | DESCRIPTION | LAST REVISION
+----------|-------------|---------------
+[getGlobalVariable()](#playergetglobalvariable) | Returns the value of a player's game-defined global variable |
+[setActive()](#playersetactive) | Passes the Active Turn status to another player. |
+[setGlobalVariable()](#playersetglobalvariable) | Sets the LOCAL PLAYER ONLY's game-defined global variable. |
 
 <a name="playerid" />
 ## player._id
@@ -650,15 +652,15 @@ Read-only; Returns dictionary containing this player's piles. In this dictionary
 
 NOTE: shared.piles will return a dictionary of all shared piles. 
 
-<a name="playerhasinvertedtable" />
-## player.hasInvertedTable()
+<a name="playerisinverted" />
+## player.isInverted
 
-Returns a boolean value determining if the player has an inverted table; *True* if the player is on the "inverted side" (side B) of a two-sided table.
+**READ-ONLY PROPERTY**, Returns a boolean value determining if the player has an inverted table; *True* if the player is on the "inverted side" (side B) of a two-sided table.
 
 Will always return *False* if the table is not two-sided.
 
 ```python
-isInverted = me.hasInvertedTable()
+isInverted = me.isInverted
 print isInverted
 >>> True
 ```
@@ -747,17 +749,20 @@ Note that you can't modify this collection directly, use `card.moveTo()` and `ca
 
 The``<groupaction>` game action defined by the game definition will pass the Group object that the action is executed from as a parameter.  However, the bulk of these calls get filtered down to either the [Table class](#tableClass), [Hand class](#handClass), or [Pile class](#pileClass), depending on what group the function was executed from.
 
- FUNCTION | DESCRIPTION | LAST REVISION
+ PROPERTY | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
+[controller](#groupcontroller) | the active controller of the group. |
 [name](#groupname) | Returns the group's name. |
 [player](#groupplayer) | Returns the owner of the group. |
-[random()](#grouprandom) | Returns a random card inside the group. |
-[controller](#groupcontroller) | Returns the active controller of the group. |
-[setController()](#groupsetcontroller) | Sets the active controller of the group. |
+[viewers](#groupviewers) | Returns a list of players who can see the group |
 [visibility](#groupvisibility) | the visibility setting of the group |
-[viewers](#groupviewers) | Returns a list of players who can see the group | 3.1.127 ??/??/?? (Implementing Soon)
-[addViewer()] (#groupaddviewer) | Show group cards to a player | 3.1.127 ??/??/?? (Implementing Soon)
-[removeViewer()] (#groupremoveviewer) | Hide group cards from a player| 3.1.127 ??/??/?? (Implementing Soon)
+
+ FUNCTION | DESCRIPTION | LAST REVISION
+----------|-------------|---------------
+[random()](#grouprandom) | Returns a random card inside the group. |
+[addViewer()] (#groupaddviewer) | Show group cards to a player |
+[removeViewer()] (#groupremoveviewer) | Hide group cards from a player|
+
 
 <a name="groupname" />
 ## group.name
@@ -795,7 +800,15 @@ notify("{} randomly chose {}'s {} and moves it to the Table.".format(me, card.ow
 <a name="groupcontroller" />
 ## group.controller
 
-Returns the player who is currently controlling (note: not owning) that group.
+**PROPERTY** the player who is currently controlling (note: not owning) that group.
+
+**GET**
+
+Returns the player object of the group's current controller.
+
+**SET**
+
+Changes the controller of the group (Note that only the group's current controller is allowed to change controller)
 
 <a name="groupsetcontroller" />
 ## group.setController(player)
@@ -884,13 +897,17 @@ All API functions in the Table Class require the Table object to be specified.
 
 The `<groupaction>` game action defined by the game definition will pass the Table object to the python function as a parameter, if the action is being executed from the Table.
 
+ PROPERTY | DESCRIPTION | LAST REVISION
+----------|-------------|---------------
+[invertBackground](#tableinvertbackground) | Inverts the background image |
+[board](#tableboard) | the current game board image layered over the table |
+[boards](#tableboards) | gets the list of all boards available in the game |
+
  FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
 [create()](#tablecreate) | creates new cards onto the table, then Returns those cards |
 [isTwoSided()](#tableistwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled. |
-[invertBackground](#tableinvertbackground) | Inverts the background image |
-[board](#tableboard) | the current game board image layered over the table |
-[boards](#tableboards) | gets the list of all boards available in the game |
+
 
 <a name="tablecreate" />
 ## table.create(guid, x, y, quantity = 1, persist = False)
@@ -999,13 +1016,17 @@ All Piles are specifically defined in the Game Definition, and none are included
 
 The `<groupaction>` game action defined by the game definition will pass the Pile object to the python function as a parameter, if the action is being executed from a Pile.
 
+ PROPERTY | DESCRIPTION | LAST REVISION
+----------|-------------|---------------
+[collapsed](#pilecollapsed) | Get or set the collapsed status of the pile. |
+
  FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
-[top()](#piletop) | Returns top [Card object](#cardClass) in the pile if count = None, else a list of top 'count' cards.  |
 [bottom()](#pilebottom)  | Returns bottom [Card object](#cardClass) in the pile if count = None, else a list of bottom 'count' cards. |
+[lookAt()](#pilelookat) | Open a window to look at the top (or bottom) X cards of the pile. |
 [shuffle()](#pileshuffle) | Securely shuffles the pile. |
-[collapsed](#pilecollapsed) | Get or set the collapsed status of the pile. | 3.1.127 ??/??/?? (Implementing Soon)
-[lookAt()](#pilelookat) | Open a window to look at the top (or bottom) X cards of the pile. | 3.1.127 ??/??/?? (Implementing Soon)
+[top()](#piletop) | Returns top [Card object](#cardClass) in the pile if count = None, else a list of top 'count' cards.  |
+
 <a name="piletop" />
 ## pile.top(count = None)
 
@@ -1086,45 +1107,48 @@ Python can return the Card object using `Card(_id)`, making the `_id` integer va
 
 The ```<cardaction>``` game action defined by the game definition will pass the Card object to the python function as a parameter, if the action is being executed from a card (in any location).
 
- FUNCTION | DESCRIPTION | LAST REVISION
+ PROPERTY | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
 [_id](#cardid) | Returns the unique identity value of the card |
-[name](#cardname) | Returns the chat-hoverable name of the card |
-[model](#cardmodel) | Returns the GUID of the card |
-[properties](#cardproperties) | Returns dictionary of all the card's custom properties and their values |
-[owner](OCTGN #cardowner) | Returns the player OBJECT of the card's owner. |
-[controller](#cardcontroller) | the player OBJECT of the card's current controller. |
-[group](#cardgroup) | Returns the group OBJECT that the card is currently located in. |
-[markers](#cardmarkers) | Returns a DICTIONARY of all markers which can be edited via python. |
-[isFaceUp](#cardisfaceup) | Returns or Sets the card's visibility status. |
 [alternate](#cardalternate) | The card's alternate form. |
 [alternates](#cardalternates) | a LIST of all alternate forms of the card, identified by their 'type' string. |
-[alternateProperty()](#cardalternateproperty) | Returns a property value from an alternate form of the card. |
 [anchor](#cardanchor) | Anchors the card to the table, preventing players from manually moving it |
-[size](#cardsize) | Returns the name of the card's current custom size |
-[width](#cardwidth) | Returns the card's width as defined by the game. |
-[height](#cardheight) | Returns the card's height as defined by the game. |
+[controller](#cardcontroller) | the player OBJECT of the card's current controller. |
 [filter](#cardfilter) | the current filter color as a string in #HEX color format. |
-[highlight](#cardhighlight) | the current highlight color as a string in #HEX color format. |
-[orientation](#cardorientation) | Returns or Sets the current rotation of a card in 90 degree intervals. |
-[position](#cardposition) | Returns the x,y coordinates of the card. |
-[moveToTable()](#cardmovetotable) | Moves a card to specified coordinates on the table. |
-[moveTo()](#cardmoveto) | Moves a card to a specified group. Top of piles if index = None. | 
-[moveToBottom()](#cardmovetobottom) | Moves a card to the BOTTOM of a specified PILE. |
-[arrow()](#cardarrow) | Draws an arrow from the card to another card. active = False will remove the arrow. |
+[group](#cardgroup) | Returns the group OBJECT that the card is currently located in. |
 [index](#cardindex) | the current index (z-value) of the card in the group it is in. |
-[select()](#cardselect) | Adds the card to the current selection. |
-[target()](#cardtarget) | Targets the card, or removes target if active = False. |
-[targetedBy](#cardtargetedby) | Returns the player OBJECT who is targeting the card. |
-[sendToBack()](#cardsendtoback) | Sends the card behind all other cards on the TABLE ONLY |
-[sendToFront()](#cardsendtofront) | Sends the card in front of all other cards on the TABLE ONLY |
+[isFaceUp](#cardisfaceup) | Returns or Sets the card's visibility status. |
+[height](#cardheight) | Returns the card's height as defined by the game. |
+[highlight](#cardhighlight) | the current highlight color as a string in #HEX color format. |
+[markers](#cardmarkers) | Returns a DICTIONARY of all markers which can be edited via python. |
+[model](#cardmodel) | Returns the GUID of the card |
+[name](#cardname) | Returns the chat-hoverable name of the card |
+[orientation](#cardorientation) | Returns or Sets the current rotation of a card in 90 degree intervals. |
+[owner](OCTGN #cardowner) | Returns the player OBJECT of the card's owner. |
+[position](#cardposition) | Returns the x,y coordinates of the card. |
+[properties](#cardproperties) | Returns dictionary of all the card's custom properties and their values |
 [set](#cardset) | The name of the expansion set that the card belongs to |
 [setId](#cardsetid) | The GUID of the expansion set that the card belongs to |
-[peek()](#cardpeek) | Reveals the identity of the card to the local player while keeping it face-down. |
+[size](#cardsize) | Returns the name of the card's current custom size |
+[targetedBy](#cardtargetedby) | Returns the player OBJECT who is targeting the card. |
+[width](#cardwidth) | Returns the card's width as defined by the game. |
+
+ FUNCTION | DESCRIPTION | LAST REVISION
+----------|-------------|---------------
+[alternateProperty()](#cardalternateproperty) | Returns a property value from an alternate form of the card. |
+[arrow()](#cardarrow) | Draws an arrow from the card to another card. active = False will remove the arrow. |
 [delete()](#carddelete) | Eliminates the card from the game. | 
-[offset()](#cardoffset) | a new coordinate tuple (x,y) slightly offset from the card's current position |
 [isInverted()](#cardisinverted) | Checks to see if the card would be inverted at the given y coordinate |
+[moveTo()](#cardmoveto) | Moves a card to a specified group. Top of piles if index = None. | 
+[moveToBottom()](#cardmovetobottom) | Moves a card to the BOTTOM of a specified PILE. |
+[moveToTable()](#cardmovetotable) | Moves a card to specified coordinates on the table. |
+[offset()](#cardoffset) | a new coordinate tuple (x,y) slightly offset from the card's current position |
+[peek()](#cardpeek) | Reveals the identity of the card to the local player while keeping it face-down. |
 [resetProperties()](#cardresetproperties) | Clears all changes made to card properties, restoring their original values |
+[select()](#cardselect) | Adds the card to the current selection. |
+[sendToBack()](#cardsendtoback) | Sends the card behind all other cards on the TABLE ONLY |
+[sendToFront()](#cardsendtofront) | Sends the card in front of all other cards on the TABLE ONLY |
+[target()](#cardtarget) | Targets the card, or removes target if active = False. |
 
 <a name="cardid" />
 ## card._id
