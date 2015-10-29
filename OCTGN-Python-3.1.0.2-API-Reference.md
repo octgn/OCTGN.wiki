@@ -1119,7 +1119,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [sendToBack()](#cardsendtoback) | Sends the card behind all other cards on the TABLE ONLY |
 [sendToFront()](#cardsendtofront) | Sends the card in front of all other cards on the TABLE ONLY |
 [set](#cardset) | The name of the expansion set that the card belongs to |
-[setId](#cardsetId) | The GUID of the expansion set that the card belongs to |
+[setId](#cardsetid) | The GUID of the expansion set that the card belongs to |
 [peek()](#cardpeek) | Reveals the identity of the card to the local player while keeping it face-down. |
 [delete()](#carddelete) | Eliminates the card from the game. | 
 [offset()](#cardoffset) | a new coordinate tuple (x,y) slightly offset from the card's current position |
@@ -1162,9 +1162,13 @@ print name
 <a name="cardproperties" />
 ## card.properties
 
-Returns the **dictionary** of all custom card properties as defined by the game definition. In the dictionary, each Key is a property name (case-insensitive); each Value is the value of the property.
+**Property**; the **dictionary** of all custom card properties of the card as defined by the game and set definitions. In this dictionary, each **Key** is a property name (case-insensitive); each **Value** is the value of the property for that card.
 
-The Card class provides dynamic properties to easily access game-defined properties, e.g. `card.Type` or `card.Cost`. Those dynamic properties are case-insensitive. If the property name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: `card.properties["Collector Number"]`.
+**GET**
+
+To get a specific property value from a card, use the standard python dictionary syntax i.e. `card.properties["Collector Number"]` or `card.properties["Type"]`.
+
+The Card class also has a case-insensitive shorthand notation to more conveniently look up values of card properties that do not have spaces, periods, or other invalid characters in it.  For example, you can look up the value of a property named "Type" by using `card.Type`, `card.type`, or the proper syntax `card.properties["Type"]`.
 
 ```python
 properties = card.properties
@@ -1172,6 +1176,20 @@ print properties
 >>> {'suit': 'Hearts', 'value': 'King', 'color': 'Red'}
 print card.Suit
 >>> 'Hearts'
+```
+
+**SET**
+
+You can change the properties of a card, which will override the default values given by the set definition.  You can use either the full properties syntax, or the shorthand notation (if applicable) to set a card's property.
+
+```python
+card.Suit = "Diamond"
+print card.Suit
+>> "Diamond"
+
+card.properties["Card Value"] = "Seven"
+print card.properties["Card Value"]
+>> "Seven"
 ```
 
 <a name="resetproperties" />
