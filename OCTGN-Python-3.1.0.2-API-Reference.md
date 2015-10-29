@@ -1789,8 +1789,8 @@ Triggers when a player loads a deck.  Note that the event does not know which ca
 | player | [Player object](#playerClass) | The player that loaded the deck. |
 | groups | list\<[Group object](#cardClass)> | List of groups that cards were added to. |
 
-<a name="onchangecounter" />
-## OnChangeCounter
+<a name="oncounterchanged" />
+## OnCounterChanged
 
 Triggers when a player's counter is changed.  It does not pass the player who performed the change.
 
