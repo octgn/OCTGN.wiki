@@ -1175,7 +1175,7 @@ print guid
 <a name="cardname" />
 ## card.name
 
-Returns the **STRING** name of the card.  This is useful when trying to store the card's name into other variable types, as the [Card object](#cardClass) only converts to the card's name in [notify()](#notify) and [whisper()](#whisper) methods.
+Returns the **STRING** name of the card.  This is useful when trying to implement the the card's given name into other variable types, as the [Card object](#cardClass) only converts to the card's name in [notify()](#notify) and [whisper()](#whisper) methods.
 
 ```python
 name = card.name
@@ -1183,10 +1183,16 @@ print name
 >>> "Ace of Diamonds"
 ```
 
+NOTE: `card.name` abides by the visibility setting of the card to the player accessing it.  If the card's identity is hidden to the player, then it will return `Card` instead of the card's real name.  You can force the access of the card's name by using the `Name` custom property (card.properties["Name"] or card.Name, noting the capitalization). See [card.properties](#cardproperties) for more information on this feature.
+
 <a name="cardproperties" />
 ## card.properties
 
 **Property**; the **dictionary** of all custom card properties of the card as defined by the game and set definitions. In this dictionary, each **Key** is a property name (case-insensitive); each **Value** is the value of the property for that card.
+
+A card's dictionary of custom properties can be accessed regardless of its current visibility settings, allowing python the ability to read a card's property values without requiring visibility of the card.  Care should be taken to ensure that your game scripts do not accidentally reveal the data of cards that may be hidden from the player.
+
+Every card includes the `Name` custom property by default, which is a cloned string of the card's [name](#cardname) as defined in the set definition.  This is made available to allow Python to view the card's given name without requiring visibility of the card.
 
 **GET**
 
