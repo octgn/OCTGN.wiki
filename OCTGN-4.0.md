@@ -8,3 +8,5 @@
 [https://developer.mozilla.org/en-US/docs/Web/API/RandomSource/getRandomValues](https://developer.mozilla.org/en-US/docs/Web/API/RandomSource/getRandomValues)
 
 [http://chancejs.com/](http://chancejs.com/)
+
+[https://github.com/simbo1905/srp-6a-demo/blob/master/srp/Client/lib/random.js](https://github.com/simbo1905/srp-6a-demo/blob/master/srp/Client/lib/random.js)
