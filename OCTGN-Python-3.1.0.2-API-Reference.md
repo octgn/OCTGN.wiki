@@ -326,37 +326,50 @@ card, quantity = askCard({"Color":"Red","Rank":["Queen", "King"]}, "and")
 ```
 
 <a name="carddlg" />
-## cardDlg(cardList)
+## cardDlg(list, bottomList = None)
 
-**Class**; Creates a cardDlg object defining a customized card selection dialog window.
+**Class**; Creates a cardDlg object defining a customized card selection dialog window.  This dialog window can support one or two subgroups (selection boxes) of cards, and can allow players to drag-and-drop cards between the two selection boxes, or re-order the contents of one box.  Players can also select one or more cards from a box which will be returned as a list.
 
-Create a new cardDlg object by assigning it to a variable like so:
+Start by initializing a new cardDlg object, by assigning it to a variable and passing a `list` of card objects as so:
 
 ```python
-dlg = cardDlg(cardList)
+dlg = cardDlg(list)
 ```
 
-where `cardList` is a list of card objects.
+To initialize a two-box cardDlg, pass a second list instead (either list can be empty):
 
-The following are optional properties of the cardDlg object which can be set to customize the appearance and functionality of the dialog window:
+```python
+dlg = cardDlg(list, bottomList)
+```
+
+The following are optional properties which can be get/set to the cardDlg object to customize the appearance and functionality of the dialog window:
 
 | Property | Type    | Description |
 |----------|---------|------------|
-| title | string | Sets the title label of the dialog window (default is "Choose Card") |
-| text | string | Sets the contents of the multi-line text box inside the dialog window |
-| min | integer | Sets the minimum number cards allowed to be selected (default is 1) |
-| max | string | Sets the maximum number cards allowed to be selected (default is 1) |
+| title | string | The title label of the dialog window (default is "Choose Card") |
+| text | string | The contents of the multi-line text box above the card selection boxes |
+| label | string | The label that appears above the first card selection box (beside the filter box) |
+| bottomLabel | string | The label on the lower card selection box, if enabled |
+| min | integer | The min number cards allowed in selection (for single box) or in upper box (for double box) |
+| max | integer | The max number cards allowed in selection (for single box) or in upper box (for double box) |
+| list | List<[Card object](#cardClass)> | The list of cards to appear in the upper selection box |
+| bottomList | List<[Card object](#cardClass)> | The list of cards to appear in the lower selection box |
 
-Note that if min and max are both set to 1, the functionality of the dialog window will change to allow the user to double-click a card to confirm it.  If the selected cards fall outside the range, then the confirm button will be disabled.
+For single selection boxes, min and max are defaulted to 1. 
+* If both min and max are 1, then the dialog window is in _Single Selection_ mode.  While in this mode, players can only select one card.  Double-clicking on a card will automatically choose that card and close the window, returning that card as the only item in the list.
+* If both min and max are 0, then the dialog window is in _Re-order_ mode.  While in this mode, players can only rearrange the cards in the box.  Confirming the box will update the contents of the `list` dlg property to the newly rearranged order.
+* If any other value, the dialog is in _Multi Selection_ mode.  While in this mode, players can click to select/unselect multiple cards in the dialog.  Confirming the dialog will return a list of all selected cards (in the order they were selected).
+
+For double selection boxes, min is defaulted to 0 and max is defaulted to the total quantity of cards in both boxes.  This means that there will be no limitation to the number of cards in either box.
+* Setting the max or min to any other value will enforce a maximum or minimum number of cards allowed in the **UPPER** selection box.  If the count of cards in the upper box does not fall between these two values, then the user will not be able to confirm the selection.
+* Confirming the selection will update the `list` and `bottomList` dlg properties to their new contents.  It will also return the selected card (if available) in a list, although this does not have much purpose. 
 
 ### cardDlg.show()
 
+call the `show()` function on the cardDlg object to display the dialog window.  It will return a **list** of [Card objects](#cardClass) that were selected by the dialog window.  
 ```python
 cardsSelected = dlg.show()
 ```
-
-To display the dialog window, call the `show()` function on the cardDlg object.  It will return a **list** of [Card objects](#cardClass) of the selected cards from the dialog window.
-
 
 WARNING: The dialog box will show the card image of all cards in cardList, even if the card is not currently visible to the player (i.e. if it is face-down or in a hidden zone).  Ensure that hidden cards are filtered out of the cardList if the player is not supposed to be able to see them.
 
