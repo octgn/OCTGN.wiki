@@ -13,7 +13,7 @@ NOTE: ALL files, images, and other assets used by the game definition must be pl
 *  <a href="#events">`<events>`</a>
 *  <a href="#sounds">`<sounds>`</a>
 *  <a href="#fonts">`<fonts>`</a>
-*  <a href="#proxygen">`<proxygen>`</a>
+*  <a href="#proxygen">`<proxygen>`</a>*
 *  <a href="#documents">`<documents>`</a>
 *  <a href="#gamemodes">`<gameModes>`</a>
 *  <a href="#globalvariables">`<globalvariables>`</a>
