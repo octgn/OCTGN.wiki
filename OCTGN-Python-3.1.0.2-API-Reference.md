@@ -632,6 +632,12 @@ print color
 >>> "#3A3A00"
 ```
 
+Sets the player's color, only accepts hex notation (i.e. #000000) **NOTE:** Only the local player's color can be set this way.
+
+```python
+player.color = '#000000'
+```
+
 <a name="playerhand" />
 ## player.hand
 
