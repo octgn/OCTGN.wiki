@@ -101,6 +101,7 @@ This is what the parameters for the OnChangeCounter event looks like (from <a hr
 ```
 
 When the event is triggered, OCTGN will will pass the (player, counter, oldValue) parameters to the `counterChangeEvent` function defined in your Python script file(s):
+**NOTE: If using Script version 3.1.0.2 or above, the arguments will be passed in a single table. That is to say, instead of it passing you player, counter, and oldValue, it'll pass you one object (args) and you can get the parameters by doing args.player, args.counter, and args.oldValue respectively.**
 
 ```python
 def counterChangeEvent(player,counter,oldValue):
