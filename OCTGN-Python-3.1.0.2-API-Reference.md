@@ -1811,6 +1811,7 @@ For events that include arguments, those arguments are stored in the `args` obje
 [OnCardClicked](#oncardclicked) | Triggers when a player clicks a card |
 [OnCardDoubleClicked](#oncarddoubleclicked) | Triggers when a player double-clicks a card |
 [OnMarkerChanged](#onmarkerchanged) | Triggers when a card's markers change |
+[OnCardControllerChanged](#oncardcontrollercnhanged) | Triggers when a card's controller changes |
 
 <a name="ontableloaded" />
 ## OnTableLoaded
@@ -1978,6 +1979,18 @@ card.markers[markerName]
 | card | [Card object](#cardClass) | The card whose markers are changed |
 | markerName | string | the name of the marker being changed |
 | value | integer | The old value of the marker |
+
+
+<a name="oncardcontrollerchanged" />
+## OnCardControllerChanged
+
+Triggers whenever a card's controller changes to another player.
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| card | [Card object](#cardClass) | The card changing controllers |
+| player | [Player object}(#playerClass) | The new controller of the card |
+| value | [Player object}(#playerClass) | The old controller |
 
 <a name="oncardsmoved" />
 ## OnCardsMoved
