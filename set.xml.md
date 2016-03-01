@@ -22,6 +22,7 @@ Every set.xml file must have a root element called `set`. This contains all the 
 * `gameId` - The [[GUID]] of the game this set belongs to.
 * `version` - The version of this set.
 * `gameVersion` - The minimum version of the game definition required to use this set.
+* `hidden` - *OPTIONAL* A Boolean value, if True, the set and its cards will be hidden from the deck editor.
 
 
 ## <a name="packaging">`<packaging>`</a>
@@ -31,6 +32,10 @@ Defines the contents of the "booster" packs associated with this set, to be used
 ```xml
   <packaging>
     <pack name="Booster" id="68a6bf36-13df-4b77-82fb-a20864043e59">
+      <include id="06c3c25f-9417-8c1d-80ae-2032154385b2" set="06da10cc-273a-4898-89c5-fa7e2269c8b0" >
+        <property name="Rarity" value="Common" />
+        <property name="Type" value="Resource" />
+      </include>
       <options>
         <option probability="0.25">
           <pick qty="1" key="Rarity" value="Super Rare" />
@@ -40,8 +45,11 @@ Defines the contents of the "booster" packs associated with this set, to be used
         </option>
       </options>
       <pick qty="2" key="Rarity" value="Uncommon" />
+         <property name
       <pick qty="5" key="Rarity" value="Common" />
-      <pick qty="1" key="Rarity" value="Basic Resource" />
+      <pick qty="1" key="Rarity" value="Common" >
+        <property key="Type" value="Resource" />
+      </pick>
     </pack>
     <pack name="Resource Pack" id="eb05cd61-ce9d-441d-9d41-738409f9b22a">
       <pick qty="unlimited" key="Rarity" value="Basic Resource" />
@@ -56,7 +64,19 @@ This element defines the properties of a single pack.  It must include the follo
 * `name` - the descriptive name of this pack. This will be used to identify the pack when players are choosing the packs they wish to use when they start a limited game.
 * `id` - a [[GUID]] identifier for this pack.  OCTGN requires this to be unique so that it can network the chosen packs to the other players.
 
-The `<pack>` element can also include any number of `<pick>` and `<options>` child elements.
+The `<pack>` element can also include any number of `<include>`, `<pick>` and `<options>` child elements.
+
+### `<include>`
+
+Links to an existing card from a different set, adding it to the pool of possible cards to select from in this pack. It must include the following attributes:
+
+* `id` - The GUID of the card to link.  Note that this card's GUID must exist in a different set.
+* `set` - The GUID of the set that the card belongs to.  Necessary for OCTGN to locate the card, and the set GUID must exist.
+
+`<include>` may contain any number of additional `<property>` child elements.  These tags will OVERRIDE the existing property values defined from the original card, allowing you to customize how it gets selected from the pack generator.  It requires the following attributes:
+
+* `name` - The name of the card's Custom Property to override.  Note that this custom property's name must match one of the game's defined Custom Properties (see [definition.xml `<card><property>`](https://github.com/octgn/OCTGN/wiki/definition.xml#property))
+* `value` - The new value for the specified Custom Property.  Note that this will override the card's property value in the sealed deck editor's filter as well
 
 ### `<pick>`
 
@@ -71,8 +91,19 @@ Note that the pack generator will add a _unique _selection of cards for each ind
 For example, if a pack should contain 5 different cards where the "Rarity" value is equal to "Common", you would define it as:
 
 ```xml
- <pick qty="5" key="Rarity" value="Common">
+ <pick qty="5" key="Rarity" value="Common" />
  ```
+
+ `<pick>` can include any number of additional `<property>` child elements.  Each `<property>` tag represents an additional Custom Property value to filter by, providing a more defined card selection.  Each `<property>` element requires the same `key` and `value` attributes as used by `<pick>`.
+
+An example of a pack that should contain 3 different cards with a "Rarity" of "Uncommon" and a "Type" of "Resource":
+
+```xml
+ <pick qty="3" key="Rarity" value="Uncommon" >
+     <property key="Type" value="Resource" />
+ </pick>
+ ```
+
 
 ### `<options>`
 
@@ -130,7 +161,7 @@ The `<card>` element contains the following attributes:
 
 * `name` - the name of the card.  This is used in various locations within OCTGN as a way to identify the card for players (deck lists, python, chat logs, deck editor, etc)
 * `id` - the [[GUID]] assigned to this card.  This is the GUID that you want image files to be linked to in order to match the image to the card.
-* `size` - OPTIONAL, the size identifier for the card, if you want the card to use a [[custom card size]] (TODO: Add link)
+* `size` - OPTIONAL, the size identifier for the card, if you want the card to use a [custom card size](https://github.com/octgn/OCTGN/wiki/definition.xml#size).
 
 The `<card>` element can also contain any number of `<property>` and `<alternate>` child elements.
 
@@ -150,4 +181,4 @@ You do not need to assign a value to every defined custom property.  If you choo
 
 Some cards may have "alternate" forms to them.  These are a different set of properties and images that are assigned to the same card object, which can be "swapped" back and forth in-game.  An example of this is a card with two faces, or a card which can "transform".  All alternates of a given card share the same GUID, since they are still the same card.
 
-The attributes and child elements of `<alternate>` are the same as for `<card>`, with one exception.  Instead of the `id` attribute for the GUID, an alternate uses the `type` attribute.  This is a identifier name associated with the specific alternate, which is used by python to switch back and forth between alternates.  It is also used to match alternates to different image files, using the filename syntax `{cardGUID}.{type}.{img}`.  The `type` identifier is unique within a card, but can be used by multiple cards.  Only alphanumerical characters are allowed.
+The attributes and child elements of `<alternate>` are the same as for `<card>`, with one exception.  Instead of the `id` attribute for the GUID, an alternate uses the `type` attribute.  This is a identifier name associated with the specific alternate, which is used by python to switch back and forth between alternates.  It is also used to match alternates to different image files, using the filename syntax `{cardGUID}.{type}.{img}`.  The `type` identifier is unique within a card, but can be reused between multiple cards.  Only alphanumerical characters are allowed.
