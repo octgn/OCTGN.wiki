@@ -1,4 +1,4 @@
-This is the only file found in the root directory of the [[Game Definition]].  It is an XML file which contains all of the data and properties that OCTGN requires to locate the game on a feed, play the game, or use the deck editor.  This page outlines and documents the structure of the XML.
+This is the only file found in the root directory of the [[Game Package]].  It is an XML file which contains all of the data and properties that OCTGN requires to locate the game on a feed, play the game, or use the deck editor.  This page outlines and documents the structure of the XML.
 
 NOTE: ALL files, images, and other assets used by the game definition must be placed in folders, as only the only file allowed in the root directory is this XML (definition.xml).  When defining the source URL links to these files, use the _relative path_ from the root directory.  For example, if you have a Python file called `scripts.py` in the `Scripts` folder, use `Scripts/scripts.py` as the src. (Case-sensitive, note that there is no slash at the beginning of the URL)
 
