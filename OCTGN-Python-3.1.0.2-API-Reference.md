@@ -12,6 +12,7 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
 
 
 **CHANGES MADE TO API FUNCTIONS**
+August 30 - Added currentPhase() and setPhase() API.
 
 ----------
 
@@ -26,6 +27,7 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
  [askMarker()](#askmarker) | Shows a dialog box so that the user can choose a marker type and quantity |
  [askString()](#askstring) | Creates a dialog box to input a string |
  [currentGameName()](#currentgamename) | returns the user-defined name for this game |
+ [currentPhase()](#currentphase) | Returnd the index number of the current phase |
  [confirm()](#confirm) | Creates a yes/no dialog box |
  [gameVersion](#gameversion) | Returns the game definition's current version |
  [getGlobalVariable()](#getglobalvariable) | Returns the value of a game-defined global variable |
@@ -40,6 +42,7 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
  [resetGame()](#resetgame) | Reset the game |
  [rnd()](#rnd) | Generates a random number between two integers |
  [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
+ [setPhase()](#setphase) | Sets the current game phase |
  [setSetting()](#setsetting) | Saves a game setting |
  [turnNumber()](#turnnumber) | Returns the internal turn count |
  [version](#version) | Returns OCTGN's current version |
@@ -170,6 +173,33 @@ Read-only: Returns the current turn number as an **INTEGER** (from the internal 
 turn = turnNumber()
 print turn
 >>> 7
+```
+
+<a name="currentphase" />
+## currentPhase()
+
+Read-only: Returns the data regarding the current game phase as a tuple (name, index).  `name` is the **STRING** name given to that phase, and `index` is an **INTEGER** index value, corresponding to the sequential order of the game phases defined in the XML.  The index starts at 1, as 0 is a null default phase.
+
+```python
+turn = currentPhase()
+print currentPhase
+>>> ('Draw Step', 2)
+```
+
+<a name="setphase" />
+## setPhase(index)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| index | integer | the index number of the desired phase |
+
+Sets the current phase to the indexed value corresponding to the sequential order of the game phases defined in the XML.  The index starts at 1, as setting 0 will set it to the default null phase.
+
+Note that this function follows the same interactions as manually changing the phase via the Phase Toolbar: Only the active player will be able to change the game phase, and will trigger the pause and prevent changing phases if a player has the current phase paused.
+
+```python
+setPhase(1)
+>>> It is now Fred's Draw Step
 ```
 
 <a name="currentgamename" />
@@ -1799,6 +1829,8 @@ For events that include arguments, those arguments are stored in the `args` obje
 [OnPlayerQuit](#onplayerquit) | Triggers when a player leaves a game |
 [OnDeckLoaded](#ondeckloaded) | Triggers when a player loads a deck |
 [OnCounterChanged](#oncounterchanged) | Triggers when a player adjusts one of their counters |
+[OnPhasePassed](#onphasepassed) | Triggers when the current game phase changes |
+[OnPhasePaused](#onphasepaused) | Triggers when a player has interrupted the passing of the current phae |
 [OnTurnPassed](#onturnpassed) | Triggers when a player ends their turn |
 [OnTurnPaused](#onturnpaused) | Triggers when a player has interrupted the ending of a turn |
 [OnCardTargeted](#oncardtargeted) | Triggers when a player targets a card |
@@ -1887,7 +1919,26 @@ Triggers when the player passes the turn to another player.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
-| player | [Player object](#playerClass) | The player who passing the turn. |
+| player | [Player object](#playerClass) | The player who is passing the turn. |
+
+<a name="onphasepaused" />
+## OnPhasePaused
+
+Triggers when a player interrupts the passing of phases by toggling the pause on the phase in the phase toolbar.
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | The player who set the pause on the current phase. |
+
+<a name="onphasepassed" />
+## OnPhasePassed
+
+Triggers when the active turn player changes the current phase.
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| name | string | The name of the previous phase. |
+| id | integer | the index value of the previous phase (based on defined position in game XML.) |
 
 <a name="oncardtargeted" />
 ## OnCardTargeted
