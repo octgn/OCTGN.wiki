@@ -14,6 +14,7 @@ NOTE: ALL files, images, and other assets used by the game definition must be pl
 *  <a href="#sounds">`<sounds>`</a>
 *  <a href="#fonts">`<fonts>`</a>
 *  <a href="#proxygen">`<proxygen>`</a>*
+*  <a href="#phases">`<phases>`</a>
 *  <a href="#documents">`<documents>`</a>
 *  <a href="#gamemodes">`<gameModes>`</a>
 *  <a href="#globalvariables">`<globalvariables>`</a>
@@ -48,7 +49,7 @@ Every game must have a root xml element called `game`. These are the following a
 * `noteForegroundColor` - **Optional** - Sets the foreground color for notes. Uses hex values, with the first value pair being the transparency value. Ex. #AAFF0000 . Solid red background that's not completely opaque.
 
 
-##  1. <a name="scripts">`<scripts>`</a>
+## <a name="scripts">`<scripts>`</a>
 
 Defines any Python scripting files used by the game. See [Scripting in Python](scripting in python) for more information on the Python scripting engine.
 
@@ -65,7 +66,7 @@ An example of the ``<scripts>`` tag:
 </scripts>
 ```
 
-## 2. <a name="events">`<events>`</a>
+## <a name="events">`<events>`</a>
 
 OCTGN can call specific Python script functions when certain in-game events are triggered, such as a player ending their turn, loading a deck, restarting the game, or moving a card.  This allows a game's Python scripting to provide customized functionality to in-game events.
 
@@ -114,7 +115,7 @@ def counterChangeEvent(args):
     notify("{} changes {} counter from {} to {}".format(args.player,args.counter,args.oldValue,args.counter.value))
 ```
 
-## 3. <a name="sounds">`<sounds>`</a>
+## <a name="sounds">`<sounds>`</a>
 
 Defines sound files which are available to use in-game via the [playSound() python API function](https://github.com/octgn/OCTGN/wiki/OCTGN%20python%20api%20reference#playsound). 
 
@@ -128,7 +129,7 @@ XML example:
 </sounds>
 ```
 
-##  4. <a name="fonts">`<fonts>`</a>
+## <a name="fonts">`<fonts>`</a>
 You can include multiple fonts in your game definition, which some games have used to include game-specific symbols or styles to their games.  The fonts must be included in the game definition, so you cannot reference fonts which may be installed on the user's computer.  Only TrueType fonts, `.ttf` are allowed.
 
 The following attributes are used in the `<font>` tags:
@@ -153,7 +154,7 @@ There are four areas within OCTGN that you can apply custom fonts to, as specifi
   </fonts>
 ```
 
-##  5. <a name="proxygen">`<proxygen>`</a>
+## <a name="proxygen">`<proxygen>`</a>
 Defines the location of the proxy template XML definition. See See [proxy Generator] (proxyGenerator) for more detailed explanation of this functionality.
 
 The following attributes are used:
@@ -162,7 +163,27 @@ The following attributes are used:
 
 NOTE: the `definitionsrc` attribute is within the `<proxygen>` tag; there are no child elements.
 
-##  6. <a name="documents">`<documents>`</a>
+## <a name="phases">`<phases>`</a>
+
+Phases define the different parts that make up a turn of a game.  They allow players to communicate what part of the turn they are currently on.
+
+OCTGN implements Phases via a toolbar that appears on the top-right corner of the game table.  As long as the `<phases>` section is defined in your game definition, it will show.  Hovering over the Phases toolbar will display a graphical list of all phases available in the game, which the user can click to interact with.  Its functionality changes depending on who is the active turn player -- Only the active turn player is allowed to actually change the current phase.  All other players can place "Pauses" on the turn.  When the active player attempts to switch to a different phase, if the current phase has a pause on it, it will prevent the passing of that phase and notify all players.  This works similar to the "Pass Turn" arrow buttons on the player tabs.
+
+OCTGN creates the Phase Toolbar based on the phases defined within `<phases>`.  They will appear in the order listed and according to the defined icon image supplied.  The following
+
+The following attributes are *REQUIRED* for each `<phase>` child element:
+* `name` (the name of the phase)
+* `icon` (the relative path of an icon used to represent the phase on the Phase Toolbar)
+
+```xml
+  <phases>
+    <phase name="Draw Step" icon="icon/mypic.jpg" />
+    <phase name="Action Phase" icon="icon/mypic2.jpg" />
+  </phases> 
+```
+
+
+## <a name="documents">`<documents>`</a>
 The game definition can include documents to serve various uses in-game, such as a a game rulebook or user guide.  Each document will be listed inside the `documents` menu of the game table.
 
 Documents can be in `.pdf`, `.txt`, `.html` formats.  Other format types may be supported depending on a user's system.  If you use HTML documents, you can do any complex function that HTML supports, for example hyperlinking or redirecting. You can even use it to include images in your documentation.  The default width of the documents window will be 800px.
@@ -184,7 +205,7 @@ NOTE: The `icon` attribute is REQUIRED, however OCTGN does not currently have a 
   </documents> 
 ```
 
-##  7. <a name="gamemodes">`<gameModes>`</a>
+## <a name="gamemodes">`<gameModes>`</a>
 
 Defines all of the available game modes that are available for the game.  These appear in the Matchmaking mode of game hosting, and users can choose a specific game type to join.
 
@@ -287,7 +308,7 @@ The following attributes are used:
   </card>
 ```
 
-##  10. <a name="gameboards">`<gameboards>`</a>
+##  <a name="gameboards">`<gameboards>`</a>
 
 Defines the default game board that OCTGN places over the table.  The image will be re-sized proportionally to fit inside the rectangle drawn by the given attributes.
 
@@ -312,7 +333,7 @@ NOTE: The default game board used to be defined within the `<table>` element, wh
     <gameboard name="newboard" src="board/playmat.png" x="-300" y="-200" width="600" height="400"/>
 ```
 
-##  10. <a name="table">`<table>`</a>
+##  <a name="table">`<table>`</a>
 
 Defines the characteristics of the Play Table, and the game actions that are available to the Table.
 
@@ -337,7 +358,7 @@ NOTE: The height and width values of the table are used to define the visible ra
 
 The `<table>` tag can include any number of `<action>` child tags. See the [Action Definition](Action-Definition) article for documentation.
 
-##  11. <a name="player">`<player>`</a>
+##  <a name="player">`<player>`</a>
 
 This defines the characteristics of the Player, and includes counters, global variables, the hand group, and custom pile groups.
 
@@ -388,19 +409,19 @@ The Hand group is a specialized group, which displays the cards from left-to-rig
 The `<hand>` tag can include any number of `<action>` child tags. See the [Action Definition](Action-Definition) article for documentation.
 
 
-##  12. <a name="shared">`<shared>`</a>
+##  <a name="shared">`<shared>`</a>
 
 The `<shared>` tag defines the global player, which is a player controlled by the "server".  It shares the same attributes and child tags as <player>, except no global variables.
 
-##  13. <a name="deck">`<deck>`</a>
+##  <a name="deck">`<deck>`</a>
 
-Defines the deck sections used in the deck editor to organize deck contents.  Multiple deck sections can load their cards into the same group.
+Defines the deck sections used in the deck editor to organize deck contents.  Each deck section has a target group that it will add the cards into when you load a deck in-game.  Multiple deck sections can load their cards into the same group.
 
 The `<section>` child tags contain the following attributes:
 
 * `name` (The name of the deck section that is displayed in the deck editor)
 * `group` (The name of the defined pile (or Hand) that cards in this section should be loaded into when a player loads the deck in a game)
 
-##  14. <a name="shareddeck">`<sharedDeck>`</a>
+##  <a name="shareddeck">`<sharedDeck>`</a>
 
 Works the same as the `<deck>` tag, except these deck sections will load the cards into the global player's piles instead of local player piles.
