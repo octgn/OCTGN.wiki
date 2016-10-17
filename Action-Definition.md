@@ -10,8 +10,8 @@ They contain the following attributes:
  * `shortcut` (The shortcut hotkey which can be used to directly execute the action.)
  * `default` (If set to `True`, enables double-click as a valid shortcut for this action. Defaults to `False`.)
  * `execute` (The name of the Python defined function to be invoked when the action is executed.)
- * `showIf` ([See below](#showIf))
- * `getName` ([See below](#getName))
+ * `showIf` ([See below](#showif))
+ * `getName` ([See below](#getname))
 
 A `<groupaction>` will pass the Group object (either Table, Hand or Pile depending on what type of group it is) as a parameter to the associated Python functions.  Functions executed on the Table will pass the mouse's X and Y coordinates as well.  As an example,
 
@@ -37,8 +37,8 @@ They contain the following attributes:
  * `default` (If set to `True`, enables double-click as a valid shortcut for this action. Defaults to `False`.)
  * `execute` (The name of the Python defined function to be invoked when the action is executed.)
  * `batchExecute` (To be used _instead_ of `execute` in specific cases, see below.)
- * `showIf` ([See below](#showIf))
- * `getName` ([See below](#getName))
+ * `showIf` ([See below](#showif))
+ * `getName` ([See below](#getname))
 
 A `<cardaction>` will pass the Card object as a parameter to the associated Python functions.  Functions executed on the Table will pass the mouse's X and Y coordinates as well.  As an example,
 
