@@ -10,8 +10,10 @@ They contain the following attributes:
  * `shortcut` (The shortcut hotkey which can be used to directly execute the action.)
  * `default` (If set to `True`, enables double-click as a valid shortcut for this action. Defaults to `False`.)
  * `execute` (The name of the Python defined function to be invoked when the action is executed.)
+ * `showIf` ([See below](#showIf))
+ * `getName` ([See below](#getName))
 
-A `<groupaction>` will pass the Group object (either Table, Hand or Pile depending on what type of group it is) as a parameter to the associated Python function.  Functions executed on the Table will pass the mouse's X and Y coordinates as well.  As an example,
+A `<groupaction>` will pass the Group object (either Table, Hand or Pile depending on what type of group it is) as a parameter to the associated Python functions.  Functions executed on the Table will pass the mouse's X and Y coordinates as well.  As an example,
 
 ```xml
    <groupaction menu="Shuffle Deck" shortcut="CTRL+S" execute="shuffle" />
@@ -35,8 +37,10 @@ They contain the following attributes:
  * `default` (If set to `True`, enables double-click as a valid shortcut for this action. Defaults to `False`.)
  * `execute` (The name of the Python defined function to be invoked when the action is executed.)
  * `batchExecute` (To be used _instead_ of `execute` in specific cases, see below.)
+ * `showIf` ([See below](#showIf))
+ * `getName` ([See below](#getName))
 
-A `<cardaction>` will pass the Card object as a parameter to the associated Python function.  Functions executed on the Table will pass the mouse's X and Y coordinates as well.  As an example,
+A `<cardaction>` will pass the Card object as a parameter to the associated Python functions.  Functions executed on the Table will pass the mouse's X and Y coordinates as well.  As an example,
 
 ```xml
   <cardaction menu="Discard Card" shortcut="del" execute="discard"/>
@@ -73,3 +77,11 @@ The following attributes are to be used:
 # `<cardseparator />` and `<groupseparator />`
 
 These tags create a separator bar in the context menus.  They do not contain any attributes or child tags.
+
+# `showIf`
+
+This parameter defines a Python function which dynamically determines whether or not the card/group action should appear or hide from the menu.  It passes the same parameters to Python as `execute` or `batchExecute`.  The Python function MUST return a True/False boolean value, indicating the visibility of the action.  The Python function is executed every time the menu is opened, allowing its visibility to change depending on the function's return value.
+
+# `getName`
+
+This parameter defines a Python function which will alter the label name of the card/group action in the menu.  It passes the same parameters to Python as `execute` or `batchExecute`.  The Python function MUST return a String value, determining the text that will appear as the label of that action.  The Python function is executed every time the menu is opened, allowing its text to change depending on the function's return value.
