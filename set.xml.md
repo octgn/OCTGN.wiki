@@ -153,7 +153,7 @@ IMPORTANT: All markers defined in a set definition MUST have a corresponding ima
 
 Contains any number of child `<card>` elements, each one representing a single card.
 
-### `<card>`
+### <a name="cards">`<card>`</a>
 
 Contains all data assigned to a specific card in the game.  This includes all custom properties of that card (card data such as its Type, Cost, Rules Text, Collector Number, etc), as well as any "alternate" versions of that card.
 
@@ -165,19 +165,18 @@ The `<card>` element contains the following attributes:
 
 The `<card>` element can also contain any number of `<property>` and `<alternate>` child elements.
 
-###`<property>`
+#### <a name="property">`<property>`</a>
 
 Defines the value of a specific custom property for the card.  The custom properties are defined in the [`<card>`](definition.xml#card) element of [[definition.xml]]. Only one entry for each property can be defined.
 
 Here are the required attributes for `<property>`:
 
-* `name` - The of the property.  This name must match one of the custom properties defined in the game definition.
+* `name` - The name of the property. This name must match one of the custom properties defined in the game definition.
 * `value` - The value you want to assign to the property.
 
 You do not need to assign a value to every defined custom property.  If you choose to omit certain properties, then OCTGN will consider the missing property's value to be empty.
 
-<a name="alternate" />
-### `<alternate>`
+#### <a name="alternate">`<alternate>`</a>
 
 Some cards may have "alternate" forms to them.  These are a different set of properties and images that are assigned to the same card object, which can be "swapped" back and forth in-game.  An example of this is a card with two faces, or a card which can "transform".  All alternates of a given card share the same GUID, since they are still the same card.
 
