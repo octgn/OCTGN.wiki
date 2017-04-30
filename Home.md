@@ -2,10 +2,9 @@ This is the OCTGN project wiki.  This wiki is mainly community-driven, so please
 
 # GET HELP
 * OCTGN Official Website: [http://www.octgn.net](http://www.octgn.net)
-* OCTGN IRC Chat & Support: [http://webchat.freenode.net/?channels=octgn ](http://webchat.freenode.net/?channels=octgn ) 
-  * (for those with IRC clients -> [irc://irc.freenode.net/#octgn](irc://irc.freenode.net/#octgn))
-* OCTGN Support & Discussion Forum: [http://help.octgn.net/support](http://help.octgn.net/support/)
-* OCTGN Twitter [https://twitter.com/octgn_official](https://twitter.com/octgn_official)
+* OCTGN Community & Support: [http://gitter.im/octgn](http://gitter.im/octgn ) 
+* OCTGN Reddit Community: [http://www.reddit.com/r/octgn](http://www.reddit.com/r/octgn/)
+* OCTGN Official Twitter [https://twitter.com/octgn_official](https://twitter.com/octgn_official)
 
 # PLAY OCTGN
 * [[New Users Guide]]
