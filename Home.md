@@ -2,7 +2,7 @@ This is the OCTGN project wiki.  This wiki is mainly community-driven, so please
 
 # GET HELP
 * OCTGN Official Website: [http://www.octgn.net](http://www.octgn.net)
-* OCTGN Community & Support: [http://gitter.im/octgn](http://gitter.im/octgn ) 
+* OCTGN Community Chat & Support: [http://gitter.im/octgn](http://gitter.im/octgn ) 
 * OCTGN Reddit Community: [http://www.reddit.com/r/octgn](http://www.reddit.com/r/octgn/)
 * OCTGN Official Twitter [https://twitter.com/octgn_official](https://twitter.com/octgn_official)
 
