@@ -18,6 +18,7 @@ August 30 - Added currentPhase() and setPhase() API.
 
 <a name="globalClass"/>
 # GLOBAL CLASS
+
  FUNCTION | DESCRIPTION | LAST REVISION   
 ----------|-------------|---------------
  [askCard()](#askcard) | Shows a dialog box of cards from the database matching certain parameters |
