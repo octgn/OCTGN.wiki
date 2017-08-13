@@ -13,6 +13,14 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
 
 **CHANGES MADE TO API FUNCTIONS**
 
+ DATE | CHANGE | DESCRIPTION   
+----------|-------------|---------------
+2017-08-12 | [getActivePlayer()](#getactiveplayer) | NEW
+2017-08-12 | [setActivePlayer()](#setactiveplayer) | NEW
+2017-08-12 | [getStop()](#getstop) | NEW
+2017-08-12 | [setStop()](#setstop) | NEW
+2017-08-12 | [nextTurn()](#nextturn) | NEW
+
 ----------
 
 <a name="globalClass"/>
