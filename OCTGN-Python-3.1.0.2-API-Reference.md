@@ -1313,7 +1313,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [model](#cardmodel) | Returns the GUID of the card |
 [name](#cardname) | Returns the chat-hoverable name of the card |
 [orientation](#cardorientation) | Returns or Sets the current rotation of a card in 90 degree intervals. |
-[owner](OCTGN #cardowner) | Returns the player OBJECT of the card's owner. |
+[owner](#cardowner) | Returns the player OBJECT of the card's owner. |
 [position](#cardposition) | Returns the x,y coordinates of the card. |
 [properties](#cardproperties) | Returns dictionary of all the card's custom properties and their values |
 [set](#cardset) | The name of the expansion set that the card belongs to |
