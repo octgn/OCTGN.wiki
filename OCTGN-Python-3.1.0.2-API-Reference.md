@@ -12,11 +12,11 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
 
 
 **CHANGES MADE TO API FUNCTIONS**
-August 30 - Added currentPhase() and setPhase() API.
 
 ----------
 
 <a name="globalClass"/>
+
 # GLOBAL CLASS
 
  FUNCTION | DESCRIPTION | LAST REVISION   
@@ -29,6 +29,12 @@ August 30 - Added currentPhase() and setPhase() API.
  [askString()](#askstring) | Creates a dialog box to input a string |
  [currentGameName()](#currentgamename) | returns the user-defined name for this game |
  [currentPhase()](#currentphase) | Returnd the index number of the current phase |
+ [setPhase()](#setphase) | Sets the current game phase |
+ [getStop()](#getstop) | Checks if the local player has a stop set in the defined phase | NEW! 2017-08-12 |
+ [setStop()](#setstop) | Sets a stop in the defined phase | NEW! 2017-08-12 |
+ [nextTurn()](#nextturn) | Passes the turn to the defined player | NEW! 2017-08-12 |
+ [getActivePlayer()](#getactiveplayer) | Gets the active turn player | NEW! 2017-08-12 |
+ [setActivePlayer()](#setactiveplayer) | Sets the active turn player | NEW! 2017-08-12 |
  [confirm()](#confirm) | Creates a yes/no dialog box |
  [gameVersion](#gameversion) | Returns the game definition's current version |
  [getGlobalVariable()](#getglobalvariable) | Returns the value of a game-defined global variable |
@@ -43,7 +49,6 @@ August 30 - Added currentPhase() and setPhase() API.
  [resetGame()](#resetgame) | Reset the game |
  [rnd()](#rnd) | Generates a random number between two integers |
  [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
- [setPhase()](#setphase) | Sets the current game phase |
  [setSetting()](#setsetting) | Saves a game setting |
  [turnNumber()](#turnnumber) | Returns the internal turn count |
  [version](#version) | Returns OCTGN's current version |
@@ -52,6 +57,7 @@ August 30 - Added currentPhase() and setPhase() API.
  [update()](#update) | Forces the Python engine to wait until OCTGN's queued networking processes are finished. |
 
 <a name="mute" />
+
 ## mute()
 
 Stops OCTGN from logging its own messages to the chat log. This only applies to the context of the executed function, and does not persist between Python functions.
@@ -59,6 +65,7 @@ Stops OCTGN from logging its own messages to the chat log. This only applies to 
 This function is useful if you want to use your own chat log notifications for functions such as shuffling, adding markers to cards, increasing counters, or moving cards.
 
 <a name="notify"/>
+
 ## notify(message)
 
 | Argument | Type    |Description |
@@ -77,6 +84,7 @@ notify("{} plays {} from his hand.".format(me, card))
 **Important:** Some users have reported that OCTGN will crash if you start a notify message with a line break `\n`. To prevent unnecessary crashes, it is recommended to add whitespace in front of the line break..
 
 <a name="notifyBar"/>
+
 ## notifyBar(color, message)
 
 | Argument | Type    |Description |
@@ -94,6 +102,7 @@ notifyBar("#FF0000", "{} plays {} from his hand.".format(me, card))
 ```
 
 <a name="whisper" />
+
 ## whisper(message)
 
 | Argument | Type    |Description |
@@ -110,6 +119,8 @@ whisper("You can't play {}, {}.".format(card, me))
 ```
 
 **NOTE**: Since `whisper()` doesn't send through the server network, it sometimes appears in the chat log before notify() messages will, even if whisper() is processed first.
+
+<a name="rnd" />
 
 ## rnd(min, max)
 
@@ -131,6 +142,7 @@ print num
 Due to `rnd()`'s distributed nature, it had become a popular work-around to several of OCTGN's bugs and issues, such as [#412](https://github.com/octgn/OCTGN/issues/412) and [#110](https://github.com/octgn/OCTGN/issues/110). It can force a delay at a specific point of a script's execution, to allow OCTGN to 'catch up' with the script execution.  However, the [update()](#update) function has been recently written to more effectively address this issue.
 
 <a name="webread" />
+
 ## webRead(url, timeout = 0)
 
 | Argument | Type    |Description |
@@ -153,6 +165,7 @@ print code
 NOTE: The intended purpose of this method is to allow python to read simple text web pages hosted online, to allow more dynamic scripting without having to force game definition updates.  There may be many other uses as well.
 
 <a name="openurl" />
+
 ## openUrl(url)
 
 | Argument | Type    |Description |
@@ -166,6 +179,7 @@ openUrl('http://www.octgn.net')
 ```
 
 <a name="turnnumber" />
+
 ## turnNumber()
 
 Read-only: Returns the current turn number as an **INTEGER** (from the internal turn counter).
@@ -177,6 +191,7 @@ print turn
 ```
 
 <a name="currentphase" />
+
 ## currentPhase()
 
 Read-only: Returns the data regarding the current game phase as a tuple (name, index).  `name` is the **STRING** name given to that phase, and `index` is an **INTEGER** index value, corresponding to the sequential order of the game phases defined in the XML.  The index starts at 1, as 0 is a null default phase.
@@ -188,6 +203,7 @@ print currentPhase
 ```
 
 <a name="setphase" />
+
 ## setPhase(index)
 
 | Argument | Type    |Description |
@@ -203,7 +219,75 @@ setPhase(1)
 >>> It is now Fred's Draw Step
 ```
 
+<a name="nextturn" />
+
+## nextTurn(player = None, force = False)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass)| *optional*, default **None**, The initial Active Turn Player for the next turn |
+| force | boolean | *optional*, default **False**, tells the server to ignore any active stops |
+
+Passes the turn to the defined player.  If player is set to None, then there will be *no* active turn player set in the new turn.  This is functionally similar to clicking the green "Pass Turn" button on the player's tab: Only the active turn player will be able to pass the turn, and if successful it will increment the current turn counter by 1.
+
+NOTE: This call respects any stops set by players in a phase AFTER the current phase, and the end of turn stop.  It will stop at the next sequential stopped phase instead of passing to the next turn.  If you want to ignore all stops, set *force* to True.
+
+
+```python
+nextTurn(me, False)
+>>> - Turn 1: Dale -
+```
+
+<a name="getactiveplayer" />
+
+## getActivePlayer()
+
+Returns the active turn player.  Will return None if there is no active player.
+
+
+<a name="setactiveplayer" />
+
+## setActivePlayer(player = None)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass)| *optional*, default **None**, The Active Turn Player |
+
+Sets the active turn player, or removes the active turn player if *player* is set to **None**.
+
+NOTE: Only the active turn player can change this.
+
+
+
+<a name="getstop" />
+
+## getStop(id)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| id | integer | The phase's ID value |
+
+Returns True if the local player has a stop set at the defined phase.  If the id is set to 0, it will return True if there's a stop set at the end of turn instead.
+
+NOTE: You can't see the stops set by other players.
+
+<a name="setstop" />
+
+## setStop(id, stop)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| id | integer | The phase's ID value |
+| stop | boolean | The toggle status of the phase's stop|
+
+Sets a stop at the defined phase.  If the id is set to 0, it will set an end-of-turn stop instead.
+
+If *stop* is **TRUE**, it will set the stop.  If **FALSE**, it will remove the stop instead.
+
+NOTE: You cannot change the stops by other players.
+
 <a name="currentgamename" />
+
 ## currentGameName()
 
 Read-only: Returns the name that the hosting player gave to the currently hosted game.
@@ -215,6 +299,7 @@ print name
 ```
 
 <a name="confirm" />
+
 ## confirm(message)
 
 | Argument | Type    |Description |
@@ -233,6 +318,7 @@ print choice
 
 
 <a name="askinteger" />
+
 ## askInteger(message, defaultAnswer)
 
 | Argument | Type    |Description |
@@ -253,6 +339,7 @@ print count
 
 
 <a name="askString" />
+
 ## askString(message, defaultAnswer)
 
 | Argument | Type    |Description |
@@ -273,6 +360,7 @@ print name
 
 
 <a name="askmarker" />
+
 ## askMarker()
 
 Displays a dialog box with all markers defined in the game, so that the user can choose a marker and quantity.
@@ -290,6 +378,7 @@ print qty
 ```
 
 <a name="askchoice" />
+
 ## askChoice(message, buttonList, colorList, customButtons = [])
 
 | Argument | Type    |Description |
@@ -315,6 +404,7 @@ print choice
 NOTE: The colors list must be the exact same length as the choice list, as they correspond to the same indexes.  If the lengths are different, then the colors will not appear.
 
 <a name="askcard" />
+
 ## askCard(properties = {}, operator = None, title = "Choose card")
 
 
@@ -357,6 +447,7 @@ card, quantity = askCard({"Color":"Red","Rank":["Queen", "King"]}, "and")
 ```
 
 <a name="carddlg" />
+
 ## cardDlg(list, bottomList = None)
 
 **Class**; Creates a cardDlg object defining a customized card selection dialog window.  This dialog window can support one or two subgroups (selection boxes) of cards, and can allow players to drag-and-drop cards between the two selection boxes, or re-order the contents of one box.  Players can also select one or more cards from a box which will be returned as a list.
@@ -416,6 +507,7 @@ return cards
 ```
 
 <a name="getplayers" />
+
 ## getPlayers()
 
 Returns a list of all [Player object](#playerClass)s currently connected to the game.  Note that this list is UNSORTED, that is, the local player (You) is always first in this list.
@@ -424,6 +516,7 @@ This method is different from the `players` constant because it is *dynamic*, an
 
 
 <a name="version" />
+
 ## version
 
 Returns the **STRING** version of OCTGN that the user is using.
@@ -434,6 +527,7 @@ print version
 ```
 
 <a name="gameversion" />
+
 ## gameVersion
 
 Returns the **STRING** version of the game definition that the user is using.
@@ -444,11 +538,13 @@ print gameVersion
 ```
 
 <a name="resetgame" />
+
 ## resetGame()
 
 Reset the game.
 
 <a name="getglobalvariable" />
+
 ## getGlobalVariable(name)
 
 (see [this link](definition.xml#wiki-globalvariables) for more information on OCTGN's GlobalVariable system.)
@@ -468,6 +564,7 @@ print cards
 ```
 
 <a name="setglobalvariable" />
+
 ## setGlobalVariable(name, value)
 
 (see [this link](definition.xml#wiki-globalvariables) for more information on OCTGN's GlobalVariable system.)
@@ -485,6 +582,7 @@ setGlobalVariable("cardList", str(cards))
 ```
 
 <a name="setsetting" />
+
 ## setSetting(name, value)
 
 | Argument | Type    |Description |
@@ -513,6 +611,7 @@ example of conversion:
 
 
 <a name="getsetting" />
+
 ## getSetting(name, defaultValue)
 
 | Argument | Type    |Description |
@@ -529,6 +628,7 @@ examples of use:
 `` age = getSetting("PlayerAge", 20) // Will return the stored variable, else default to 20.``
 
 <a name="playsound" />
+
 ## playSound(name)
 
 
@@ -545,11 +645,12 @@ playSound('beep')
 ```
 
 <a name="remotecall" />
+
 ## remoteCall(player, function, arguments)
 
 Argument | Type | Description
 ---------|------|------------
-player | [Player](OCTGN python api reference#player-class) | The player who will end up invoking the function
+player | [Player object](#playerClass) | The player who will end up invoking the function
 function | string | The name of the function that will be invoked
 arguments| list | A list of arguments (of any object type) that will be passed to the remote player's function
 
@@ -584,6 +685,7 @@ invokeSoundOff()
 e.g. ```remoteCall(p,"functionName",[])```
 
 <a name="update" />
+
 ## update()
 
 This function forces any networked based functionality executed by previous lines of code to complete.  This is a useful way of forcing OCTGN to 'catch up' for certain processes to finish.  Examples of issues which may be remedied by this function can be found here: [#412](https://github.com/octgn/OCTGN/issues/412) and [#110](https://github.com/octgn/OCTGN/issues/110).
@@ -593,6 +695,7 @@ This function forces any networked based functionality executed by previous line
 ----------
 
 <a name="playerClass" />
+
 # PLAYER CLASS
 
 All API functions in the Player Class require a Player object to be specified.  Player objects are indexed in OCTGN by their **INTEGER** `_id` value, which is assigned whenever the Player object is created.
@@ -631,6 +734,7 @@ When scripts are to refer to the local player, ALWAYS use ``me``.
 [setGlobalVariable()](#playersetglobalvariable) | Sets the LOCAL PLAYER ONLY's game-defined global variable. |
 
 <a name="playerid" />
+
 ## player._id
 
 Returns the unique **INTEGER** identity value assigned to the [Player object](#cardClass).  This identifier is generated by OCTGN when the Player object is created.  The player with `_id` of 1 is always the hosting player.
@@ -642,6 +746,7 @@ print id
 ```
 
 <a name="playername" />
+
 ## player.name
 
 Returns the **STRING** nickname of this player.
@@ -653,6 +758,7 @@ print name
 ```
 
 <a name="playercolor" />
+
 ## player.color
 
 Returns a **STRING** representing the color assigned to the player, in #HEX notation (i.e. #000000).
@@ -670,6 +776,7 @@ player.color = '#000000'
 ```
 
 <a name="playerhand" />
+
 ## player.hand
 
 Returns the player's [Hand object](#handClass), or None if this game doesn't use hands.
@@ -681,6 +788,7 @@ print hand[0].name
 ```
 
 <a name="playercounters" />
+
 ## player.counters
 
 {INCOMPLETE}
@@ -694,6 +802,7 @@ If the counter name is a valid Python identifier, its value can be accessed dire
 ```
 
 <a name="playerpiles" />
+
 ## player.piles
 
 {INCOMPLETE}
@@ -703,6 +812,7 @@ Read-only; Returns dictionary containing this player's piles. In this dictionary
 NOTE: shared.piles will return a dictionary of all shared piles. 
 
 <a name="playerisinverted" />
+
 ## player.isInverted
 
 **READ-ONLY PROPERTY**, Returns a boolean value determining if the player has an inverted table; *True* if the player is on the "inverted side" (side B) of a two-sided table.
@@ -716,6 +826,7 @@ print isInverted
 ```
 
 <a name="playerisactive" />
+
 ## player.isActive
 
 **READ-ONLY PROPERTY**; returns `True` if the player is currently set as the active player (if it is their turn).
@@ -727,6 +838,7 @@ print isActive
 ```
 
 <a name="playersetactive" />
+
 ## player.setActive()
 
 **FUNCTION**; passes the turn to the player.  This function works identically to clicking the green "end turn" buttons on the player tabs, and will do nothing if you try to pass to the player who is already the active player.
@@ -740,12 +852,14 @@ notify("{} passes the turn to {}.".format(me, players[1]))
 ```
 
 <a name="playerissubscriber" />
+
 ## player.isSubscriber
 
 **READ-ONLY PROPERTY**; returns True if the player is a subscriber.
 
 
 <a name="playergetglobalvariable" />
+
 ## player.getGlobalVariable(name)
 
 (see [this link](definition.xml#wiki-player) for more information on OCTGN's Player GlobalVariable system.)
@@ -765,6 +879,7 @@ print score
 ```
 
 <a name="playersetglobalvariable" />
+
 ## player.setGlobalVariable(name, value)
 
 (see [this link](definition.xml#wiki-player) for more information on OCTGN's Player GlobalVariable system.)
@@ -789,6 +904,7 @@ me.setGlobalVariable("Score", str(score))
 
 
 <a name="groupClass" />
+
 # GROUP CLASS
 
 All API functions in the Group Class require a Group object to be specified.
@@ -815,6 +931,7 @@ The``<groupaction>` game action defined by the game definition will pass the Gro
 
 
 <a name="groupname" />
+
 ## group.name
 
 Returns the name of the Group.
@@ -826,6 +943,7 @@ print name
 ```
 
 <a name="groupplayer" />
+
 ## group.player
 
 Returns the [Player object](#playerClass) of the owner of this Group.
@@ -837,6 +955,7 @@ notify("{} owns this card.".format(owner))
 ```
 
 <a name="grouprandom" />
+
 ## group.random()
 
 Returns a random [Card object](#cardClass) inside the group, or None if the group is empty.
@@ -848,6 +967,7 @@ notify("{} randomly chose {}'s {} and moves it to the Table.".format(me, card.ow
 ```
 
 <a name="groupcontroller" />
+
 ## group.controller
 
 **PROPERTY** the player who is currently controlling (note: not owning) that group.
@@ -861,6 +981,7 @@ Returns the player object of the group's current controller.
 Changes the controller of the group (Note that only the group's current controller is allowed to change controller)
 
 <a name="groupsetcontroller" />
+
 ## group.setController(player)
 
 
@@ -871,6 +992,7 @@ Changes the controller of the group (Note that only the group's current controll
 Sets the active controller of the group to the specified [Player object](#playerClass).
 
 <a name="groupvisibility" />
+
 ## group.visibility
 
 **PROPERTY**; the visibility of the pile. There are four available visibility settings available:
@@ -889,11 +1011,13 @@ an additional visibility setting, `custom`, can occur if a player has manually a
 Will set the visibility to one of the four settings.  Note that `me` will change visibility exclusively to the player calling the function, removing the other players from visibility.
 
 <a name="groupviewers" />
+
 ## group.viewers
 
 Returns a list of players who are allowed visibility for the cards in the group.
 
 <a name="groupaddviewer" />
+
 ## group.addViewer(player)
 
 | Argument | Type    |Description |
@@ -903,6 +1027,7 @@ Returns a list of players who are allowed visibility for the cards in the group.
 Adds the player to the list of players who can see the cards in the group.
 
 <a name="groupremoveviewer" />
+
 ## group.removeViewer(player)
 
 | Argument | Type    |Description |
@@ -912,6 +1037,7 @@ Adds the player to the list of players who can see the cards in the group.
 Removes the player from the list of players who can see the cards in the group.
 
 <a name="groupcreate" />
+
 ## group.create(guid, quantity = 1)
 
 | Argument | Type    |Description |
@@ -941,6 +1067,7 @@ for card in cards:
 
 
 <a name="tableClass" />
+
 # TABLE CLASS
 
 All API functions in the Table Class require the Table object to be specified.
@@ -960,6 +1087,7 @@ The `<groupaction>` game action defined by the game definition will pass the Tab
 
 
 <a name="tablecreate" />
+
 ## table.create(guid, x, y, quantity = 1, persist = False)
 
 | Argument | Type    |Description |
@@ -994,6 +1122,7 @@ notify("{} created {}.".format(me, card))
 ```
 
 <a name="tableistwosided" />
+
 ## table.isTwoSided()
 
 Returns True if the table was set to two-sided mode, else False.
@@ -1007,6 +1136,7 @@ else:
 ```
 
 <a name="tableinvertbackground" />
+
 ## table.invertbackground
 
 **PROPERTY**; the inverted status of the background.
@@ -1021,6 +1151,7 @@ If `True`, inverts the background for the local player.  `False` will set the ba
 
 
 <a name="tableboard" />
+
 ## table.board
 
 **PROPERTY**; the **STRING** game board name that is currently set on the table, as defined by the game board's Name attribute in [the game definition](definition.xml#gameboards).
@@ -1042,6 +1173,7 @@ table.board = 'altBoard'
 NOTE: Changing the game board will network the board change to all other players.
 
 <a name="tableboards" />
+
 ## table.boards
 
 **READ-ONLY PROPERTY**; The **List** of all game boards available for the table, as defined by the game board's Name attribute in [the game definition](definition.xml#gameboards).
@@ -1058,6 +1190,7 @@ print boardList
 
 
 <a name="pileClass" />
+
 # PILE CLASS
 
 All API functions in the Pile Class require a Pile object to be specified.
@@ -1078,6 +1211,7 @@ The `<groupaction>` game action defined by the game definition will pass the Pil
 [top()](#piletop) | Returns top [Card object](#cardClass) in the pile if count = None, else a list of top 'count' cards.  |
 
 <a name="piletop" />
+
 ## pile.top(count = None)
 
 | Argument | Type    |Description |
@@ -1101,6 +1235,7 @@ for c cards:
 ```
 
 <a name="pilebottom" />
+
 ## pile.bottom(count = None)
 
 | Argument | Type    |Description |
@@ -1110,6 +1245,7 @@ for c cards:
 Functionally similar to [pile.top()](#piletop), except it starts from the bottom of the pile instead of the top.
 
 <a name="pileshuffle" />
+
 ## pile.shuffle()
 
 Securely shuffles the pile.
@@ -1120,6 +1256,7 @@ me.Deck.shuffle()
 ```
 
 <a name="pilecollapsed" />
+
 ## pile.collapsed
 
 Returns a boolean value representing the collapsed status of the pile in the interface.
@@ -1135,6 +1272,7 @@ print me.piles['Discard Pile'].collapsed
 ```
 
 <a name="pilelookat" />
+
 ## pile.lookAt(count, isTop)
 
 | Argument | Type    |Description |
@@ -1149,6 +1287,7 @@ Opens a card selector dialog with the top (or bottom) <count> cards from the dec
 ----------
 
 <a name="cardClass" />
+
 # CARD CLASS
 
 All API functions in the Card Class require a Card object to be specified.  Card objects are indexed in OCTGN by their **INTEGER** `_id` value, which is assigned whenever the Card object is created.
@@ -1201,6 +1340,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [target()](#cardtarget) | Targets the card, or removes target if active = False. |
 
 <a name="cardid" />
+
 ## card._id
 
 Returns the unique **INTEGER** identity value assigned to the [Card object](#cardClass).  This identifier is generated by OCTGN when the Card object is created.  It is different than the card's GUID, which is used to pull custom properties and image from the card database.
@@ -1212,6 +1352,7 @@ print id
 ```
 
 <a name="cardmodel" />
+
 ## card.model
 
 Returns the **STRING** GUID of the [Card object](#cardClass).
@@ -1223,6 +1364,7 @@ print guid
 ```
 
 <a name="cardname" />
+
 ## card.name
 
 Returns the **STRING** name of the card.  This is useful when trying to implement the the card's given name into other variable types, as the [Card object](#cardClass) only converts to the card's name in [notify()](#notify) and [whisper()](#whisper) methods.
@@ -1236,6 +1378,7 @@ print name
 NOTE: `card.name` abides by the visibility setting of the card to the player accessing it.  If the card's identity is hidden to the player, then it will return `Card` instead of the card's real name.  You can force the access of the card's name by using the `Name` custom property (card.properties["Name"] or card.Name, noting the capitalization). See [card.properties](#cardproperties) for more information on this feature.
 
 <a name="cardproperties" />
+
 ## card.properties
 
 **Property**; the **dictionary** of all custom card properties of the card as defined by the game and set definitions. In this dictionary, each **Key** is a property name (case-insensitive); each **Value** is the value of the property for that card.
@@ -1273,11 +1416,13 @@ print card.properties["Card Value"]
 ```
 
 <a name="resetproperties" />
+
 ## card.resetProperties()
 
 **FUNCTION**; Removes all changes made to a card's properties, restoring them to their original values (from the set definition).
 
 <a name="cardowner" />
+
 ## card.owner
 
 Returns the [Player object](#playerClass) of the player who owns that card.  The owner is the player who initially loaded the deck, or created it via [create()](#tablecreate).
@@ -1289,6 +1434,7 @@ notify("{} is the owner of {}.".format(owner, card))
 ```
 
 <a name="cardcontroller" />
+
 ## card.controller
 
 **PROPERTY**; the [Player object](#playerClass) of the player who currently controls that card.  Only the controller is able to manipulate the card manually, and Python will return a warning message if a script attempts to manipulate a card its controller does not control.
@@ -1312,6 +1458,7 @@ notify("{} passes control of {} to {}.".format(me, card, players[1]))
 ```
 
 <a name="cardgroup" />
+
 ## card.group
 
 Returns the specific group (as either a [Pile object](#pileClass), [Hand object](#handClass), or [Table object](#tableClass)) that the card is currently residing in.  Note that this will never actually return a [Group Object](#groupClass).
@@ -1326,6 +1473,7 @@ if group == table:
 ```
 
 <a name="cardisfaceup" />
+
 ## card.isFaceUp
 
 Returns a boolean value representing the visibility of the card.  Face-up cards are visible to all players, and will show the card's image.  Face-down cards are non-visible for all players, showing the card's default back image.
@@ -1357,6 +1505,7 @@ notify("{} flips {} face-down.".format(me, card))
 ```
 
 <a name="cardalternate" />
+
 ## card.alternate
 
 **PROPERTY**; the **STRING**  Alternate Form that the card is currently in, as defined by the alternate's Type in the [set XML](set-definition#alternates).
@@ -1376,6 +1525,7 @@ card.alternate = 'alt1'
 ```
 
 <a name="cardalternates" />
+
 ## card.alternates
 
 **READ-ONLY PROPERTY**; The **List** of all Alternate Forms available on a card, as defined by the alternate's Type in the [set XML](set-definition#alternates).  If the card has no alternate forms, the list will be empty.
@@ -1387,21 +1537,25 @@ print alternateList
 ```
 
 <a name="cardsize" />
+
 ## card.size
 
 **READ ONLY PROPERTY**; the **STRING** identifier name assigned to the card's custom size.  If the card is using the default card size, it returns ``"Default"``.
 
 <a name="cardwidth" />
+
 ## card.width
 
 **READ ONLY PROPERTY**; the current **INTEGER** width value of the card as defined by the card's custom size data in [game definition](#definition.xml#wiki-card).
 
 <a name="cardheight" />
+
 ## card.height
 
 **READ ONLY PROPERTY**; the current **INTEGER** height value of the card as defined by the card's custom size data in [game definition](#definition.xml#wiki-card).
 
 <a name="cardalternateproperty" />
+
 ## card.alternateProperty(alt, prop)
 
 | Argument | Type    |Description |
@@ -1418,6 +1572,7 @@ print altProperty
 ```
 
 <a name="cardset" />
+
 ## card.set
 
 **READ-ONLY PROPERTY**; the **STRING** name of the expansion set that the card belongs to.
@@ -1431,6 +1586,7 @@ print cardSet
 ```
 
 <a name="cardsetid" />
+
 ## card.setId
 
 **READ-ONLY PROPERTY**; the **STRING** GUID of the expansion set that the card belongs to.
@@ -1444,6 +1600,7 @@ print cardSetId
 ```
 
 <a name="cardpeek" />
+
 ## card.peek()
 *New in Octgn 3*
 
@@ -1461,6 +1618,7 @@ if not card.isFaceUp:
 ```
 
 <a name="cardorientation" />
+
 ## card.orientation
 
 Returns the current orientation, or rotation, value of the card as an **INTEGER** value between 0 and 3.  OCTGN has four pre-defined *constants* that represent each of these values, which are interchangable:
@@ -1494,6 +1652,7 @@ notify("{} rotated {} by 90 degrees.".format(me, card))
 ```
 
 <a name="cardfilter" />
+
 ## card.filter
 
 **PROPERTY**; the color of the filter drawn over the card, affecting the visible tint of the card's image.
@@ -1519,6 +1678,7 @@ card.filter = AttackFilter
 
 
 <a name="cardhighlight" />
+
 ## card.highlight
 
 **PROPERTY**; the color of the highlight border drawn around the card.
@@ -1543,6 +1703,7 @@ card.highlight = AttackColor
 ```
 
 <a name="cardposition" />
+
 ## card.position
 
 Returns a **TUPLE** representing the x and y coordinates (as **INTEGER**s) of the card's position on the table.
@@ -1564,6 +1725,7 @@ print y
 NOTE: This will NOT move the card around on the table, use [card.moveToTable()](#cardmovetotable) instead.
 
 <a name="cardoffset" />
+
 ## card.offset(x = card.position[0], y = card.position[1])
 
 **FUNCTION**; Returns a tuple (x,y) of **INTEGER** coordinates, slightly offset with respect to the passed card's position on the table.
@@ -1578,6 +1740,7 @@ This method takes into account whether the table is two-sided, if the y coordina
 An **OPTIONAL** set of x and y coordinates can be passed which will replace the x and y values pulled from the card's position.
 
 <a name="cardisinverted" />
+
 ## card.isInverted(y = card.position[1])
 
 **FUNCTION**; Returns a **BOOLEAN** value if the card is inverted (upside down) on the table.
@@ -1589,6 +1752,7 @@ An **OPTIONAL** set of x and y coordinates can be passed which will replace the 
 An **OPTIONAL** y coordinate argument can be passed.  The function will return **TRUE** if the card would be inverted at the specified y-coordinate.
 
 <a name="cardindex" />
+
 ## card.index
 
 **PROPERTY**; the non-negative **INTEGER** index value of the card in the group it is currently located in.  
@@ -1618,6 +1782,7 @@ card.index = 5
 
 
 <a name="cardsendtoback" />
+
 ## card.sendToBack()
 
 Forces the card's index to 0, placing it behind all other cards.
@@ -1625,6 +1790,7 @@ Forces the card's index to 0, placing it behind all other cards.
 NOTE: This function only works for cards on the table.  For cards in hands or piles, use [card.moveToBottom()](#cardmovetobottom) instead.
 
 <a name="cardsendtofront" />
+
 ## card.sendToFront()
 
 Forces the card's index large enough to be placed above all other cards. 
@@ -1632,6 +1798,7 @@ Forces the card's index large enough to be placed above all other cards.
 NOTE: This function only works for cards on the table.  For cards in hands or piles, use [card.moveTo()](#cardmoveto) instead.
 
 <a name="cardmarkers" />
+
 ## card.markers
 
 Returns the Marker Object for the card.  This Object is simply a dictionary of markers set on the card.  Keys in the dictionary are (name, GUID) tuples, where **STRING** *name* is the name assigned to that marker, and **STRING** *GUID* is the GUID of that marker.  Values in the dictionary are **INTEGER** *quantity* representing the number of that specific marker.
@@ -1681,6 +1848,7 @@ OCTGN includes its own internal set of marker images, which it will randomly ass
       "00000000-0000-0000-0000-000000000008" - yellow
 
 <a name="cardmoveto" />
+
 ## card.moveTo(group, index = None)
 
 | Argument | Type    |Description |
@@ -1705,6 +1873,7 @@ card.moveTo(me.hand)
 ```
 
 <a name="cardmovetobottom" />
+
 ## card.moveToBottom(pile)
 
 | Argument | Type    |Description |
@@ -1718,6 +1887,7 @@ card.moveToBottom(me.Deck)
 ```
 
 <a name="cardmovetotable" />
+
 ## card.moveToTable(x, y, forceFaceDown = False)
 
 | Argument | Type    |Description |
@@ -1733,12 +1903,14 @@ card.moveToTable(300, -150, True)
 ```
 
 <a name="cardselect" />
+
 ## card.select()
 
 Adds the card to current selection, or creates a selection if one is not already available.  Control+Click on a card will also add the card to a selection.
 
 
 <a name="cardanchor" />
+
 ## card.anchor
 
 **BOOLEAN Property**, anchors the card to the table, preventing players from manually moving it via drag-clicking. This will not prevent Python from moving the card via [``card.moveToTable()``](#cardmovetotable).
@@ -1762,6 +1934,7 @@ return card.anchor
 
 
 <a name="cardtarget" />
+
 ## card.target(active = True)
 
 | Argument | Type    |Description |
@@ -1771,6 +1944,7 @@ return card.anchor
 Creates a targeting reticule icon on the card. If *active* is False, it will remove all targets from the card instead.
 
 <a name="cardtargetedby" />
+
 ## card.targetedBy
 
 Read-only, returns the [Player object](#playerClass) of the player who is targeting this card, or None if the card is not targeted.
@@ -1781,6 +1955,7 @@ if card.targetedBy == me:
 ```
 
 <a name="cardarrow" />
+
 ## card.arrow(target, active = True)
 
 | Argument | Type    |Description |
@@ -1793,6 +1968,7 @@ If `active` is set to *True*, this will draw an arrow from the card, pointing to
 If `active` is set to *False*, it will remove all targeting arrows originating from the card (currently, the `target` card is irrelevant in this case).  It will not remove arrows pointing to it.
 
 <a name="carddelete" />
+
 ## card.delete()
 
 Eliminates the card from the game.  This works the same way as creating cards through [table.create()](#tablecreate) with `persist = False`.  
@@ -1804,6 +1980,7 @@ Note that this is irreversible, so cards that are deleted cannot be recovered.
 ----------
 
 <a name="events" />
+
 # EVENT FUNCTIONS
 
 These are specialized functions that are executed when specific game events are triggered.  They all require the game event to be defined in the [``<events>``](definition.xml#wiki-events) tag of the game's [definition xml](definition.xml). For each event defined in the XML, you MUST include the correspondingly named function in your scripts file(s).
@@ -1846,6 +2023,7 @@ For events that include arguments, those arguments are stored in the `args` obje
 [OnCardControllerChanged](#oncardcontrollercnhanged) | Triggers when a card's controller changes |
 
 <a name="ontableloaded" />
+
 ## OnTableLoaded
 
 Triggers when the table is loaded up for the first time.  It will not trigger when you restart a game.
@@ -1853,6 +2031,7 @@ Triggers when the table is loaded up for the first time.  It will not trigger wh
 OnTableLoaded passes no arguments.
 
 <a name="ongamestarted" />
+
 ## OnGameStarted
 
 Triggers when the table is initially loaded, as well as during a game restart.
@@ -1860,6 +2039,7 @@ Triggers when the table is initially loaded, as well as during a game restart.
 OnGameStarted passes no arguments.
 
 <a name="onplayerconnected" />
+
 ## OnPlayerConnected
 
 Triggers when a player successfully reconnects to the game.
@@ -1869,6 +2049,7 @@ Triggers when a player successfully reconnects to the game.
 | player | [Player object](#playerClass) | The player that reconnected to the game. |
 
 <a name="onplayerquit" />
+
 ## OnPlayerQuit
 
 This event triggers when a player leaves the game, either through a disconnection, or by terminating the game window (intentionally or through a crash).
@@ -1880,6 +2061,7 @@ This event triggers when a player leaves the game, either through a disconnectio
 NOTE that since the player is no longer in the game, elements of their [Player object](#playerClass) data may be unusable or missing.
 
 <a name="ondeckloaded" />
+
 ## OnDeckLoaded
 
 Triggers when a player loads a deck.  Note that the event does not know which cards were loaded, just the groups in which cards were loaded into.
@@ -1890,6 +2072,7 @@ Triggers when a player loads a deck.  Note that the event does not know which ca
 | groups | list\<[Group object](#cardClass)> | List of groups that cards were added to. |
 
 <a name="oncounterchanged" />
+
 ## OnCounterChanged
 
 Triggers when a player's counter is changed.  It does not pass the player who performed the change.
@@ -1904,6 +2087,7 @@ Triggers when a player's counter is changed.  It does not pass the player who pe
 Since `counter` is a [Counter object](#playercounters), it can be directly manipulated.  For example, to return the the new value of the counter, use `player.counter`.
 
 <a name="onturnpaused" />
+
 ## OnTurnPaused
 
 Triggers when a player interrupts the ending of a turn by toggling the yellow PAUSE symbol on the player tabs.
@@ -1913,6 +2097,7 @@ Triggers when a player interrupts the ending of a turn by toggling the yellow PA
 | player | [Player object](#playerClass) | The player who toggled the pause. |
 
 <a name="onturnpassed" />
+
 ## OnTurnPassed
 
 Triggers when the player passes the turn to another player.
@@ -1920,8 +2105,11 @@ Triggers when the player passes the turn to another player.
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | player | [Player object](#playerClass) | The player who is passing the turn. |
+| turn | integer | The turn number of the previous turn being passed. |
+| force | boolean | If stops were forced to skip via scripting |
 
 <a name="onphasepaused" />
+
 ## OnPhasePaused
 
 Triggers when a player interrupts the passing of phases by toggling the pause on the phase in the phase toolbar.
@@ -1931,6 +2119,7 @@ Triggers when a player interrupts the passing of phases by toggling the pause on
 | player | [Player object](#playerClass) | The player who set the pause on the current phase. |
 
 <a name="onphasepassed" />
+
 ## OnPhasePassed
 
 Triggers when the active turn player changes the current phase.
@@ -1939,8 +2128,10 @@ Triggers when the active turn player changes the current phase.
 |----------|---------|------------|
 | name | string | The name of the previous phase. |
 | id | integer | the index value of the previous phase (based on defined position in game XML.) |
+| force | boolean | If stops were forced to skip via scripting |
 
 <a name="oncardtargeted" />
+
 ## OnCardTargeted
 
 Triggers when a card is targeted, or de-targeted.  This will trigger for both the manual targetting (shift-click the card), and the python [`card.target()`](#cardtarget) function.
@@ -1953,6 +2144,7 @@ Triggers when a card is targeted, or de-targeted.  This will trigger for both th
 | scripted | boolean | True if the card was targeted via Python.
 
 <a name="oncardarrowtargeted" />
+
 ## OnCardArrowTargeted
 
 Triggers when a target arrow is drawn between fromCard and toCard.  This will trigger for both the manual targetting (shift-drag one card to the other), and the python [`card.targetArrow()`](#cardtarget) function.
@@ -1966,6 +2158,7 @@ Triggers when a target arrow is drawn between fromCard and toCard.  This will tr
 | scripted | boolean | True if the card was targeted via Python.
 
 <a name="onplayerglobalvariablechanged" />
+
 ## OnPlayerGlobalVariableChanged
 
 Triggers when a player's global variable gets changed via the python [`player.setGlobalVariable()`](#playersetglobalvariable) function.
@@ -1980,6 +2173,7 @@ Triggers when a player's global variable gets changed via the python [`player.se
 
 
 <a name="onglobalvariablechanged" />
+
 ## OnGlobalVariableChanged
 
 Triggers when a global variable gets changed via the python [`setGlobalVariable()`](#setglobalvariable) function.
@@ -1991,6 +2185,7 @@ Triggers when a global variable gets changed via the python [`setGlobalVariable(
 | value | [Player object](#playerClass) | The new value |
 
 <a name="oncardclicked" />
+
 ## OnCardClicked
 
 Triggers whenever a card is clicked.  mouseButton is an integer value, with `0` being the left button and `2` being the right button.  keysDown is a list of all key names being held while the card is clicked.
@@ -2004,6 +2199,7 @@ Triggers whenever a card is clicked.  mouseButton is an integer value, with `0` 
 NOTE: The 'middle' mouse button (scroll wheel) has reserved usage in OCTGN and will not trigger this event.
 
 <a name="oncarddoubleclicked" />
+
 ## OnCardDoubleClicked
 
 Triggers whenever a card is double-clicked.  `mouseButton` is an **integer**, with `0` being the left button.  `keysDown` is a **list** of all key names being held while the card is clicked.
@@ -2017,6 +2213,7 @@ Triggers whenever a card is double-clicked.  `mouseButton` is an **integer**, wi
 NOTE: The 'middle' mouse button (scroll wheel) has reserved usage in OCTGN and will not trigger this event.  The 'right' mouse button does not trigger this event either.
 
 <a name="onmarkerchanged" />
+
 ## OnMarkerChanged
 
 Triggers whenever a marker's value is changed on a card.  Note that markerName is a string and not a Marker object, however the marker object can be returned by
@@ -2033,6 +2230,7 @@ card.markers[markerName]
 
 
 <a name="oncardcontrollerchanged" />
+
 ## OnCardControllerChanged
 
 Triggers whenever a card's controller changes to another player.
@@ -2044,6 +2242,7 @@ Triggers whenever a card's controller changes to another player.
 | value | [Player object}(#playerClass) | The old controller |
 
 <a name="oncardsmoved" />
+
 ## OnCardsMoved
 
 Triggers when one or more cards are simultaneously moved from one location to another manually. As cards in a selection can be moved simultaneously, many of the arguments are passed as lists in a single trigger.  This will require the function to iterate through the lists to match up all values.
@@ -2081,6 +2280,7 @@ NOTE: the `highlight` list items will be in a **STRING** HEX (#rrggbb) color for
 The `marker` list items will be in a **STRING** equivalent of the [Marker object](#cardmarkers), and will need to be converted to the marker dictionary via eval()
 
 <a name="onscriptedcardsmoved" />
+
 ## OnScriptedCardsMoved
 
 Triggers when one or more cards are simultaneously moved from one location to another via a python function.  See [OnCardsMoved](#oncardsmoved) for functionality.
