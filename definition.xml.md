@@ -292,7 +292,7 @@ These define all of the different properties that are available to a card, for e
 The following attributes are used:
 
 * `name` (The name of the property, i.e. "Cost" )
-* `type` (The dataType of the property.  Accepted values are "String" and "Integer", and changes how OCTGN handles the property values)
+* `type` (The dataType of the property.  Accepted values are `String`, `Integer`, and [`RichText`](set.xml#richproperty).  These change how OCTGN handles the property's values for the deck editor grid, search filters, python, etc)
 * `ignoreText` (Boolean, if True, the property will be ignored by text searches within the View Piles and Python askCard() game windows)
 * `textKind` (Defines how the sealed editor will manipulate the property's values in its filters.) Accepted values are:
 	* `Tokens` (Property contains space-separated values and will be split apart for filters. Example, "Human Warrior" will be split into "Human" and "Warrior" filter values)
