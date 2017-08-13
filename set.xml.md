@@ -172,9 +172,37 @@ Defines the value of a specific custom property for the card.  The custom proper
 Here are the required attributes for `<property>`:
 
 * `name` - The name of the property. This name must match one of the custom properties defined in the game definition.
-* `value` - The value you want to assign to the property.
+* `value` - The value you want to assign to the property. (NOTE: RichText properties do not include this attribute.  See the section on [Rich Text properties](#richproperty) below.
 
-You do not need to assign a value to every defined custom property.  If you choose to omit certain properties, then OCTGN will consider the missing property's value to be empty.
+You do not need to include all game-defined custom properties in each card element.  If you choose to omit certain properties, then OCTGN will consider the missing property's value to be null.
+
+#### <a name="richproperty"> Rich Text properties </a>
+
+This is a specialized text format for custom properties defined in the game definition to have the `RichText` Type attribute.  It allows for advanced XML syntax to add text formatting such as bold, italics, colored font, and [symbol icons](definition.xml#symbols).
+
+The following example highlights the syntax used for `RichText` properties:
+```xml
+<property name="Rules Text">This card has <b>BOLD</b> text and the <s value="thumbsup">[Thumbs Up!]</s> icon.</property>
+```
+
+The following elements can be used:
+* `<b>` (Bold Text)
+* `<i>` (Italicized Text)
+* `<u>` (Underline Text)
+* `<c value="#RRGGBB">` (Colored Text, using #HEX color codes)
+* `<s value="symbolid">` (Symbol Icon, `symbolid` being the symbol's id as defined in the [game definition](definition.xml#symbols). NOTE: The inner text will replace the symbol icon for search filters and python functions)
+
+You can nest some elements inside of others, however you cannot overlap them.
+
+Valid:
+```xml
+<property name="Rules Text"> This <b>is <u>valid</u> syntax</b> </property>
+```
+
+Invalid:
+```xml
+<property name="Rules Text"> This <b>is <u>invalid</b> syntax</b> so you can't use it. </property>
+```
 
 #### <a name="alternate">`<alternate>`</a>
 
