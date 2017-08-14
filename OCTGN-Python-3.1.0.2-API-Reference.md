@@ -1,14 +1,17 @@
 This document outlines the Python API version **3.1.0.2** used by OCTGN's scripting engine.  Previous API versions are no longer documented or officially supported by OCTGN.
 
- **CONTENTS:** ||
--------- | --- |
-**[Global Class](#globalClass)** | Generic functions
-**[Player Class](#playerClass)** | Require a Player object to be passed
-**[Group Class](#groupClass)** | Accepts Table, Hand or Pile objects
-**[Table Class](#tableClass)** | Requires the Table object to be passed
-**[Pile Class](#pileClass)** | Requires a Pile object to be passed
-**[Card Class](#cardClass)** | Requires a Card object to be passed
-**[Event Functions](#events)** | Special functions that receive variables from game events
+# **CONTENTS:**
+
+| | DESCRIPTION |
+-------- | ----- |
+**[Global Class](#globalClass)** | Generic functions | 
+**[Player Class](#playerClass)** | Require a Player object to be passed | 
+**[Group Class](#groupClass)** | Accepts Table, Hand or Pile objects | 
+**[Table Class](#tableClass)** | Requires the Table object to be passed | 
+**[Pile Class](#pileClass)** | Requires a Pile object to be passed | 
+**[Card Class](#cardClass)** | Requires a Card object to be passed | 
+**[Event Functions](#events)** | Special functions that receive variables from game events | 
+**[Event Override Functions](#eventoverrides)** | Special functions that change the default behavior of common OCTGN actions | 
 
 
 **CHANGES MADE TO API FUNCTIONS**
@@ -22,8 +25,7 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
 2017-08-12 | [nextTurn()](#nextturn) | NEW
 
 ----------
-
-<a name="globalClass"/>
+<a name="globalClass" >
 
 # GLOBAL CLASS
 
@@ -372,7 +374,6 @@ print name
 ## askMarker()
 
 Displays a dialog box with all markers defined in the game, so that the user can choose a marker and quantity.
-
 Returns a **tuple** (guid, quantity), where **STRING** *guid* is the GUID of the chosen marker, and **INTEGER** *quantity* is the chosen quantity.  (None, 0) will be returned if the user doesn't choose a marker (closes the window).
 
 ```python
@@ -2005,7 +2006,7 @@ def moveCards(args):
     cards = args.cards
 ```
 
-For events that include arguments, those arguments are stored in the `args` object which get passed to the python function.  If the event does not pass any arguments (the [OnTableLoaded](#ontableloaded) event, for example), then no arguments should be included in the python function.
+For events that include arguments, those arguments are passed to Python as a specialized dictionary object.  If the event does not pass any arguments (the [OnTableLoaded](#ontableloaded) event, for example), then no arguments should be included in the python function.
 
  EVENT NAME | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
@@ -2292,6 +2293,87 @@ The `marker` list items will be in a **STRING** equivalent of the [Marker object
 ## OnScriptedCardsMoved
 
 Triggers when one or more cards are simultaneously moved from one location to another via a python function.  See [OnCardsMoved](#oncardsmoved) for functionality.
+
+---
+
+<a name="eventoverrides" />
+
+# EVENT OVERRIDE FUNCTIONS
+
+Event Overrides are a subset of [Event Function](#events) which will interrupt the default OCTGN behavior of their respective events, and pass control over to the defined Python function.  Event overrides are performed LOCALLY and do not network any messages to the other clients, although the containing python API calls might do so.
+
+Override Events will not perform the actions they are replacing after the python function is executed. They must be performed within the function via the appropriate python API functions.
+
+Similarly to event functions, they require to be defined in the [``<events>``](definition.xml#wiki-events) tag of the game's [definition xml](definition.xml). For each event defined in the XML, you MUST include the correspondingly named function in your scripts file(s).
+
+The following override events are listed by their XML EVENT NAME, as used in the `name` attribute in the `<event>` element. The name of the corresponding Python function is defined as you choose in the `action` attribute.  As an example:
+
+```xml
+<event name="OverrideCardsMoved" action="MoveCards" />
+```
+would use the OverrideCardsMoved event, and passes the arguments as a variable to the `action` python function:
+
+```python
+def MoveCards(args):
+    cards = args.cards
+```
+
+For events that include arguments, those arguments are passed to Python as a specialized dictionary object.  If the event does not pass any arguments (the [OnTableLoaded](#ontableloaded) event, for example), then no arguments should be included in the python function.
+
+
+ EVENT NAME | DESCRIPTION | LAST REVISION
+----------|-------------|---------------
+[OverrideCardsMoved](#overridecardsmoved) | Triggers when a card is manually moved via drag-drop |
+[OverrideTurnPassed](#overrideturnpassed) | Triggers when a player clicks the "Pass Turn" button |
+[OverridePhaseClicked](#overridephaseclicked) | Triggers when a player clicks a phase button |
+[OverrideGameReset](#overridegamereset) | Triggers when a player resets the game via the menu option |
+
+
+<a name="overridecardsmoved" />
+
+## OverrideCardsMoved
+
+Triggers when one or more cards are simultaneously moved from one location to another via drag-drop. As cards in a selection can be moved simultaneously, many of the arguments are passed as lists in a single trigger.  This will require the function to iterate through the lists to match up all values.
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| cards | list\<[Card object](#cardClass)> | the cards being moved |
+| toGroups | list\<[Group object](#groupClass)> | the new groups for the cards |
+| indexs | list\<integer> | the new z-indexes of the cards |
+| xs | list\<integer> | the new X coordinates of the cards |
+| ys | list\<integer> | the new Y coordinates of the cards |
+| faceups | list\<boolean> | The new faceup state of the cards |
+
+
+<a name="overrideturnpassed" />
+
+## OverrideTurnPassed
+
+Triggers when the player clicks the green "Pass Turn" button on the player tabs.
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | the player the turn is being passed to |
+
+
+<a name="overridephaseclicked" />
+
+## OverridePhaseClicked
+
+Triggers when the player clicks a phase button.
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| name | string | the name of the phase clicked |
+| id | integer | the index ID value of the phase clicked |
+
+
+<a name="overridegamereset" />
+
+## OverrideGameReset
+
+Triggers when the player chooses the Reset Game menu option.  This override has no arguments.
+
 
 
 ----------
