@@ -2266,8 +2266,10 @@ Triggers when one or more cards are simultaneously moved from one location to an
 | xs | list\<integer> | the old X coordinates of the cards |
 | ys | list\<integer> | the old Y coordinates of the cards |
 | highlights | list\<string> | the original highlight colors on the cards |
+| filters | list\<string> | the original filter colors on the cards |
 | markers | list\<dictionary> | the original marker dictionaries on the cards |
 | faceups | list\<boolean> |the faceup statuses of the card |
+| alternates | list\<string> | the original alternate state on the cards |
 
 An example of iterating through the lists, while matching the variables to the list index of the card:
 
