@@ -201,7 +201,7 @@ Valid:
 
 Invalid:
 ```xml
-<property name="Rules Text"> This <b>is <u>invalid</b> syntax</b> so you can't use it. </property>
+<property name="Rules Text"> This <b>is <u>invalid</b> syntax</u> so you can't use it. </property>
 ```
 
 #### <a name="alternate">`<alternate>`</a>
