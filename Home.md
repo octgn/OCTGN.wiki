@@ -9,7 +9,6 @@ This is the OCTGN project wiki.  This wiki is mainly community-driven, so please
 # PLAY OCTGN
 * [[New Users Guide]]
 * [Octgn Keyboard Shortcuts Reference](https://github.com/octgn/OCTGN/wiki/Octgn-Keyboard-Shortcuts)
-* [Running OCTGN on non-Windows systems](https://github.com/octgn/OCTGN/wiki/OCTGN-on-non-Windows-systems)
 
 # General
 * [[How to write a bug report]]
