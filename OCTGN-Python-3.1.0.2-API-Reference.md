@@ -2227,10 +2227,6 @@ NOTE: The 'middle' mouse button (scroll wheel) has reserved usage in OCTGN and w
 
 Triggers whenever a marker's value is changed on a card.  Note that this event returns a marker's name and ID as separate arguments, not a Marker object.
 
-```python
-card.markers[markerName]
-```
-
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | card | [Card object](#cardClass) | The card whose markers are changed |
