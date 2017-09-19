@@ -2225,7 +2225,7 @@ NOTE: The 'middle' mouse button (scroll wheel) has reserved usage in OCTGN and w
 
 ## OnMarkerChanged
 
-Triggers whenever a marker's value is changed on a card.  Note that markerName is a string and not a Marker object, however the marker object can be returned by
+Triggers whenever a marker's value is changed on a card.  Note that this event returns a marker's name and ID as separate arguments, not a Marker object.
 
 ```python
 card.markers[markerName]
@@ -2234,8 +2234,10 @@ card.markers[markerName]
 | Parameter | Type    |Description |
 |----------|---------|------------|
 | card | [Card object](#cardClass) | The card whose markers are changed |
-| markerName | string | the name of the marker being changed |
+| marker | string | the name of the marker being changed |
+| id | string | the GUID of the marker being changed |
 | value | integer | The old value of the marker |
+| scripted | string | True if the marker was changed via Python |
 
 
 <a name="oncardcontrollerchanged" />
