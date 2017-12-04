@@ -31,18 +31,25 @@
 | <kbd>0-9</kbd> + <kbd>J</kbd> | Move # cards down
 | <kbd>0-9</kbd> + <kbd>K</kbd> | Move # cards up
 # In Game
+
+*NOTE: Game definitions should NOT bind action hotkeys to any of these shortcuts, as they cannot be overridden.
+ 
 | Keys    | Description
 |---------|-------------------
-| <kbd>Spacebar</kbd> + <kbd>Left Click</kbd> + <kbd> Drag </kbd>| Pans Gameboard 
-| <kbd>Page Up</kbd> | Bring Card to Front
-| <kbd>Page Down</kbd> | Bring Card to Back
-| <kbd>F11</kbd> | Maximize/Window Game Screen
-| <kbd>Shift</kbd> + <kbd>Left Click</kbd>| Targets a Card
-| <kbd>Ctrl</kbd> + <kbd>Left Click</kbd>| Adds card to current selection
+| <kbd>Spacebar</kbd> + <kbd>Left Click</kbd> + <kbd> Drag </kbd>| Moves Gameboard 
+| <kbd>Ctrl</kbd> + <kbd>-</kbd> | Zooms out Gameboard
+| <kbd>Ctrl</kbd> + <kbd>+</kbd> | Zooms in Gameboard
+| <kbd>F11</kbd> | Full Screen
 | <kbd>Ctrl</kbd> + <kbd>L</kbd> | Load a Deck
-| <kbd>Ctrl</kbd> + <kbd>T</kbd> | Focus Cursor to Chat Box
+| <kbd>Ctrl</kbd> +  <kbd>Shift</kbd> + <kbd>L</kbd> | Start a Limited Game
 | <kbd>Ctrl</kbd> + <kbd>Esc</kbd> | Bring up Main Window
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F10</kbd>| Bring up Right Click Context Menu
+| <kbd>Ctrl</kbd> + <kbd>T</kbd> | Focus Cursor to Chat Box
+| <kbd>Page Up</kbd> | Bring Card to Front
+| <kbd>Page Down</kbd> | Bring Card to Back
+| <kbd>Shift</kbd> + <kbd>Left Click</kbd>| Targets a Card
+| <kbd>Ctrl</kbd> + <kbd>Left Click</kbd>| Adds card to current selection
+| <kbd>Ctrl</kbd> + <kbd>P</kbd>| Peeks at a (facedown) card
 
 # Main Window
 | Keys    | Description
