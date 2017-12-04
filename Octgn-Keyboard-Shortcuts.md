@@ -6,7 +6,7 @@
 | Keys    | Description
 |---------|-------------------
 | <kbd>Ctrl</kbd> + <kbd>L</kbd> | Load a Deck
-| <kbd>Ctrl</kbd> + <kbd>N</kbd> | Create a New Deck(Doesn't really make sense...)
+| <kbd>Ctrl</kbd> + <kbd>N</kbd> | Create a New Deck
 | <kbd>Ctrl</kbd> + <kbd>S</kbd> | Save Deck
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> | Save Deck As...
 | <kbd>Ctrl</kbd> + <kbd>F4</kbd> <br/><kbd>Ctrl</kbd> + <kbd>W</kbd> | Close Tab
