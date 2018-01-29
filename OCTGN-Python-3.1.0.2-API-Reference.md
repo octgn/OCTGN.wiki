@@ -18,6 +18,7 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
 
  DATE | CHANGE | DESCRIPTION   
 ----------|-------------|---------------
+2018-01-29 | [queryCard()](#querycard) | API function was added July 2017 but has been undocumented until now
 2018-01-28 | [rndArray()](#rndarray) | NEW
 2017-08-12 | [getActivePlayer()](#getactiveplayer) | NEW
 2017-08-12 | [setActivePlayer()](#setactiveplayer) | NEW
@@ -56,10 +57,11 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
  [openUrl()](#openurl) | Opens the URL in your default browser |
  [getPlayers()](#getplayers) | Returns a list of all players in the game | 
  [playSound()](#playsound) | Plays a pre-defined sound file |
+ [queryCard()](#queryCard) | Queries the game's card database for all cards matching specified parameters | **NEW! 2017-07-07**
  [remoteCall()](#remotecall) | Invokes a function remotely for a specific player |
  [resetGame()](#resetgame) | Reset the game |
  [rnd()](#rnd) | Generates a single random number between two integers |
- [rndArray()](#rndarray) | Generates a list of random number between two integers |
+ [rndArray()](#rndarray) | Generates a list of random number between two integers | **NEW! 2018-01-28**
  [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
  [setSetting()](#setsetting) | Saves a game setting |
  [turnNumber()](#turnnumber) | Returns the internal turn count |
@@ -474,6 +476,35 @@ card, quantity = askCard({"Suit":"Heart","Rank":"Queen"}, "and")
 ```python
 card, quantity = askCard({"Color":"Red","Rank":["Queen", "King"]}, "and")
 >>> choices are [Queen of Hearts, Queen of Diamonds, King of Hearts, King of Diamonds]
+```
+
+<a name="querycard" />
+
+## queryCard(properties = {}, exact = False)
+
+**FUNCTION**; Returns a list of GUIDs of cards in the game's database which matches a specified set of properties.
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| properties | see below | A dictionary of property:value pairs to search for. |
+| exact | boolean | **(OPTIONAL)** default False; Forces an exact match to the property's value if True. |
+
+The *properties* parameter must be a properly formatted Python Dictionary.
+* The dictionary Keys are case-insensitive **STRING**s of the card properties you want to match.  You can use any custom property defined in the game, or the card's `Name`.
+* Dictionary Values are the property values you wish to match.  Most common usage are **STRING** values.  You can also use a **LIST** containing multiple **STRING** values, which can be used to match (via an OR operation) multiple possible values for that property.
+
+The optional *exact* boolean can be used to force exact string matches for every property value.  By default it is *False*, allowing partial matches.
+
+**Example:** Query for all Red Queen cards
+```python
+card, quantity = queryCard({"Color":"Red","Rank":"Queen"}, True)
+>>> returns GUIDs for [Queen of Hearts, Queen of Diamonds]
+```
+
+**Example:** Query for all Red Queens or Red Kings
+```python
+card, quantity = queryCard({"Color":"Red","Rank":["Queen", "King"]}, True)
+>>> returns GUIDs for [Queen of Hearts, Queen of Diamonds, King of Hearts, King of Diamonds]
 ```
 
 <a name="carddlg" />
