@@ -18,6 +18,8 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
 
  DATE | CHANGE | DESCRIPTION   
 ----------|-------------|---------------
+2018-01-29 | [choosePack()](#choosepack) | API function was added September 2016 but has been undocumented until now
+2018-01-29 | [generatePack()](#generatepack) | API function was added September 2016 but has been undocumented until now
 2018-01-29 | [queryCard()](#querycard) | API function was added July 2017 but has been undocumented until now
 2018-01-28 | [rndArray()](#rndarray) | NEW
 2017-08-12 | [getActivePlayer()](#getactiveplayer) | NEW
@@ -39,6 +41,7 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
  [askInteger()](#askinteger) | Creates a dialog box to input a number |
  [askMarker()](#askmarker) | Shows a dialog box so that the user can choose a marker type and quantity |
  [askString()](#askstring) | Creates a dialog box to input a string |
+ [choosePack()](#choosepack) | Shows a dialog box to choose a card package | NEW! 2016-09-07
  [currentGameName()](#currentgamename) | returns the user-defined name for this game |
  [currentPhase()](#currentphase) | Returns the index number of the current phase |
  [setPhase()](#setphase) | Sets the current game phase |
@@ -49,6 +52,7 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
  [setActivePlayer()](#setactiveplayer) | Sets the active turn player | NEW! 2017-08-12 |
  [confirm()](#confirm) | Creates a yes/no dialog box |
  [gameVersion](#gameversion) | Returns the game definition's current version |
+ [generatePack()](#generatepack) | Generates a card package and returns the card GUIDs | NEW! 2016-09-07
  [getGlobalVariable()](#getglobalvariable) | Returns the value of a game-defined global variable |
  [getSetting()](#getsetting) | Returns a saved game setting |
  [mute()](#mute) | Mute's OCTGN's automatic chat log notifications |
@@ -566,6 +570,44 @@ cards = dlg.show()
 return cards
 >>> ["Three of Hearts"]
 ```
+
+<a name="choosepack" />
+
+## choosePack()
+
+(Check out the wiki page for [card packs](set.xml#packaging) for more information on OCTGN's card packs.)
+
+Opens a dialog box, allowing the user to select a card pack.
+
+Returns a tuple, with the following items:
+1. The **STRING** name of the selected pack's Set
+2. The **STRING** name of the selected pack
+3. The **STRING** GUID of the selected pack
+
+or None if no pack was selected.
+
+Example:
+
+```python
+packTuple = choosePack()
+print packTuple
+>> ("Base Set", "Booster Pack", "2a28ad7d-8559-4d13-b401-371b577dd3d2") 
+```
+
+<a name="generatepack" />
+
+## generatePack(model)
+
+(Check out the wiki page for [card packs](set.xml#packaging) for more information on OCTGN's card packs.)
+
+Generates a card pack and returns a list of GUIDs for the card contents.  This uses the same generation methods as OCTGN's limited deck editor.
+
+| Property | Type    | Description |
+|----------|---------|------------|
+| model | string | the GUID of the desired card pack |
+
+Returns a list of card GUIDs from the pack's contents.
+
 
 <a name="getplayers" />
 
