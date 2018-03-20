@@ -18,12 +18,20 @@ Please note that most games do not come bundled with card images.  Most game dev
 ### Deck Files (.o8d)
 OCTGN uses the .o8d Deck file format to store the contents of decks.  The .o8d deck file can be associated with OCTGN in Windows, and doing so will quickly launch the OCTGN Deck Editor to display that deck.
 
-## Where to Find Game Packages
+## Finding and Installing Game Packages
 
-## Installing Game and Set Plugins
+Game Packages are normally found in Game Feeds.  These are special URL links to OCTGN game packages hosted online.  OCTGN includes a few built-in feeds already; to add a new games feed, simply click the "New Game Feed" button in the Games Manager, and enter the URL in the popup window (along with a name to display).
+
+Selecting a Game Feed in the drop-down menu will display the games available in this feed.  Simply select the game you wish to install and an "Install" button will appear.  This will install your game.
+
+All games installed through a Game Feed will automatically update when you load OCTGN, if a new version is available.
 
 ## Changing OCTGN's Directory
 
 Some games require a large amount of hard drive space for all the card images.  If you want to change the directory that OCTGN installs the Game/Set Plugins to, you may do so by clicking `Options` and changing the `Data Directory` option. You will need to restart OCTGN for this to take affect.
 
 ## Finding Players
+
+OCTGN features its own dedicated server for hosting and joining games.  You'll need to create an account and log in to access the server.  Once logged in, you can browse to the Custom Games tab to view currently open games.  You can also click the "Host Game" button to host your own game.
+
+You can find many OCTGN players in our OCTGN Discord server, found here: https://discord.gg/Yn3Jrpj
