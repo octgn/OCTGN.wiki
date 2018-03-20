@@ -1,4 +1,4 @@
-OCTGN's [[Game Packages]] contain most of the required data for players to load up and play their favorite games.  However, most games do not include the actual image files for the cards, mainly due to the large nature of image files and the quantity of cards typically included with most games.
+OCTGN's [[Game Package]]s contain most of the required data for players to load up and play their favorite games.  However, most games do not include the actual image files for the cards, mainly due to the large nature of image files and the quantity of cards typically included with most games.
 
 The Card Package is a useful package for game developers so they can bundle together the card images for a game and distribute them to their players.  Card Packages use the file extension `.o8c` which is recognized by OCTGN, but are simply constructed as `.zip` archive files with a renamed extension.
 
