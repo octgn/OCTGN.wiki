@@ -70,4 +70,4 @@ An example of a Deck file:
     <card qty="1" id="a3b553f9-3454-4f4b-9469-5f1b456dda76">Red Joker</card>
     <card qty="1" id="e9d7579b-0c04-46db-96da-588c62cb4c37">Black Joker</card>
   </section>
-</deck>```
+</deck>
