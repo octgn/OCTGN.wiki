@@ -20,8 +20,7 @@ This is the OCTGN project wiki.  This wiki is mainly community-driven, so please
  * [[definition.xml]] (the core game definition XML)
  * [[set.xml]] (individual set definition XMLs)
  * [[Scripting in Python]]
-    * [3.1.0.2 API Reference](OCTGN-Python-3.1.0.2-API-Reference) <- CURRENT LIVE VERSION
-    * [3.1.0.1 API Reference](OCTGN-Python-3.1.0.1-API-Reference)
+    * [3.1.0.2 API Reference](OCTGN-Python-3.1.0.2-API-Reference)
     * [Live python Api File](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn/Scripting/Versions/3.1.0.2.py)
 * [Proxy Template Definition](ProxyGenerator) (XML defining how proxy cards get generated)
 * [[Card Package]] (.o8c zip packages containing card images)
