@@ -16,23 +16,21 @@ This is the OCTGN project wiki.  This wiki is mainly community-driven, so please
 * View [ChangeLog](https://github.com/octgn/OCTGN/blob/master/CHANGELOG.md) of OCTGN's update history
 
 # CREATE GAMES ON OCTGN
-* [[Game Package]] (.nupkg)
- * [[definition.xml]] (the core game definition XML)
- * [[set.xml]] (individual set definition XMLs)
- * [[Scripting in Python]]
-    * [3.1.0.2 API Reference](OCTGN-Python-3.1.0.2-API-Reference)
-    * [Live python Api File](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn/Scripting/Versions/3.1.0.2.py)
-* [Proxy Template Definition](ProxyGenerator) (XML defining how proxy cards get generated)
-* [[Card Package]] (.o8c zip packages containing card images)
-* [Deck Definition](Deck-file-format) (.o8d XML files containing deck contents)
-* [[O8build]] (Tool for validating and compiling game packages)
-* Guide to OCTGN's [[GUID]] Standard -- MUST READ for new OCTGN game developers!
+* [[Game Package]] (Distributable .nupkg or .o8g file containing OCTGN game data)
+  * [[definition.xml]] (the core game definition XML)
+  * [[set.xml]] (individual set definition XMLs)
+  * [Python Scripting Language](Scripting-in-Python) (a robust scripting engine for gameplay functionality)
+     * [3.1.0.2 Python API Reference](OCTGN-Python-3.1.0.2-API-Reference)
+     * [3.1.0.2 Python API Source Code](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn/Scripting/Versions/3.1.0.2.py)
+  * [Proxy Template Definition](ProxyGenerator) (XML defining how proxy cards get generated)
+* [[Card Image Package]] (Distributable .o8c files containing card images)
+* [Deck Definition](Deck-file-format) (OCTGN's .o8d deck file format)
+* [[O8build]] (Game-developer tool for validating and compiling game packages)
 * Addition resources: 
+  * Guide to OCTGN's [[GUID]] Standard -- MUST READ for new OCTGN game developers!
   * [Basic Game Plugin](https://github.com/octgn/Basic-Game) (A simple game plugin free to use as a starting point for building new games)
   * Guide to [upgrading obsolete .o8g games](Game-Developer's-Guide-to-the-new-3.1.X.X-update) to the current game plugin format
   * [[o8c Conversion Guide]] (How to convert your .o8s sets into .o8c files)
-
-# 
 
 # Custom Software using OCTGN data
 If you code in .NET, you can access OCTGN data using its own assembly. [OCTGN Data access]]
