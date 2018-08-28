@@ -434,7 +434,7 @@ The `<hand>` tag can include any number of `<action>` child tags. See the [Actio
 
 ##  <a name="shared">`<shared>`</a>
 
-The `<shared>` tag defines the global player, which is a player controlled by the "server".  It shares the same attributes and child tags as <player>, except no global variables.
+The `<shared>` tag defines the global player, which is a player controlled by the "server".  It shares the same attributes and child tags as `<player>`, except no global variables.
 
 ##  <a name="deck">`<deck>`</a>
 
