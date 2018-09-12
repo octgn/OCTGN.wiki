@@ -306,11 +306,12 @@ The following attributes are used:
 
 ### `<size>`
 
-Defines custom card sizes used by the game, which allows your cards to be different sizes in a game.  These will override the default values assigned in the <a href="#card">`<card>`</a> tag.
+Defines custom card sizes used by the game, which allows your cards to be different sizes in a game.  These will override the default values assigned in the <a href="#card">`<card>`</a> tag.  These custom sizes can be assigned to cards in the [Set Definition XML](https://github.com/octgn/OCTGN/wiki/set.xml#card).
+
 
 The following attributes are used:
 
-* `name` (the name assigned to this custom size.  The set definition will use this value to associate a card with a specific custom size)
+* `name` (the name assigned to identify this custom size.  The set definition will use the name value to associate a card with this size.  See [HERE](https://github.com/octgn/OCTGN/wiki/set.xml#card) for more information on how to assign a custom size to a card.)
 * `front` (the relative path of the default image for the card's front face, used when the identity of the card is not known to the player)
 * `height` (the unit height of the card's front face)
 * `width` (the unit width of the card's front face)
