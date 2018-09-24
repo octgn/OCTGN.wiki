@@ -72,7 +72,7 @@ The proxy generator.
 	     * [`<property>`](ProxyGenerator#wiki-property-element)
 
 
-##Overview
+## Overview
 
 This is an option that can be used for definitions to generator mock cards with actual card data.
 I will try and explain how it is used.
@@ -106,7 +106,7 @@ Template are made up of various blocks which can then be linked in any number of
 For example you can have a default location of the card name. You define it once and then link it in the template you want to use.  
 
 [Table of contents](ProxyGenerator#table-of-contents)  
-##Block elements
+## Block elements
 Currently block elements have a few attributes of which most are mandatory and some are optional depending on the type of block defined.  
 Attributes:  
 1. **type** Mandatory attribute. This defines what sort of block it is. Can only be set to _overlay_ or _text_. Overlay blocks are used for constructing an image made of various parts. And the text blocks are used to define where on the image you want text to appear.  
@@ -131,7 +131,7 @@ The elements are:
 
 Now to describe the elements used in blocks in detail.  
 
-###Location element 
+### Location element 
 Attributes:  
 1. **x** Mandatory attribute. The placement of the block on the _x_ axis.  
 2. **y** Mandatory attribute. The placement of the block on the _y_ axis.  
@@ -144,7 +144,7 @@ Attributes:
 
 NOTE: for artoverlay location elements, only x and y are used.
 
-###Size element 
+### Size element 
 Attributes:  
 1. **height** Mandatory attribute. The placement of the block on the _x_ axis.  
 2. **width** Mandatory attribute. The placement of the block on the _y_ axis.
@@ -152,7 +152,7 @@ Attributes:
 <size height="50" width="75" />
 ```
 
-###Text element  
+### Text element  
 Attributes:  
 1. **color** Mandatory attribute. The color of the text in a html color format. The # at start of the color code is mandatory.  
 2. **size** Mandatory attribute. The size of the font in _em_.  
@@ -161,7 +161,7 @@ Attributes:
 <text color="#FFFFFF" size="12" font="relative/path/to/fontfile" />
 ```
 
-###Border element  
+### Border element  
 Attributes:  
 1. **color** Mandatory attribute. The color of the border to be drawn around the text in html color format. The # at the start of the color code is mandatory.  
 2. **size** Mandatory attribute. The size in _pixels_ of the border to be drawn.  
@@ -169,7 +169,7 @@ Attributes:
 <border color="#000000" size="2" />
 ```
 
-###Wordwrap element   
+### Wordwrap element   
 Attributes:  
 1. **height** Mandatory attribute. The height of the rectangle to word wrap in.  
 2. **width** Mandatory attribute. The width of the rectangle to word wrap in.  
@@ -190,7 +190,7 @@ The template to be used can consist of the base image defined in the template el
 For overlays to be used in a template the corresponding blocks with the images and locations have to be linked to the template in a _overlayblocks_ element using the _link_ element.
 
 
-###Template element  
+### Template element  
 Attributes:  
 1. **src** Mandatory attribute. The relative path to the base template image.  
 2. **default** Optional attribute. Its set to False by default. Adding it with True is required on a single template to be used a fallback should no matching templates be found when searching.  
@@ -198,11 +198,11 @@ Attributes:
 <template src="path/to/image" default="True">
 ```
 
-###Template matching  
+### Template matching  
 Templates are matched on predefined values of certain properties which are declared in [match](ProxyGenerator#wiki-match-element) elements. These [match](ProxyGenerator#wiki-match-element) elements should always be nested in a single [matches](ProxyGenerator#wiki-matches-element) element.  
 There is no limit on the amount of [match](ProxyGenerator#wiki-match-element) elements you can use for matching a card to a template.    
 
-####Matches element
+#### Matches element
 The _matches_ element has no attributes and can only contain [match](ProxyGenerator#wiki-match-element) elements.  
 ```xml
 <matches>
@@ -210,7 +210,7 @@ The _matches_ element has no attributes and can only contain [match](ProxyGenera
 </matches>
 ```
 
-####Match element  
+#### Match element  
 Attributes:  
 1. **name** Mandatory attribute. The case sensitive name of the card property to check for a value.  
 2. **value** Mandatory attribute. The case sensitive value of the card property.  
@@ -220,7 +220,7 @@ Attributes:
 
 NOTE: you can match to custom card sizes by using "CardSizeName", "CardSizeHeight", or "CardSizeWidth" for the **name** attribute.
 
-###Overlayblocks element  
+### Overlayblocks element  
 Overlayblocks contains the various [Link element](ProxyGenerator#wiki-link-element) and/or [Conditional element](ProxyGenerator#wiki-conditional-element) to include images to be overlayed on the based template image.  
 The [Link element](ProxyGenerator#wiki-link-element)s that are included should only link to [Block Elements](ProxyGenerator#wiki-block-elements) that are linking to images.  
 There is no limit on the amount of elements that can be placed here.  
@@ -230,7 +230,7 @@ There is no limit on the amount of elements that can be placed here.
 </overlayblocks>
 ```
 
-###Textblocks element
+### Textblocks element
 Textblocks contains the various [Link element](ProxyGenerator#wiki-link-element) and/or [Conditional element](ProxyGenerator#wiki-conditional-element) to include text blocks to be placed on the card.  
 The [Link element](ProxyGenerator#wiki-link-element)s that are included should only link to [Block Elements](ProxyGenerator#wiki-block-elements) that are used for placing and formatting text.  
 There is no limit on the amount of elements that can be placed here.  
@@ -241,7 +241,7 @@ There is no limit on the amount of elements that can be placed here.
 ```
 
 
-###Link element  
+### Link element  
 Attributes:  
 1. **block** Mandatory attribute. The case sensitive id you assigned to the block you want to link here.  
 2. **separator** Optional attribute. This property is used for text blocks which require various properties to be separated. Defined in this attribute is a string sequence that will be used as the glue for it.  
@@ -252,7 +252,7 @@ Attributes:
 The text is printed on the image after the overlays are merged into the base image. It uses the same link element as overlays uses but with a sub element name _property_ for getting the right properties printed to the defined locations.
 You can put multiple [Property element](ProxyGenerator#wiki-property-element) under a single link element to have them separated with each other. The default separator is a single spacebar but if defined on the separator attribute of the [Link element](ProxyGenerator#wiki-link-element) element it will use that instead.  
 
-####Property element  
+#### Property element  
 Attributes:  
 1. **name** Mandatory attribute. The case sensitive card property to be printed here.  
 2. **format** Optional attribute. Define how you want to format the property with optional text beside/around it. Defaults to "{}"  
@@ -261,13 +261,13 @@ Attributes:
 ```
 Note: format places the property in the location of the {} in the format attribute. format attributes that do not have the {} in them get ignored.  
 
-###Artoverlay element
+### Artoverlay element
 
 The art overlay is a specialized overlayBlock which displays the art crop for the card.  Art crops are images, typically the card's artwork, which are placed over the proxy image to provide a more realistic looking proxy card.  Art crop images are stored in the /Cards/Crops in the imageDatabase's SetGUID folder.
 
 Artoverlay has no attributes, and contains the [Location element](ProxyGenerator#wiki-location-element) and [Size element](ProxyGenerator#wiki-size-element) as children elements.  Location is the top-left coordinate of where the image starts, and Size defines the height and width of the art box.  The image will stretch to fit within the specified dimensions.
 
-####Linebreak characters
+#### Linebreak characters
 Linebreak character from property data:  
 ```xml
 &#10; or &#xd;&#xa;
@@ -278,7 +278,7 @@ Linebreak characters for in the format attribute:
 ```
   
   
-###Conditional element  
+### Conditional element  
 A conditional element can be used to add link elements to overlays or textblocks based on certain conditions.  
 And comes in two flavors namely the [If structure](ProxyGenerator#wiki-if-structure) and the [Switch structure](ProxyGenerator#wiki-switch-structure).  
 You can only have 1 of either defined in a conditional element but you can add as many conditional elements as you want.  
@@ -286,7 +286,7 @@ You can only have 1 of either defined in a conditional element but you can add a
 Notes:  
 Conditional elements or its various sub elements cannot be nested in each other.  
 
-####If structure
+#### If structure
 Basic structure:  
 ```xml
 <conditional>
@@ -303,7 +303,7 @@ Basic structure:
 ```
 
 
-####If element  
+#### If element  
 An if element can have any number of link elements nested in it.  And you need to define either the value or contains attribute. Only use one or the other at a time.  
 Attributes:  
 1. **property** Mandatory attribute. The name of the property to be used.  
@@ -321,7 +321,7 @@ Attributes:
 ```
 
 
-####ElseIf element  
+#### ElseIf element  
 The elseif element is the same as the [If element](ProxyGenerator#wiki-if-element) but can be repeated any number of times.  
 ```xml
   <elseif property="propertyname" value="propertvalue">
@@ -336,7 +336,7 @@ The elseif element is the same as the [If element](ProxyGenerator#wiki-if-elemen
 
   
   
-####Else element
+#### Else element
 The else element is optional and can also contain any number of link elements.
 ```xml
 <else>
@@ -344,7 +344,7 @@ The else element is optional and can also contain any number of link elements.
 </else>
 ```
 
-####Switch structure  
+#### Switch structure  
 Basic structure:  
 ```xml
 <switch property="propertyname" >
@@ -367,7 +367,7 @@ Basic structure:
 </switch>
 ```
 
-####Switch element  
+#### Switch element  
 Attributes:  
 1. **property** Mandatory attribute. The name of the property to be used.  
 ```xml
@@ -376,7 +376,7 @@ Attributes:
 </switch>
 ```
 
-####Case element  
+#### Case element  
 Attributes:  
 1. **value** Optional attribute. The value to be matched exactly.  
 2. **contains** Optional attribute. The value to be checked for presence in the property.(partial match)  
@@ -392,7 +392,7 @@ Attributes:
 </case>
 ```
 
-####Default element
+#### Default element
 The default element gets added if the last matching case has break set to False or no cases matched.  
 ```xml
 <default>
@@ -401,7 +401,7 @@ The default element gets added if the last matching case has break set to False 
 ```
   
 
-####Value constants  
+#### Value constants  
 For any of the conditional structures you can match for null or a non existant property by using the following constant but only with the value attribute on the conditional structure.  
 The constant:  
 ```xml
