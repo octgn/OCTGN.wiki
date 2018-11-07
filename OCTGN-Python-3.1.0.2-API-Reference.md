@@ -4,7 +4,7 @@ This document outlines the Python API version **3.1.0.2** used by OCTGN's script
 
 | | DESCRIPTION |
 -------- | ----- |
-**[Global Class](#globalClass)** | Generic functions | 
+[**Global Class**](#globalClass) | Generic functions | 
 **[Player Class](#playerClass)** | Require a Player object to be passed | 
 **[Group Class](#groupClass)** | Accepts Table, Hand or Pile objects | 
 **[Table Class](#tableClass)** | Requires the Table object to be passed | 
