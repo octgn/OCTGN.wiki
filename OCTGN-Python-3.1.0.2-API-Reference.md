@@ -1016,7 +1016,7 @@ In OCTGN, the Group class includes the [Table object](#tableClass), [Hand object
 
 Note that you can't modify this collection directly, use `card.moveTo()` and `card.moveToTable` instead.
 
-The``<groupaction>` game action defined by the game definition will pass the Group object that the action is executed from as a parameter.  However, the bulk of these calls get filtered down to either the [Table class](#tableClass), [Hand class](#handClass), or [Pile class](#pileClass), depending on what group the function was executed from.
+The `<groupaction>` game action defined by the game definition will pass the Group object that the action is executed from as a parameter.  However, the bulk of these calls get filtered down to either the [Table class](#tableClass), [Hand class](#handClass), or [Pile class](#pileClass), depending on what group the function was executed from.
 
  PROPERTY | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
