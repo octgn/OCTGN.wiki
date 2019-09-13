@@ -1,4 +1,4 @@
-## Warning, this no longer works and needs to be updated  
+## Updated for OCTGN 3.4.207.0 on Mac OSX 10.13.6 (Warning, this may not work on OSX 10.14 -- Mojave, and/or require further updates)  
 #### If you're going to be reporting bugs, please tag them as Wine, and also add it to this page to centralize them, if possible.
 
 With 3.1+ versions of OCTGN, it's possible to run it on non-Windows systems using Wine, Winetricks, and native dotnet.  
@@ -23,7 +23,7 @@ Some form of samba, for its winbind implementation, as Apple dropped it starting
 Linux:<br>
 Follow the guide on the wine website on how to download the wine 1.5 beta.  
 
-MacPorts:
+MacPorts (commands using bash shell):
 ```bash
 sudo port install wine-devel winetricks
 ```
@@ -42,22 +42,28 @@ Optionally (preferrably), put it in its own prefix:
 ```bash
 WINEARCH=win32 WINEPREFIX=~/.wine-octgn winecfg
 ```
+Select Windows 8
 
 Set up dependencies:  
 ```bash
-WINEPREFIX=~/.wine-octgn winetricks -q vcrun2010 dotnet40
+WINEPREFIX=~/.wine-octgn winetricks -q vcrun2010 dotnet472
 ```
-
+You may need to rerun winecfg at this point to ensure Windows 8 is selected:
+```bash
+WINEPREFIX=~/.wine-octgn winecfg
+```
 ## Install octgn.  
 Go to http://www.octgn.net and download the latest version. 
 Run the install with wine from the terminal:
 ```bash
-WINEPREFIX=~/.wine-octgn wine OCTGN-SETUP-VERSION-STRING.exe
+WINEPREFIX=~/.wine-octgn wine MSIEXEC /i OCTGN-Setup-Version.msi
 ```
 When that completes you should be able to start octgn:
 ```bash
-WINEPREFIX=~/.wine-octgn wine ~/OCTGN/OCTGN/OCTGN.exe
+WINEPREFIX=~/.wine-octgn wine PathToOCTGN/OCTGN.exe
 ```
+example default PathToOCTGN ~/.wine-octgn/drive_c/users/<myusername>/Local Settings/Application Data/Programs/OCTGN
+
 If it starts go to options and disable hardware acceleration for a much smoother operation of the program.  
 
 ## Troubleshooting
@@ -86,9 +92,9 @@ Worst case scenario: Edit an existing, or create a bare config file with acceler
 ```bash
 WINEPREFIX=~/.wine-octgn wine uninstaller --remove '{E45D8920-A758-4088-B6C6-31DBB276992E}'
 ```
-before installing dotnet40. If you've already installed dotnet40, you can add --force to reinstall it:
+before installing dotnet472. If you've already installed dotnet472, you can add --force to reinstall it:
 ```bash
-WINEPREFIX=~/.wine-octgn winetricks --force dotnet40
+WINEPREFIX=~/.wine-octgn winetricks --force dotnet472
 ```
 Or just wipe the prefix and start over:
 ```bash
