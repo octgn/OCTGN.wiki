@@ -56,7 +56,7 @@ WINEPREFIX=~/.wine-octgn winecfg
 Go to http://www.octgn.net and download the latest version. 
 Run the install with wine from the terminal:
 ```bash
-WINEPREFIX=~/.wine-octgn wine MSIEXEC /i OCTGN-Setup-Version.msi
+WINEPREFIX=~/.wine-octgn wine msiexec /i OCTGN-Setup-Version.msi
 ```
 When that completes you should be able to start octgn:
 ```bash
