@@ -62,7 +62,7 @@ When that completes you should be able to start octgn:
 ```bash
 WINEPREFIX=~/.wine-octgn wine PathToOCTGN/OCTGN.exe
 ```
-example default PathToOCTGN ~/.wine-octgn/drive_c/users/<myusername>/Local Settings/Application Data/Programs/OCTGN
+example default PathToOCTGN ~/.wine-octgn/drive_c/users/yourusername/Local Settings/Application Data/Programs/OCTGN
 
 If it starts go to options and disable hardware acceleration for a much smoother operation of the program.  
 
