@@ -102,8 +102,8 @@ rm -rf ~/.wine-octgn
 ```
 
 #Related Issues
-* [#794](https://github.com/kellyelton/OCTGN/issues/794) (Closed)
-* [Cannot join a game using custom fonts](https://github.com/kellyelton/OCTGN/issues/945)
+* [#794](https://github.com/octgn/OCTGN/issues/794) (Closed)
+* [Cannot join a game using custom fonts](https://github.com/octgn/OCTGN/issues/945)
 
 ## Old notes
 At the moment only games hosted from the server work. (Needs testing; unsure if still true)
