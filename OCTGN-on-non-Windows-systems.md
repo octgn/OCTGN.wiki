@@ -1,4 +1,4 @@
-## Updated for OCTGN 3.4.207.0 on Mac OSX 10.13.6 (Warning, this may not work on OSX 10.14 -- Mojave, and/or require further updates)  
+## Updated for OCTGN 3.4.207.0 on Mac OSX 10.13.6 (This may work on OSX 10.14 if you follow some additional steps to build wine-devel and winetricks)  
 #### If you're going to be reporting bugs, please tag them as Wine, and also add it to this page to centralize them, if possible.
 
 With 3.1+ versions of OCTGN, it's possible to run it on non-Windows systems using Wine, Winetricks, and native dotnet.  
@@ -23,7 +23,7 @@ Some form of samba, for its winbind implementation, as Apple dropped it starting
 Linux:<br>
 Follow the guide on the wine website on how to download the wine 1.5 beta.  
 
-MacPorts (commands using bash shell):
+MacPorts up to OSX 10.13 (commands using bash shell):
 ```bash
 sudo port install wine-devel winetricks
 ```
@@ -65,6 +65,16 @@ WINEPREFIX=~/.wine-octgn wine PathToOCTGN/OCTGN.exe
 example default PathToOCTGN ~/.wine-octgn/drive_c/users/yourusername/Local Settings/Application Data/Programs/OCTGN
 
 If it starts go to options and disable hardware acceleration for a much smoother operation of the program.  
+
+## Installation on Mojave (OSX 10.14)
+Warning: This is not for the faint of heart.  Tested with MacPorts 2.5.4
+The problem with Mojave is the OSX SDK removed support for 32-bit binaries and wine-devel currently only supports 32-bit.
+The solution is to build MacPorts with universal binaries (both 32-bit and 64-bit) and to build it against the MacOSX10.13.sdk (you can get this from XCode 9.4).
+
+With some mods to the configuration files, you can build wine-devel, winetricks, and samba3 relatively smoothly
+The wine-devel (or wine) port requires a little hacking to the Portfile to fool it into accepting Darwin 18 (Mojave) as an ok build target and the libvpx port file requires mods to the configure.sh scripts which hardcode the SDK to the latest one.
+
+More details can be found here: https://trac.macports.org/ticket/56991 
 
 ## Troubleshooting
 * Font issues osx - http://www.reddit.com/r/Netrunner/comments/2l45mb/octgn_for_mac_help/clrlu4j
