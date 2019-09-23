@@ -68,11 +68,13 @@ If it starts go to options and disable hardware acceleration for a much smoother
 
 ## Installation on Mojave (OSX 10.14)
 Warning: This is not for the faint of heart.  Tested with MacPorts 2.5.4
-The problem with Mojave is the OSX SDK removed support for 32-bit binaries and wine-devel currently only supports 32-bit.
-The solution is to build MacPorts with universal binaries (both 32-bit and 64-bit) and to build it against the MacOSX10.13.sdk (you can get this from XCode 9.4).
+
+The general problem with wine/wine-devel on Mojave is the OSX SDK removed support for 32-bit binaries and wine/wine-devel currently only supports 32-bit.
+
+The solution is to build MacPorts from source, and to build the ports with universal binaries (containing both 32-bit and 64-bit) against the older MacOSX10.13.sdk (you can get this from XCode 9.4).
 
 With some mods to the configuration files, you can build wine-devel, winetricks, and samba3 relatively smoothly
-The wine-devel (or wine) port requires a little hacking to the Portfile to fool it into accepting Darwin 18 (Mojave) as an ok build target and the libvpx port file requires mods to the configure.sh scripts which hardcode the SDK to the latest one.
+The wine-devel (or wine) port requires a little hacking to the Portfile to fool it into accepting Darwin 18 (Mojave) as an acceptable build target (look for macosx version in the Portfile) and the libvpx port file configure.sh scripts are hardcoded to the latest SDK, which can be quickly fixed.
 
 More details can be found here: https://trac.macports.org/ticket/56991 
 
