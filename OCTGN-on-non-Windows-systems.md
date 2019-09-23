@@ -73,8 +73,7 @@ The general problem with wine/wine-devel on Mojave is the OSX SDK removed suppor
 
 The solution is to build MacPorts from source, and to build the ports with universal binaries (containing both 32-bit and 64-bit) against the older MacOSX10.13.sdk (you can get this from XCode 9.4).
 
-With some mods to the configuration files, you can build wine-devel, winetricks, and samba3 relatively smoothly
-The wine-devel (or wine) port requires a little hacking to the Portfile to fool it into accepting Darwin 18 (Mojave) as an acceptable build target (look for macosx version in the Portfile) and the libvpx port file configure.sh scripts are hardcoded to the latest SDK, which can be quickly fixed.
+With some mods to the configuration files, you can build wine-devel, winetricks, and samba3 relatively smoothly.  The wine-devel (or wine) port requires a little hacking to the Portfile to fool it into accepting Darwin 18 (Mojave) as an acceptable build target (look for macosx version in the Portfile) and the libvpx port file configure.sh scripts are hardcoded to the latest SDK, which can be quickly fixed.
 
 More details can be found here: https://trac.macports.org/ticket/56991 
 
