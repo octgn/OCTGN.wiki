@@ -1631,12 +1631,12 @@ card.alternate = 'alt1'
 
 ## card.alternates
 
-**READ-ONLY PROPERTY**; The **List** of all Alternate Forms available on a card, as defined by the alternate's Type in the [set XML](set-definition#alternates).  If the card has no alternate forms, the list will be empty.
+**READ-ONLY PROPERTY**; The **List** of all Alternate Forms available on a card, as defined by the alternate's Type in the [set XML](set-definition#alternates).  The card's default Form is denoted as an empty string.
 
 ```python
 alternateList = card.alternates
 print alternateList
->>> ['altA', 'altB']
+>>> ['', 'altA', 'altB']
 ```
 
 <a name="cardsize" />
