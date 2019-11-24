@@ -32,7 +32,7 @@ This will test the Test version of Octgn
 
 ## 2. Octgn Can Exit
 ### Configure Test
-1. Install latest Live version of Octgn
+1. Install latest Test version of Octgn
 2. Launch Octgn
 3. Launch the windows Task Manager
 4. Click `Details`
