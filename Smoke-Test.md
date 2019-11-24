@@ -1,16 +1,14 @@
 This will test the Test version of Octgn
 
-## Requirements
-1. Latest Live version of Octgn must be installed
-
-## 1. Test Updating
+## 1. Test Install/Update/Uninstall
 ### Configure Test
-1. Launch Octgn
-2. Click `Options`
-3. Click `Advanced Options`
-4. Check `Download test releases`. If this is already checked, start the entire test over
-5. Click `Save`
-6. Exit Octgn
+1. Install latest Live version of Octgn
+2. Launch Octgn
+3. Click `Options`
+4. Click `Advanced Options`
+5. Check `Download test releases`. If this is already checked, start the entire test over
+6. Click `Save`
+7. Exit Octgn
 ### Run Test
 1. Launch Octgn
 ### Verify
