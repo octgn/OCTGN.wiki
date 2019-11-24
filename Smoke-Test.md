@@ -29,3 +29,15 @@ This will test the Test version of Octgn
 6. Exit Octgn
 7. Relaunch Octgn and go through the update process
 8. Verify you're on the latest Live version of Octgn again
+
+## 2. Octgn Can Exit
+### Configure Test
+1. Install latest Live version of Octgn
+2. Launch Octgn
+3. Launch the windows Task Manager
+4. Click `Details`
+5. Find and select `OCTGN.exe`
+### Run Test
+1. `File`->`Exit`
+### Verify
+1. `OCTGN.exe` disappears from the `Details` tab of the `Task Manager` within 10 seconds
