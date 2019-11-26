@@ -33,7 +33,7 @@ NOTES:
 - {alt} is used in the case of alternate cards, and should match the identifier name for the alternate card you want to link the image to.  If the image is linked to the "default" card, or there are no alternates for the card, ignore this section of the filename (i.e. use `{GUID}.{img}`).
 - {img} file extensions represent any supported image file type (`.jpg`, `.png`, `.bmp`)
 
-**IMPORTANT:** While it is possible to include card images in your game definition package, IT IS NOT RECOMMENDED as it makes the game package very large in size and is a concern with downloading.  Only card images required by the game to function properly should be included in the game package -- image files belonging to cards in expandable sets/expansions should be bundled into [[Card Package]]s.
+**IMPORTANT:** While it is possible to include card images in your game definition package, IT IS NOT RECOMMENDED as it makes the game package very large in size and is a concern with downloading.  Only card images required by the game to function properly should be included in the game package -- image files belonging to cards in expandable sets/expansions should be bundled into [Card Packages](Card-Image-Package).
 
 For further documentation on specific elements of the Game Definition, see:
   * [[definition.xml]]  - defines the game properties
