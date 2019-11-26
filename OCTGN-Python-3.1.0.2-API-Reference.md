@@ -486,7 +486,7 @@ card, quantity = askCard({"Color":"Red","Rank":["Queen", "King"]}, "and")
 
 ## queryCard(properties = {}, exact = False)
 
-**FUNCTION**; Returns a list of GUIDs of cards in the game's database which matches a specified set of properties.
+**FUNCTION**; Returns a *LIST* of GUIDs of cards in the game's database which matches a specified set of properties.
 
 | Argument | Type    |Description |
 |----------|---------|------------|
@@ -501,13 +501,17 @@ The optional *exact* boolean can be used to force exact string matches for every
 
 **Example:** Query for all Red Queen cards
 ```python
-card, quantity = queryCard({"Color":"Red","Rank":"Queen"}, True)
+cards = queryCard({"Color":"Red","Rank":"Queen"}, True)
+return cards
+>>> [a9bf4eaf-389a-48c7-966d-a6c523b903e7, 7302af84-6ea9-43aa-8b50-f9f875854501]
 >>> returns GUIDs for [Queen of Hearts, Queen of Diamonds]
 ```
 
 **Example:** Query for all Red Queens or Red Kings
 ```python
-card, quantity = queryCard({"Color":"Red","Rank":["Queen", "King"]}, True)
+cards = queryCard({"Color":"Red","Rank":["Queen", "King"]}, True)
+return cards
+>>> [a9bf4eaf-389a-48c7-966d-a6c523b903e7, 7302af84-6ea9-43aa-8b50-f9f875854501, eb7a9dd8-cf5c-4aa3-b945-3c828fbad381, 6da3d68a-cd87-46ba-9d10-6da0da48989e]
 >>> returns GUIDs for [Queen of Hearts, Queen of Diamonds, King of Hearts, King of Diamonds]
 ```
 
