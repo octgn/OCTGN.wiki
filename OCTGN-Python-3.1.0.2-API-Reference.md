@@ -1,5 +1,7 @@
 This document outlines the Python API version **3.1.0.2** used by OCTGN's scripting engine.  Previous API versions are no longer documented or officially supported by OCTGN.
 
+A list of functional changes to API from 3.1.0.1 can be found here: https://gist.github.com/brine/cd5d674a06c98ead1404#file-3-1-0-2python
+
 # **CONTENTS:**
 
 | | DESCRIPTION |
