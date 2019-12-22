@@ -1087,17 +1087,6 @@ Returns the player object of the group's current controller.
 
 **SET**
 
-Changes the controller of the group (Note that only the group's current controller is allowed to change controller)
-
-<a name="groupsetcontroller" />
-
-## group.setController(player)
-
-
-| Argument | Type    |Description |
-|----------|---------|------------|
-| player | [Player object](#playerClass) | The player to pass control to. |
-
 Sets the active controller of the group to the specified [Player object](#playerClass).
 
 <a name="groupvisibility" />
