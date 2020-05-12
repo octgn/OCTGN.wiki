@@ -16,6 +16,7 @@ NOTE: ALL files, images, and other assets used by the game definition must be pl
 *  <a href="#sounds">`<sounds>`</a>
 *  <a href="#fonts">`<fonts>`</a>
 *  <a href="#symbols">`<symbols>`</a>
+*  <a href="#markers">`<markers>`</a>
 *  <a href="#proxygen">`<proxygen>`</a>*
 *  <a href="#phases">`<phases>`</a>
 *  <a href="#documents">`<documents>`</a>
@@ -175,6 +176,19 @@ The following attributes are used in the `<symbol>` tags:
     <symbol name="Military" id="military" src="symbols/military.png" />
 </symbols>
 ```
+
+## <a name="markers">`<markers>`</a>
+
+Contains any number of child `<marker>` elements, each one representing a single marker object.  Markers are OCTGN's term for the counters (beads, indicators, coins, dice, etc) that players can place onto cards to indicate certain traits or quantities.
+
+Markers were originally defined in the set XML files, but as of OCTGN version 3.4.240, they are now defined in the game definition XML.
+
+The `<marker>` child elements must each contain the following attributes:
+
+* `name` - the name of the marker, which will appear when you hover the marker.  It will also be used as the label in the askMarker python API dialog window.
+* `id` - the unique identifier assigned to this marker.  Python scripts use this to reference the marker. (NOTE: This is the equivalent to the GUID identifier used for the old set markers format)
+* `src` - the relative file path to the image file for this marker
+
 
 ## <a name="proxygen">`<proxygen>`</a>
 
