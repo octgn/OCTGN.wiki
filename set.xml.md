@@ -7,7 +7,6 @@ The Set Definition contains the raw data for the cards used in a game, including
 <a href="#set">`<set>`</a>
 
 *  <a href="#packaging">`<packaging>`</a>
-*  <a href="#markers">`<markers>`</a>
 *  <a href="#cards">`<cards>`</a>
 
 `</set>`
@@ -114,19 +113,6 @@ The `<options>` element has no attributes and contains any number of `<option>` 
 Each `<option>` element must include the `probability` attribute, which defines the decimal probability of selecting that option.  It can also include any number of `<pick>` child elements.
 
 All `probability` values MUST add together to equal 1.
-
-## <a name="markers">`<markers>`</a>
-
-Contains any number of child `<marker>` elements, each one representing a single marker object.  Markers are OCTGN's term for the counters (beads, indicators, coins, dice, etc) that players can place onto cards to indicate certain traits or quantities.
-
-Markers can be spread across multiple sets, however a good organizational strategy is to dedicate a single set definition to contain all of the markers your game will use.
-
-The `<marker>` child elements must each contain the following attributes:
-
-* `name` - the name of the marker.  This is the label that is associated with that marker, and will appear when you hover over any marker on a card.  It will also be used as the label in the askMarker python API dialog window.
-* `id` - the [[GUID]] assigned to this marker.  This is the GUID that you want image files to be linked to in order to match the image to the card.
-
-IMPORTANT: All markers defined in a set definition MUST have a corresponding image file located within the `/Markers` subfolder in order for OCTGN to function properly.  It is HIGHLY recommended to keep all marker images within the game definition, and NOT distribute them through [Image Packs](card-package).
 
 ## <a name="cards">`<cards>`</a>
 
