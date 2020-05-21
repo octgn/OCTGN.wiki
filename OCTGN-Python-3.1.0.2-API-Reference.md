@@ -1723,6 +1723,7 @@ print card.hasProperty("Cost")
 >>> False
 print card.hasProperty("Undefined Property Name")
 >>> False
+```
 
 <a name="cardalternateproperty" />
 
