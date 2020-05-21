@@ -24,10 +24,12 @@ Tips:
 | Keys    | Description
 |---------|-------------------
 | [<kbd> Shift </kbd> +] <kbd>Tab</kbd> | Select the next [or previous] deck section
-| <kbd>Left Ctrl</kbd> + <kbd>+</kbd> <br/> <kbd>Left Ctrl</kbd> + <kbd>Down</kbd> | Move selected card down
-| <kbd>Left Ctrl</kbd> + <kbd>-</kbd> <br/> <kbd>Left Ctrl</kbd> + <kbd>Up</kbd> | Move selected card up
-| <kbd>Left Ctrl</kbd> + <kbd>Home</kbd> | Move selected card to top
-| <kbd>Left Ctrl</kbd> + <kbd>End</kbd> | Move selected card to bottom
+| <kbd>Ctrl</kbd> + <kbd>+</kbd> <br/> <kbd>Ctrl</kbd> + <kbd>Down</kbd> | Move selected card down
+| <kbd>Ctrl</kbd> + <kbd>-</kbd> <br/> <kbd>Ctrl</kbd> + <kbd>Up</kbd> | Move selected card up
+| <kbd>Ctrl</kbd> + <kbd>Home</kbd> | Move selected card to top
+| <kbd>Ctrl</kbd> + <kbd>End</kbd> | Move selected card to bottom
+|<kbd>Ctrl</kbd>+<kbd>1</kbd>-<kbd>0</kbd> | Move all of a card to section 1-10 on current tab (player/Global)
+|<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>-<kbd>0</kbd> | Move all of a card to section 1-10 on other tab (player/Global)
 | <kbd>+</kbd> <br/> <kbd>Insert</kbd> | Increase card quantity by one
 | <kbd>-</kbd> <br/> <kbd>Delete</kbd> | Decrease card quantity by one
 | <kbd>Enter</kbd> <br/> <kbd>Esc</kbd> | Expand or collapse selected section
