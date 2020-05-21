@@ -6,7 +6,7 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
 
 | | DESCRIPTION |
 -------- | ----- |
-[**Global Class**](#globalClass) | Generic functions | 
+**[Global Class](#globalClass)** | Generic functions | 
 **[Player Class](#playerClass)** | Require a Player object to be passed | 
 **[Group Class](#groupClass)** | Accepts Table, Hand or Pile objects | 
 **[Table Class](#tableClass)** | Requires the Table object to be passed | 
@@ -20,6 +20,9 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
 
  DATE | CHANGE | DESCRIPTION   
 ----------|-------------|---------------
+2020-05-21 | [card.select()](#cardselect) | CHANGED
+2020-05-21 | [clearSelection()](#clearselection) | NEW
+2020-05-21 | [card.hasProperty()](#cardhasproperty) | NEW
 2020-05-21 | [pile.collapsed](#pilecollapsed) | CHANGED
 2020-05-21 | [pile.viewState](#pileviewstate) | NEW
 2018-01-29 | [choosePack()](#choosepack) | API function was added September 2016 but has been undocumented until now
@@ -77,6 +80,7 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
  [webRead()](#webread) | Reads the contents of a URL and the HTTP status code |
  [whisper()](#whisper) | Sends a notification message to the local player |
  [update()](#update) | Forces the Python engine to wait until OCTGN's queued networking processes are finished. |
+ [clearSelection()](#clearselection) | Clears any active card selections in the game state | **NEW! MAY 2020**
 
 <a name="mute" />
 
@@ -801,6 +805,12 @@ e.g. ```remoteCall(p,"functionName",[])```
 
 This function forces any networked based functionality executed by previous lines of code to complete.  This is a useful way of forcing OCTGN to 'catch up' for certain processes to finish.  Examples of issues which may be remedied by this function can be found here: [#412](https://github.com/octgn/OCTGN/issues/412) and [#110](https://github.com/octgn/OCTGN/issues/110).
 
+<a name="clearselection" />
+
+## clearSelection()
+
+This function clears any active selections on all cards in the game state.  Card selections can occur from ctrl+clicking a card, using a selection box from drag-clicking, or from the [`card.select()`](#cardselect) method.
+
 ----------
 
 ----------
@@ -1450,6 +1460,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 
  FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
+[hasProperty()](#cardhasproperty) | Checks to see if a specific property is defined on the card. | **NEW! May 2020**
 [alternateProperty()](#cardalternateproperty) | Returns a property value from an alternate form of the card. |
 [arrow()](#cardarrow) | Draws an arrow from the card to another card. active = False will remove the arrow. |
 [delete()](#carddelete) | Eliminates the card from the game. | 
@@ -1679,6 +1690,39 @@ print alternateList
 ## card.height
 
 **READ ONLY PROPERTY**; the current **INTEGER** height value of the card as defined by the card's custom size data in [game definition](#definition.xml#wiki-card).
+
+
+<a name="cardhasproperty" />
+
+## card.hasProperty(prop, alt = None)
+
+** NEW! ** May 2020
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| prop | STRING | The Custom Property to check. |
+| alt | STRING | **(OPTIONAL)** Checks the property from a specific alternate on the card. |
+
+Returns a **BOOLEAN** if the given property exists on the card.  A value of **FALSE** indicates that the property does not exist.  This can happen when a property name does not match to any of the ones defined in the game definition xml, or if the card's XML data omitted that property.
+
+If the optional `alt` property is set, then it will check the property in that alternate only.  If it is not set, then it will check properties from the active alternate of the card.
+
+NOTE: a null property value is different from an empty one.  Python will return an empty string for both null and empty property values, so hasProperty is the best way of differentiating between the two.
+
+```xml
+<card name="Insect Man" id="7cb817d1-b7e4-4a30-aec6-1eef827003a2">
+  <property name="Rules" value="" />
+  <property name="Cost" />
+</card>
+```
+
+```python
+print card.hasProperty("Rules")
+>>> True
+print card.hasProperty("Cost")
+>>> False
+print card.hasProperty("Undefined Property Name")
+>>> False
 
 <a name="cardalternateproperty" />
 
@@ -2030,9 +2074,17 @@ card.moveToTable(300, -150, True)
 
 <a name="cardselect" />
 
-## card.select()
+## card.select(selection = True)
 
-Adds the card to current selection, or creates a selection if one is not already available.  Control+Click on a card will also add the card to a selection.
+**UPDATED* May 2020
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| selection | boolean | **(OPTIONAL)** select or deselect the card (default is True) |
+
+Adds the card to current selection, or creates a selection if one is not already available.  If the optional `selection` parameter is `False`, it will deselect the card instead.
+
+This is the same behaviour as CTRL+click on a card or using the drag-click selection box.
 
 
 <a name="cardanchor" />
