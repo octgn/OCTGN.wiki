@@ -20,6 +20,8 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
 
  DATE | CHANGE | DESCRIPTION   
 ----------|-------------|---------------
+2020-05-21 | [pile.collapsed](#pilecollapsed) | CHANGED
+2020-05-21 | [pile.viewState](#pileviewstate) | NEW
 2018-01-29 | [choosePack()](#choosepack) | API function was added September 2016 but has been undocumented until now
 2018-01-29 | [generatePack()](#generatepack) | API function was added September 2016 but has been undocumented until now
 2018-01-29 | [queryCard()](#querycard) | API function was added July 2017 but has been undocumented until now
@@ -1300,6 +1302,7 @@ The `<groupaction>` game action defined by the game definition will pass the Pil
  PROPERTY | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
 [collapsed](#pilecollapsed) | Get or set the collapsed status of the pile. |
+[viewState](#pileviewstate) | Get or set the current view state of the pile. | NEW: May 2020
 
  FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
@@ -1357,9 +1360,11 @@ me.Deck.shuffle()
 
 ## pile.collapsed
 
-Returns a boolean value representing the collapsed status of the pile in the interface.
+Gets or sets the boolean collapsed state of the pile in the player's view of piles.
 
-It can also be used to change the collapsed status of the pile
+True is for the collapsed state.  False is for the pile state.
+
+NOTE: As of the May 2020 update, this feature has been deprecated in favor of the new [viewState](#pileviewstate) method. `pile.collapsed` will return False for both the `pile` and `expanded` view states, and setting it to False will only set it to the `pile` state.
 
 ```python
 print me.piles['Discard Pile'].collapsed
@@ -1367,6 +1372,29 @@ print me.piles['Discard Pile'].collapsed
 me.piles['Discard Pile'].collapsed = True
 print me.piles['Discard Pile'].collapsed
 >>> True
+```
+
+<a name="pileviewstate" />
+
+## pile.viewState
+
+*NEW for May 2020*
+
+Gets or sets the string value representing the current view state of the pile.
+
+The three different states are:
+1. `collapsed` (the pile is tucked to the right side of the screen, no cards are shown)
+2. `pile` (the pile shows as a single stack of cards)
+3. `expanded` (the cards fan out horizontally and the user can view the entire collection of cards at once.)
+
+NOTE: The `expanded` viewState replaces the functionality of the previous Hand groups.
+
+```python
+print me.piles['Discard Pile'].viewState
+>>> "pile"
+me.piles['Discard Pile'].viewState = "expanded"
+print me.piles['Discard Pile'].viewState
+>>> "expanded"
 ```
 
 <a name="pilelookat" />
