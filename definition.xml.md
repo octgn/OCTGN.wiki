@@ -398,11 +398,11 @@ The `<table>` tag can include any number of `<action>` child tags. See the [Acti
 
 ##  <a name="player">`<player>`</a>
 
-This defines the characteristics of the Player, and includes counters, global variables, the hand group, and custom pile groups.
+This defines the characteristics of the Player, and includes counters, global variables, and custom pile groups.
 
-The only attribute used in `<player>` is `summary`.  This is a string which is displayed next to the player's name in each player tab. You can include references to a player's counter values, or the number of cards in their hand or piles. The syntax for this is {#VALUE}, where value is the full name of the pile, hand, or counter.  For example: `summary="Hand:{#Hand}|Score:{#Score}"`
+The only attribute used in `<player>` is `summary`.  This is a string which is displayed next to the player's name in each player tab. You can include references to a player's counter values, or the number of cards in their piles. The syntax for this is {#VALUE}, where value is the full name of the pile, or counter.  For example: `summary="Hand:{#Hand}|Score:{#Score}"`
 
-The `<player>` tag supports the following children tags: `<counter>`, `<globalvariable>`, `<hand>`, `<group>`.
+The `<player>` tag supports the following children tags: `<counter>`, `<globalvariable>`, `<group>`.
 
 ### `<counter>`
 
@@ -433,19 +433,14 @@ The following attributes are used:
 	* `all` (everyone has visibility)
 	* `undefined` (no visibility assigned, all players will have visibility)
 * `ordered` (Boolean, True if the order of the cards in the pile are important.  If True, a message will be sent to the chat log indicating that the player has reordered the contents of that pile)
-* `collapsed` (Boolean, True will collapse the pile.  Collapsed piles are listed on the right side, and will take up less space in the player tab.)
+* `viewState` (the initial appearance of the group.  There are three accepted string values for the viewState attribute.)
+Accepted values:
+        * `expanded` (shows all the cards in the pile fanned out horizontally.  This is the behavior of the Hand group in previous OCTGN builds.)
+        * `pile` (displays the pile as a single stack of cards.)
+        * `collapsed` (The pile is collapsed and does not show the contents. All collapsed piles are listed on the right side, and will take up less space in the player tab.)
 * `shortcut` (An optional hotkey value to assign to this group.  When assigned, the CTRL+hotkey will move a hovered card to the top of this group, and CTRL+ALT+hotkey will move it to the bottom.)
 
 The `<group>` tag can include any number of `<action>` child tags. See the [Action Definition](Action-Definition) article for documentation.
-
-### `<hand>`
-
-The Hand group is a specialized group, which displays the cards from left-to-right instead of in a traditional pile.    You may only have 1 `<hand>` tag included, but it is not required.
-
-`<hand>` uses the same attributes and child tags as `<group>`.
-
-The `<hand>` tag can include any number of `<action>` child tags. See the [Action Definition](Action-Definition) article for documentation.
-
 
 ##  <a name="shared">`<shared>`</a>
 
