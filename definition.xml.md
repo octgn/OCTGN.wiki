@@ -435,9 +435,9 @@ The following attributes are used:
 * `ordered` (Boolean, True if the order of the cards in the pile are important.  If True, a message will be sent to the chat log indicating that the player has reordered the contents of that pile)
 * `viewState` (the initial appearance of the group.  There are three accepted string values for the viewState attribute.)
 Accepted values:
-        * `expanded` (shows all the cards in the pile fanned out horizontally.  This is the behavior of the Hand group in previous OCTGN builds.)
-        * `pile` (displays the pile as a single stack of cards.)
-        * `collapsed` (The pile is collapsed and does not show the contents. All collapsed piles are listed on the right side, and will take up less space in the player tab.)
+	* `expanded` (shows all the cards in the pile fanned out horizontally.  This is the behavior of the Hand group in previous OCTGN builds.)
+	* `pile` (displays the pile as a single stack of cards.)
+	* `collapsed` (The pile is collapsed and does not show the contents. All collapsed piles are listed on the right side, and will take up less space in the player tab.)
 * `shortcut` (An optional hotkey value to assign to this group.  When assigned, the CTRL+hotkey will move a hovered card to the top of this group, and CTRL+ALT+hotkey will move it to the bottom.)
 
 The `<group>` tag can include any number of `<action>` child tags. See the [Action Definition](Action-Definition) article for documentation.
