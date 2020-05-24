@@ -33,7 +33,7 @@ This is the OCTGN project wiki.  This wiki is mainly community-driven, so please
   * [[o8c Conversion Guide]] (How to convert your .o8s sets into .o8c files)
 
 # Custom Software using OCTGN data
-If you code in .NET, you can access OCTGN data using its own assembly. [OCTGN Data access]]
+If you code in .NET, you can access OCTGN data using its own assembly. [[OCTGN Data access]]
 
 # Bugs and Issues
 
