@@ -408,15 +408,18 @@ print name
 
 ## askMarker()
 
-Displays a dialog box with all markers defined in the game, so that the user can choose a marker and quantity.
-Returns a **tuple** (guid, quantity), where **STRING** *guid* is the GUID of the chosen marker, and **INTEGER** *quantity* is the chosen quantity.  (None, 0) will be returned if the user doesn't choose a marker (closes the window).
+Displays a dialog box with all markers defined by the game, so that the user can create a new marker and assign a quantity to it.
+
+Returns a **tuple** (id, quantity), where **STRING** *id* is the unique identifier for the chosen marker, and **INTEGER** *quantity* is the chosen quantity.  (None, 0) will be returned if the user doesn't choose a marker (closes the window).
+
+The dialog will save any custom markers created by the user, allowing them to access them again for future uses.
 
 ```python
 marker, qty = askMarker()
 if qty == 0: return
 card.markers[marker] += qty
 print marker
->>> '19663776-58c4-431e-850b-70f3f05118dc'
+>>> 'damage'
 print qty
 >>> 4
 ```
@@ -1445,7 +1448,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [isFaceUp](#cardisfaceup) | Returns or Sets the card's visibility status. |
 [height](#cardheight) | Returns the card's height as defined by the game. |
 [highlight](#cardhighlight) | the current highlight color as a string in #HEX color format. |
-[markers](#cardmarkers) | Returns a DICTIONARY of all markers which can be edited via python. |
+[markers](#cardmarkers) | Returns a DICTIONARY of all markers which can be edited via python. |  **UPDATED May 2020**
 [model](#cardmodel) | Returns the GUID of the card |
 [name](#cardname) | Returns the chat-hoverable name of the card |
 [orientation](#cardorientation) | Returns or Sets the current rotation of a card in 90 degree intervals. |
@@ -1972,28 +1975,49 @@ NOTE: This function only works for cards on the table.  For cards in hands or pi
 
 ## card.markers
 
-Returns the Marker Object for the card.  This Object is simply a dictionary of markers set on the card.  Keys in the dictionary are (name, GUID) tuples, where **STRING** *name* is the name assigned to that marker, and **STRING** *GUID* is the GUID of that marker.  Values in the dictionary are **INTEGER** *quantity* representing the number of that specific marker.
+Returns the Marker Object for the card -- a dictionary of markers items that have been set on the card.  This dictionary can be modified with Python to add or remove markers from the card.
 
-The GUID in the Key is used to retrieve a database image for that marker as defined in a [Set Definition XML](Set-Definition), if one exists.  If no match is found for that GUID, a pre-set marker image will be randomly assigned to that marker (see below).
+Each Key in the Marker dictionary represents one of the markers displayed on the card.  Marker keys are stored as (name, id) tuples, where **STRING** *name* is the given name for that marker, and **STRING** *id* is the unique identifier for that marker's icon image.
+
+The corresponding Value for each Key is the **INTEGER** *quantity* of that marker.  This number is displayed next to the marker's icon on the card.
+
+Marker icons are defined in the [game definition XML](https://github.com/octgn/OCTGN/wiki/definition.xml#markers).  These ids are used to specify the image used by the marker.
+
+If the specified id is not defined in the game XML, then a randomly-assigned default marker color will be used for that icon.  These specific colors can also be accessed by using the following id values:
+
+      "00000000-0000-0000-0000-000000000001" - white
+      "00000000-0000-0000-0000-000000000002" - blue
+      "00000000-0000-0000-0000-000000000003" - black
+      "00000000-0000-0000-0000-000000000004" - red
+      "00000000-0000-0000-0000-000000000005" - green
+      "00000000-0000-0000-0000-000000000006" - orange
+      "00000000-0000-0000-0000-000000000007" - brown
+      "00000000-0000-0000-0000-000000000008" - yellow
+
+Example: Using Python to return marker quantities:
 
 ```python
-quantity = card.markers[("Damage Marker", "fabd2965-929e-4ee9-b69c-e278e3cd4098")]
+quantity = card.markers[("Damage Marker", "damage")]
 print quantity
 >>> 3
 ```
 
-If two keys contains the same GUID but a different name (or vice versa), OCTGN will treat these as different marker objects.  As such, it is HIGHLY recommended to define constants for all of your markers in your python scripts.  This makes it easier to reference the marker you wish to use, and prevents unnecessary duplicates of dictionary keys.
+If two Keys contains the same marker id but a different name (or vice versa), OCTGN will treat these as different marker objects.  As such, it is HIGHLY recommended to define constants for all of your markers in python scripts.  This makes it easier to reference the marker you wish to use, and prevents unnecessary duplicates of dictionary keys.
+
+Example: Defining  a marker constant
 
 ```python
-damageMarker = ("Damage Marker", "fabd2965-929e-4ee9-b69c-e278e3cd4098")
+damageMarker = ("Damage Marker", "damage")
 quantity = card.markers[damageMarker]
 print quantity
 >>> 3
 ```
 
-**MODIFYING THE MARKER DICTIONARY**
+Since the Marker object is a Python Dictionary, standard dictionary operations can be used to change its contents.  This includes adding new key:value pairs, or applying mathematical operations to change the Value quantity.
 
-You can add or remove markers from a card by modifying the Marker Object.  This can be done by performing mathematical operations on the dictionary's values.
+Setting a Value to 0 will remove that marker from the card.
+
+Example: Changing the markers on a card
 
 ```python
 damageMarker = ("Damage Marker", "fabd2965-929e-4ee9-b69c-e278e3cd4098")
@@ -2006,17 +2030,6 @@ card.markers[damageMarker] = 4
 print card.markers[damageMarker]
 >>> 4
 ```
-
-OCTGN includes its own internal set of marker images, which it will randomly assign to the Marker Object, in the event that the GUID is not found in the database.  You may also directly call these markers via the following GUIDs:
-
-      "00000000-0000-0000-0000-000000000001" - white
-      "00000000-0000-0000-0000-000000000002" - blue
-      "00000000-0000-0000-0000-000000000003" - black
-      "00000000-0000-0000-0000-000000000004" - red
-      "00000000-0000-0000-0000-000000000005" - green
-      "00000000-0000-0000-0000-000000000006" - orange
-      "00000000-0000-0000-0000-000000000007" - brown
-      "00000000-0000-0000-0000-000000000008" - yellow
 
 <a name="cardmoveto" />
 
@@ -2401,7 +2414,7 @@ Triggers whenever a marker's value is changed on a card.  Note that this event r
 |----------|---------|------------|
 | card | [Card object](#cardClass) | The card whose markers are changed |
 | marker | string | the name of the marker being changed |
-| id | string | the GUID of the marker being changed |
+| id | string | the unique identifier of the marker being changed |
 | value | integer | The old value of the marker |
 | scripted | string | True if the marker was changed via Python |
 
