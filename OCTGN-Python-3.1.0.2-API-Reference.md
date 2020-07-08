@@ -8,7 +8,7 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
 -------- | ----- |
 **[Global Class](#globalClass)** | Generic functions | 
 **[Player Class](#playerClass)** | Require a Player object to be passed | 
-**[Group Class](#groupClass)** | Accepts Table, Hand or Pile objects | 
+**[Group Class](#groupClass)** | Accepts Table or Pile objects | 
 **[Table Class](#tableClass)** | Requires the Table object to be passed | 
 **[Pile Class](#pileClass)** | Requires a Pile object to be passed | 
 **[Card Class](#cardClass)** | Requires a Card object to be passed | 
@@ -844,7 +844,6 @@ When scripts are to refer to the local player, ALWAYS use ``me``.
 [_id](#playerid) | Returns the unique identifier for the player |
 [color](#playercolor) | Returns the color associated with that player |
 [counters](#playercounters) | Returns dictionary of all the player's counters and their values |
-[hand](#playerhand) | Returns the player's HAND object for further manipulations |
 [isActive](#playerisactive) | Returns TRUE if it's currently the player's turn (Active Player) |
 [isInverted](#playerisinverted) | Returns TRUE if the player is on the "inverted" side B of a two-sided table. |
 [isSubscriber](#playerissubscriber) | Checks if the player is a subscriber. |
@@ -897,18 +896,6 @@ Sets the player's color, only accepts hex notation (i.e. #000000) **NOTE:** Only
 
 ```python
 player.color = '#000000'
-```
-
-<a name="playerhand" />
-
-## player.hand
-
-Returns the player's [Hand object](#handClass), or None if this game doesn't use hands.
-
-```python
-hand = me.hand
-print hand[0].name
->>> "Ace of Spades" #the name of the first card in my hand
 ```
 
 <a name="playercounters" />
@@ -1033,11 +1020,11 @@ me.setGlobalVariable("Score", str(score))
 
 All API functions in the Group Class require a Group object to be specified.
 
-In OCTGN, the Group class includes the [Table object](#tableClass), [Hand object](#handClass), and all [Pile object](#pileClass)s. Group classes behave like read-only collections. You can count the number of cards `len(table)`, access a specific card `me.Deck[3]`, take a slice `me.hand[2:5]` or iterate them `for c in table`.
+In OCTGN, the Group class includes the [Table object](#tableClass) and all [Pile object](#pileClass)s. Group classes behave like read-only collections. You can count the number of cards `len(table)`, access a specific card `me.Deck[3]`, take a slice `me.hand[2:5]` or iterate them `for c in table`.
 
 Note that you can't modify this collection directly, use `card.moveTo()` and `card.moveToTable` instead.
 
-The `<groupaction>` game action defined by the game definition will pass the Group object that the action is executed from as a parameter.  However, the bulk of these calls get filtered down to either the [Table class](#tableClass), [Hand class](#handClass), or [Pile class](#pileClass), depending on what group the function was executed from.
+The `<groupaction>` game action defined by the game definition will pass the Group object that the action is executed from as a parameter.  However, the bulk of these calls get filtered down to either the [Table class](#tableClass) or the [Pile class](#pileClass), depending on what group the function was executed from.
 
  PROPERTY | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
@@ -1308,7 +1295,7 @@ print boardList
 
 All API functions in the Pile Class require a Pile object to be specified.
 
-All Piles are specifically defined in the Game Definition, and none are included with OCTGN.  The Hand and Table are not considered to be piles.
+All Piles are specifically defined in the Game Definition, and none are included with OCTGN.  The Table is not considered to be a Pile.
 
 The `<groupaction>` game action defined by the game definition will pass the Pile object to the python function as a parameter, if the action is being executed from a Pile.
 
@@ -1601,7 +1588,7 @@ notify("{} passes control of {} to {}.".format(me, card, players[1]))
 
 ## card.group
 
-Returns the specific group (as either a [Pile object](#pileClass), [Hand object](#handClass), or [Table object](#tableClass)) that the card is currently residing in.  Note that this will never actually return a [Group Object](#groupClass).
+Returns the specific group (as either a [Pile object](#pileClass) or a [Table object](#tableClass)) that the card is currently residing in.  Note that this will never actually return a [Group Object](#groupClass).
 
 Note: since this is read-only, you cannot change a card's location with `card.group`.  Instead, use methods like [moveTo()](#cardmoveto) or [moveToTable()](#cardmovetotable).
 
@@ -1938,9 +1925,9 @@ An **OPTIONAL** y coordinate argument can be passed.  The function will return *
 
 On the table, an index of 0 is the card furthest to the back (behind all other cards).
 
-In a hand, an index of 0 is the left-most card.
+In expanded piles, an index of 0 is the right-most card.
 
-In a pile, an index of 0 is the top of the deck.
+In non-expanded piles, an index of 0 is the top of the pile.
 
 **GET**
 
@@ -1953,7 +1940,7 @@ print cardIndex
 
 Moves the card to the specified *index* value on the table.
 
-NOTE: This setter only works for cards on the table.  For cards in hands or piles, use [card.moveTo()](#cardmoveto) instead.
+NOTE: This setter only works for cards on the table.  For cards in piles, use [card.moveTo()](#cardmoveto) instead.
 
 ```python
 card.index = 5
@@ -1966,7 +1953,7 @@ card.index = 5
 
 Forces the card's index to 0, placing it behind all other cards.
 
-NOTE: This function only works for cards on the table.  For cards in hands or piles, use [card.moveToBottom()](#cardmovetobottom) instead.
+NOTE: This function only works for cards on the table.  For cards in piles, use [card.moveToBottom()](#cardmovetobottom) instead.
 
 <a name="cardsendtofront" />
 
@@ -1974,7 +1961,7 @@ NOTE: This function only works for cards on the table.  For cards in hands or pi
 
 Forces the card's index large enough to be placed above all other cards. 
 
-NOTE: This function only works for cards on the table.  For cards in hands or piles, use [card.moveTo()](#cardmoveto) instead.
+NOTE: This function only works for cards on the table.  For cards in piles, use [card.moveTo()](#cardmoveto) instead.
 
 <a name="cardmarkers" />
 
@@ -2045,11 +2032,11 @@ print card.markers[damageMarker]
 | group | [Group Object](#groupClass) | The group where the card is moved to. |
 | index | Integer | **(OPTIONAL)** A position within the group that the card is moved to. |
 
-NOTE: Only [Pile object](#pileClass)s and [Hand object](#handClass)s can be the targets of the group argument.  For the [Table object](#tableClass), use [moveToTable()](#cardmovetotable) instead.
+NOTE: Only [Pile object](#pileClass)s can be the targets of the group argument.  For the [Table object](#tableClass), use [moveToTable()](#cardmovetotable) instead.
 
-Moves the card to the specified group.  If an index is included, then the card will be placed at that index, starting at the top of piles or from the left side of the hand.
+Moves the card to the specified group.  If an index is included, then the card will be placed at that index, starting at the top of non-expanded piles or from the right side of expanded piles.
  
-The default *index* is the top of piles, and to the right in hands.
+The default *index* is 0 (the top of non-expanded piles and the right side of expanded piles).
 
 ```python
 # will move the card 1 below the top card of a deck
@@ -2069,7 +2056,7 @@ card.moveTo(me.hand)
 |----------|---------|------------|
 | pile | [Pile object](#pileClass) | The pile where the card is moved to. |
 
-Moves the card to the bottom of the specified pile.  Only [Pile Object](#pileclass)s can be used for this function, which does NOT include the [Hand object](#handClass) or the [Table object](#tableClass).
+Moves the card to the bottom of the specified pile.  Only [Pile Object](#pileclass)s can be used for this function, which does NOT include the [Table object](#tableClass).
 
 ```python
 card.moveToBottom(me.Deck)
