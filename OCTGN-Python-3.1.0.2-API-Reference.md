@@ -1616,7 +1616,13 @@ if group == table:
 
 ## card.isFaceUp
 
-Returns a boolean value representing the visibility of the card.  Face-up cards are visible to all players, and will show the card's image.  Face-down cards are non-visible for all players, showing the card's default back image.
+Returns a boolean value representing the visibility of the card.\
+Face-up cards on the table are visible to all players, and will show the card's image.\
+Face-down cards on the table are non-visible to all players, showing the card's default back image.\
+Face-up cards in piles are visible to the local player.\
+Face-down cards in piles are non-visible to the local player.
+
+Python can identify the name and properties of face-up cards and their names are displayed when hovered. Names and properties of face-down cards can't be identified this way.
 
 ```python
 if card.isFaceUp:
@@ -1624,15 +1630,14 @@ if card.isFaceUp:
 >>> Jack of Hearts is currently face-up.
 ```
 
-If the card is face-down, then Python cannot identify the card's name or properties.  The card name will not be hoverable.
-
 ```python
 if not card.isFaceUp:
     notify("{} is currently face-down.".format(card))
 >>> Card is currently face-down.
 ```
 
-It can also be used to set the visibility status of the card.  Setting a card face-down will force Python to "Forget" the card's name and properties.
+It can also be used to set the visibility status of the card. Setting a card face-down will force Python to "forget" the card's name and properties.\
+Changing face-up status of a card always updates it for all players.
 
 NOTE: If a card is being flipped face-down, make sure you place the notify text FIRST, otherwise you'll lose the name of the card.
 
