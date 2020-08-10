@@ -1,6 +1,7 @@
 This is the OCTGN project wiki.  This wiki is mainly community-driven, so please contribute everything you know! The OCTGN team will try to keep these pages correct and accurate.
 
 # GET HELP
+* OCTGN FAQ: [Frequently Asked Questions](https://github.com/octgn/OCTGN/wiki/Frequently-Asked-Questions)
 * OCTGN Official Website: [http://www.octgn.net](http://www.octgn.net)
 * OCTGN Community Chat & Support: [https://discord.gg/Yn3Jrpj](https://discord.gg/Yn3Jrpj) 
 * OCTGN Reddit Community: [http://www.reddit.com/r/octgn](http://www.reddit.com/r/octgn/)
