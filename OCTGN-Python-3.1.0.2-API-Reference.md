@@ -86,9 +86,12 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
 
 ## mute()
 
-Stops OCTGN from logging its own messages to the chat log. This only applies to the context of the executed function, and does not persist between Python functions.
+Prevents OCTGN from logging its default messages to the chat log.  This will affect all further API calls until the function finishes execution.
 
 This function is useful if you want to use your own chat log notifications for functions such as shuffling, adding markers to cards, increasing counters, or moving cards.
+
+Note that `mute()` only affects the scope of the executing function, and will not persist outse of the function.  By default it will mute all API-based messages from the point it is invoked onwards.  To selectively mute a section of code, either break it into it's own function, or use python's `with` block syntax.
+
 
 <a name="notify"/>
 
