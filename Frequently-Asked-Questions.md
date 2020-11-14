@@ -14,7 +14,7 @@ _____
 ### OCTGN crashes when I start!
 First, check if you have LogMeIn Hamachi (or certain other VPN software such as Tiger VPN) installed. These programs can causes issues with our networking sometimes, and you may need to toggle it off briefly to make it play nice.
 
-Second, make sure your antivirus isn't blocking OCTGN from starting, you may need to toggle it off temporarily to start OCTGN.
+Second, make sure your antivirus isn't blocking OCTGN from starting, you may need to toggle it on/off temporarily to start OCTGN.
 
 Still not working? see [I don't see my question here!](#i-dont-see-my-question-here) for instructions on getting more help.
 _____
