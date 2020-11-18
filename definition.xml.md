@@ -38,8 +38,8 @@ Every game must have a root xml element called `game`. These are the following a
 
 * `name` - This is the name of your game
 * `id` - This is a [GUID](http://www.guidgenerator.com/) used to uniquely identify this game. Every game must have a unique GUID.
-* `octgnVersion` - This is the minimum version of OCTGN that your game is compatible with.  You must use OCTGN's 4 digit versioning system, i.e. `3.1.70.0`
-* `version` - This is the version of your game.  You must use the 4 digit versioning system, i.e. `3.1.70.0`.  OCTGN will always install/update the largest game version it can find within its installed feeds.  It is recommended that you increase the version number every time you put out a new release, otherwise some players may not receive the update. Note that players will not be able to play together if their game's versions differ by the first two digits.
+* `octgnVersion` - This is the minimum version of OCTGN that your game is compatible with.  You must use OCTGN's 4 digit versioning system, e.g. `3.1.70.0`
+* `version` - This is the version of your game.  You must use the 4 digit versioning system, e.g. `3.1.70.0`.  OCTGN will always install/update the largest game version it can find within its installed feeds.  It is recommended that you increase the version number every time you put out a new release, otherwise some players may not receive the update. Note that players will not be able to play together if their game's versions differ by the first two digits.
 * `scriptVersion` - This is the specific version of the Python API version that your game scripts will use. You can see [which versions are available here](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn/Scripting/ApiVersions.xml) and [which events each version supports here](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml). If the version number you use does not exist (for example, if that version has expired from OCTGN), OCTGN will default to the oldest version available.
 * `markersize` - The height value that markers will size to on cards.  The value is the same unit as the defined height of the card, and all marker images will resize to the same height value.
 * `setsurl` - This is a URL where users can go to find available [image packages](Card package) for the game. It is not currently used by OCTGN.
@@ -305,7 +305,7 @@ These define all of the different properties that are available to a card, for e
 
 The following attributes are used:
 
-* `name` (The name of the property, i.e. "Cost" )
+* `name` (The name of the property, e.g. "Cost" )
 * `type` (The dataType of the property.  Accepted values are `String`, `Integer`, and [`RichText`](set.xml#richproperty).  These change how OCTGN handles the property's values for the deck editor grid, search filters, python, etc)
 * `ignoreText` (Boolean, if True, the property will be ignored by text searches within the View Piles and Python askCard() game windows)
 * `textKind` (Defines how the sealed editor will manipulate the property's values in its filters.) Accepted values are:
