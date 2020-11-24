@@ -2193,7 +2193,7 @@ For events that include arguments, those arguments are passed to Python as a spe
 [OnPlayerConnected](#onplayerconnected) | Triggers when a player reconnects to a game |
 [OnPlayerQuit](#onplayerquit) | Triggers when a player leaves a game |
 [OnDeckLoaded](#ondeckloaded) | Triggers when a player loads a deck |
-[OnCounterChanged](#oncounterchanged) | Triggers when a player adjusts one of their counters |
+[OnCounterChanged](#oncounterchanged) | Triggers when a player's counter value is adjusted |
 [OnPhasePassed](#onphasepassed) | Triggers when the current game phase changes |
 [OnPhasePaused](#onphasepaused) | Triggers when a player has interrupted the passing of the current phae |
 [OnTurnPassed](#onturnpassed) | Triggers when a player ends their turn |
@@ -2262,16 +2262,16 @@ Triggers when a player loads a deck.  Note that the event does not know which ca
 
 ## OnCounterChanged
 
-Triggers when a player's counter is changed.  It does not pass the player who performed the change.
+Triggers when a player's counter is changed.  This will detect changes made by the local player, as well as other players.
 
 | Parameter | Type    |Description |
 |----------|---------|------------|
-| player | [Player object](#playerClass) | The player whose counter was changed. |
+| player | [Player object](#playerClass) | The player who performed the counter value adjustment. |
 | counter | [Counter object](#playercounters) | The counter that was changed. |
-| value | integer | The original value of the counter. |
-| scripted | boolean | True if the counter was changed via Python.
+| value | integer | The original value of the counter, before it was changed. |
+| scripted | boolean | `True` if the counter was changed via a Python, `False` if it was changed manually via the player tab spinners. |
 
-Since `counter` is a [Counter object](#playercounters), it can be directly manipulated.  For example, to return the the new value of the counter, use `player.counter`.
+Since the `counter` argument is a Python [Counter object](#playercounters), its properties can be accessed or changed via scripting. For example, the current value of the counter can be read using `counter.value`, and the owner of the counter can be read using `counter.player`.
 
 <a name="onturnpaused" />
 
