@@ -22,7 +22,7 @@ This is the OCTGN project wiki.  This wiki is mainly community-driven, so please
   * [[set.xml]] (individual set definition XMLs)
   * [Python Scripting Language](Scripting-in-Python) (a robust scripting engine for gameplay functionality)
      * [3.1.0.2 Python API Reference](OCTGN-Python-3.1.0.2-API-Reference)
-     * [3.1.0.2 Python API Source Code](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn/Scripting/Versions/3.1.0.2.py)
+     * [3.1.0.2 Python API Source Code](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.JodsEngine/Scripting/Versions/3.1.0.2.py)
   * [Proxy Template Definition](ProxyGenerator) (XML defining how proxy cards get generated)
 * [[Card Image Package]] (Distributable .o8c files containing card images)
 * [Deck Definition](Deck-file-format) (OCTGN's .o8d deck file format)
