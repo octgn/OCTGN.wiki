@@ -775,9 +775,13 @@ player | [Player object](#playerClass) | The player who will end up invoking the
 function | string | The name of the function that will be invoked
 arguments| list | A list of arguments (of any object type) that will be passed to the remote player's function
 
-Invokes a specific function on another players game. This is the recommended way to interact with objects(cards, piles, groups, tokens, etc) that are not controlled by the player calling this method.
+Invokes a specific function on another players game. This is the only safe way to interact with objects(cards, piles, groups, tokens, etc) that are not controlled by the player calling this method (`me`).
 
-**This is the only safe way to manipulate objects not controlled by the local player (`me`) and other methods will be deprecated in the future.**
+**Note:** You have to pass the arguments list even if the remote function will have no argument. In this case simply pass an empty list object
+e.g. 
+```python
+remoteCall(p,"functionName",[])
+```
 
 Examples
 ```python
@@ -787,23 +791,15 @@ def soundOff(id, play):
 
 # this is the call you would make to make all the players sounds turn off
 def invokeSoundOff()
-  i = 0
   for p in players
     remoteCall(p,"soundOff",[p._id,me])
-    i = i+1
-
-# if you run it
-invokeSoundOff()
-
-#You would get the results
-
-# [player1]Sounds off 0 (Started by player1)
-# [player2]Sounds off 1 (Started by player1)
 ```
-
-**Note:** You have to pass the arguments list even if the remote function will have no argument. In this case simply pass an empty list object
-
-e.g. ```remoteCall(p,"functionName",[])```
+Then, if the host runs `invokeSoundOff()`, You would get results like:
+```
+[player1]Sounds off 1 (Started by player1)
+[player2]Sounds off 2 (Started by player1)
+```
+Note: there are no guarantees what order these will appear in, while multiple calls to the same player will arive in order, different players may recive remote calls faster than others.
 
 <a name="update" />
 
