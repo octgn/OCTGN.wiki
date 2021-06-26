@@ -26,8 +26,8 @@ Notes:
 
 Card Packages must be compiled using standard `.ZIP` compression.  Rename the extension to o8c after compiling the folder.  Note that the ONLY item in the root of the archive should be the game's GUID folder.
 
-OCTGN will not accept the card packages during install if the contents of the package were modified after the initial ZIP compression was performed.  If you must make changes to the file, you need to create a new ZIP archive.
+OCTGN will often not accept the card packages during install if the contents of the package were modified after the initial ZIP compression was performed.  If you must make changes to the file, you need to create a new ZIP archive.
 
-#Installing card packs
+# Installing card packs
 
 In the Games Manager page, there will be a button for installing card packages.  Click it, navigate to the location of your card package, load it, then wait for the package to install.  Depending on the size and quantity of the packages selected, it could take many minutes to install.
