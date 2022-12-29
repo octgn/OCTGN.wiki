@@ -1732,7 +1732,7 @@ print card.hasProperty("Undefined Property Name")
 
 Returns the **STRING** or **INTEGER** value of a Custom Property belonging to a specified Alternate Form of that card.
 This uses the current property value, which can be modified through game scripting.
-To view the default (original) property value instead, see [carddefaultproperty].
+To view the default (original) property value instead, see [card.defaultProperty()](#carddefaultproperty).
 
 ```python
 altProperty = card.alternateProperty("A", "Suit")
@@ -1751,7 +1751,7 @@ print altProperty
 
 Returns the **STRING** or **INTEGER** value of a Custom Property belonging to a specified Alternate Form of that card.
 This uses the original property value defined in the set XML, and ignores any overrides added via game scripting.
-To view the overwritten property value instead, see [cardalternateproperty].
+To view the overwritten property value instead, see [card.alternateProperty()](#cardalternateproperty).
 
 ```python
 altProperty = card.defaultProperty("A", "Suit")
