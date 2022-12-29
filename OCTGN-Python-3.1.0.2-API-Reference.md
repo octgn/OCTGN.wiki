@@ -21,8 +21,9 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
  DATE | CHANGE | DESCRIPTION   
 ----------|-------------|---------------
 2022-12-28 | [card.defaultProperty()](#carddefaultproperty) | NEW
+2020-11-27 | [table.refit()](#tablerefit) | NEW
 2020-11-27 | [table.reset()](#tablereset) | NEW
-2020-11-27 | [table.refit()](#table.refit) | NEW
+2020-11-22 | [card.isSelected()](#cardisselected) | NEW
 2020-05-21 | [card.select()](#cardselect) | CHANGED
 2020-05-21 | [clearSelection()](#clearselection) | NEW
 2020-05-21 | [card.hasProperty()](#cardhasproperty) | NEW
@@ -1186,8 +1187,8 @@ The `<groupaction>` game action defined by the game definition will pass the Tab
 ----------|-------------|---------------
 [create()](#tablecreate) | creates new cards onto the table, then Returns those cards |
 [isTwoSided()](#tableistwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled. |
-[refit()](#tablerefit) | recalculates the table's visible area to fit all cards |
-[reset()](#tablereset) | restores the table's visible area to the original size |
+[refit()](#tablerefit) | recalculates the table's visible area to fit all cards | **NEW! NOV 2020**
+[reset()](#tablereset) | restores the table's visible area to the original size | **NEW! NOV 2020**
 
 
 <a name="tablecreate" />
@@ -1452,6 +1453,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [group](#cardgroup) | Returns the group OBJECT that the card is currently located in. |
 [index](#cardindex) | the current index (z-value) of the card in the group it is in. |
 [isFaceUp](#cardisfaceup) | Returns or Sets the card's visibility status. |
+[isSelected](#cardisselected) | Returns the selection status of the card. | **NEW! Nov 2020**
 [height](#cardheight) | Returns the card's height as defined by the game. |
 [highlight](#cardhighlight) | the current highlight color as a string in #HEX color format. |
 [markers](#cardmarkers) | Returns a DICTIONARY of all markers which can be edited via python. |  **UPDATED May 2020**
@@ -1655,6 +1657,19 @@ card.isFaceUp = False
 notify("{} flips {} face-down.".format(me, card))
 >>> Jen flips Card face-down.
 ```
+
+<a name="cardisselected" />
+
+## card.isSelected
+
+Returns a boolean value, **true** if the card is currently in a selection (yellow highlight border).
+
+```python
+if card.isSelected:
+    notify("{} is currently selected.".format(card))
+>>> Jack of Hearts is currently selected.
+```
+
 
 <a name="cardalternate" />
 
