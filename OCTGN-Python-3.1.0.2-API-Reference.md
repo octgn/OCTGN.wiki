@@ -24,6 +24,7 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
 2020-11-27 | [table.refit()](#tablerefit) | NEW
 2020-11-27 | [table.reset()](#tablereset) | NEW
 2020-11-22 | [card.isSelected()](#cardisselected) | NEW
+2020-11-22 | [softResetGame()](#softresetgame) | NEW
 2020-05-21 | [card.select()](#cardselect) | CHANGED
 2020-05-21 | [clearSelection()](#clearselection) | NEW
 2020-05-21 | [card.hasProperty()](#cardhasproperty) | NEW
@@ -79,6 +80,7 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
  [rndArray()](#rndarray) | Generates a list of random number between two integers | **NEW! 2018-01-28**
  [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
  [setSetting()](#setsetting) | Saves a game setting |
+ [softResetGame()](#softresetgame) | Soft-resets the game, reloading the original decks | ** NEW! Nov 2020 **
  [turnNumber()](#turnnumber) | Returns the internal turn count |
  [version](#version) | Returns OCTGN's current version |
  [webRead()](#webread) | Reads the contents of a URL and the HTTP status code |
@@ -666,7 +668,15 @@ print gameVersion
 
 ## resetGame()
 
-Reset the game.
+Resets the game to its original state, deleting all card objects and returning all player counters to their default values.
+
+<a name="softresetgame" />
+
+## softResetGame()
+
+Resets the game, returning all player counters to their original values and restoring the previously-loaded decks into their corresponding piles.
+
+NOTE: This function will delete all cards from memory and create new ones for the reloaded decks.  Python will treat these as new card objects, so existing script references to the previous game's cards will be lost.
 
 <a name="getglobalvariable" />
 
