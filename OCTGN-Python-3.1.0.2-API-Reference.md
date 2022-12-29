@@ -20,6 +20,7 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
 
  DATE | CHANGE | DESCRIPTION   
 ----------|-------------|---------------
+2022-12-28 | [card.select()](#cardselect) | CHANGED
 2020-05-21 | [card.select()](#cardselect) | CHANGED
 2020-05-21 | [clearSelection()](#clearselection) | NEW
 2020-05-21 | [card.hasProperty()](#cardhasproperty) | NEW
@@ -1449,10 +1450,11 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 
  FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
-[hasProperty()](#cardhasproperty) | Checks to see if a specific property is defined on the card. | **NEW! May 2020**
 [alternateProperty()](#cardalternateproperty) | Returns a property value from an alternate form of the card. |
 [arrow()](#cardarrow) | Draws an arrow from the card to another card. active = False will remove the arrow. |
+[defaultProperty()](#carddefaultproperty) | Returns the unmodified property value from an alternate form of the card. | **NEW! Dec 2022**
 [delete()](#carddelete) | Eliminates the card from the game. | 
+[hasProperty()](#cardhasproperty) | Checks to see if a specific property is defined on the card. | **NEW! May 2020**
 [isInverted()](#cardisinverted) | Checks to see if the card would be inverted at the given y coordinate |
 [moveTo()](#cardmoveto) | Moves a card to a specified group. Top of piles if index = None. | 
 [moveToBottom()](#cardmovetobottom) | Moves a card to the BOTTOM of a specified PILE. |
@@ -1728,11 +1730,32 @@ print card.hasProperty("Undefined Property Name")
 | alt | STRING | The Alternate Form to get the property from. |
 | prop | STRING | The Custom Property to identify the value of. |
 
-Returns the **STRING** or **INTEGER** value of a Custom Property belonging to a non-active Alternate Form of that card.
+Returns the **STRING** or **INTEGER** value of a Custom Property belonging to a specified Alternate Form of that card.
+This uses the current property value, which can be modified through game scripting.
+To view the default (original) property value instead, see [carddefaultproperty].
 
 ```python
 altProperty = card.alternateProperty("A", "Suit")
 print altProperty
+>>> "Hearts"
+```
+
+<a name="carddefaultproperty" />
+
+## card.defaultProperty(alt, prop)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| alt | STRING | The Alternate Form to get the property from. |
+| prop | STRING | The Custom Property to identify the value of. |
+
+Returns the **STRING** or **INTEGER** value of a Custom Property belonging to a specified Alternate Form of that card.
+This uses the original property value defined in the set XML, and ignores any overrides added via game scripting.
+To view the overwritten property value instead, see [cardalternateproperty].
+
+```python
+altProperty = card.defaultProperty("A", "Suit")
+print defaultProperty
 >>> "Hearts"
 ```
 
