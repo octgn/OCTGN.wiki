@@ -20,7 +20,7 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
 
  DATE | CHANGE | DESCRIPTION   
 ----------|-------------|---------------
-2022-12-28 | [card.select()](#cardselect) | CHANGED
+2022-12-28 | [card.defaultProperty()](#carddefaultproperty) | CHANGED
 2020-05-21 | [card.select()](#cardselect) | CHANGED
 2020-05-21 | [clearSelection()](#clearselection) | NEW
 2020-05-21 | [card.hasProperty()](#cardhasproperty) | NEW
