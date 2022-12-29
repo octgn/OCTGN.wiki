@@ -25,6 +25,7 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
 2020-11-27 | [table.reset()](#tablereset) | NEW
 2020-11-22 | [card.isSelected()](#cardisselected) | NEW
 2020-11-22 | [softResetGame()](#softresetgame) | NEW
+2020-07-03 | [card.peekers](#cardpeekers) | NEW
 2020-05-21 | [card.select()](#cardselect) | CHANGED
 2020-05-21 | [clearSelection()](#clearselection) | NEW
 2020-05-21 | [card.hasProperty()](#cardhasproperty) | NEW
@@ -1471,6 +1472,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [name](#cardname) | Returns the chat-hoverable name of the card |
 [orientation](#cardorientation) | Returns or Sets the current rotation of a card in 90 degree intervals. |
 [owner](#cardowner) | Returns the player OBJECT of the card's owner. |
+[peekers](#cardpeekers) | Returns the players who are peeking at the card. | **NEW! July 2020 **
 [position](#cardposition) | Returns the x,y coordinates of the card. |
 [properties](#cardproperties) | Returns dictionary of all the card's custom properties and their values |
 [set](#cardset) | The name of the expansion set that the card belongs to |
@@ -1848,6 +1850,14 @@ if not card.isFaceUp:
     notify("{} is peeking at {}.".format(me, card))
 >>> Diane is peeking at Queen of Spades.
 ```
+
+
+<a name="cardpeekers" />
+
+## card.peekers
+
+Returns a **LIST** of Player objects who have [peek status](#cardpeek) of the card. 
+
 
 <a name="cardorientation" />
 
