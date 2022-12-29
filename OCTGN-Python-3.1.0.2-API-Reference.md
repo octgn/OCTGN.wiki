@@ -20,7 +20,9 @@ A list of functional changes to API from 3.1.0.1 can be found here: https://gist
 
  DATE | CHANGE | DESCRIPTION   
 ----------|-------------|---------------
-2022-12-28 | [card.defaultProperty()](#carddefaultproperty) | CHANGED
+2022-12-28 | [card.defaultProperty()](#carddefaultproperty) | NEW
+2020-11-27 | [table.reset()](#tablereset) | NEW
+2020-11-27 | [table.refit()](#table.refit) | NEW
 2020-05-21 | [card.select()](#cardselect) | CHANGED
 2020-05-21 | [clearSelection()](#clearselection) | NEW
 2020-05-21 | [card.hasProperty()](#cardhasproperty) | NEW
@@ -1184,6 +1186,8 @@ The `<groupaction>` game action defined by the game definition will pass the Tab
 ----------|-------------|---------------
 [create()](#tablecreate) | creates new cards onto the table, then Returns those cards |
 [isTwoSided()](#tableistwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled. |
+[refit()](#tablerefit) | recalculates the table's visible area to fit all cards |
+[reset()](#tablereset) | restores the table's visible area to the original size |
 
 
 <a name="tablecreate" />
@@ -1234,6 +1238,21 @@ else:
     notify("The table is NOT two-sided.")
 >>> "The table is NOT two-sided.")
 ```
+
+
+<a name="tablerefit" />
+
+## table.refit()
+
+Recalculates the table's visible area (zoom and position) so that all cards currently on the table are visible.
+
+
+<a name="tablereset" />
+
+## table.reset()
+
+Resets the table's visible area (zoom and position) to the default settings from the start of the game.
+
 
 <a name="tableinvertbackground" />
 
