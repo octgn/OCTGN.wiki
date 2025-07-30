@@ -420,7 +420,7 @@ print name
 
 Displays a dialog box with all markers defined by the game, so that the user can create a new marker and assign a quantity to it.
 
-Returns a **tuple** (id, quantity), where **STRING** *id* is the unique identifier for the chosen marker, and **INTEGER** *quantity* is the chosen quantity.  (None, 0) will be returned if the user doesn't choose a marker (closes the window).
+Returns a **tuple** ((name, id), quantity), where **TUPLE** *(name, id)* identifies the marker, **STRING** *name* is the marker's name chosen by the user, **STRING** *id* is the unique identifier for the chosen marker, and **INTEGER** *quantity* is the chosen quantity.  (None, 0) will be returned if the user doesn't choose a marker (closes the window).
 
 The dialog will save any custom markers created by the user, allowing them to access them again for future uses.
 
