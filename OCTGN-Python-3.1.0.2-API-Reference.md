@@ -1970,14 +1970,14 @@ NOTE: This will NOT move the card around on the table, use [card.moveToTable()](
 
 ## card.offset(x = card.position[0], y = card.position[1])
 
-**FUNCTION**; Returns a tuple (x,y) of **INTEGER** coordinates, slightly offset with respect to the passed card's position on the table.
+**FUNCTION**; Returns a tuple (x,y) of **FLOAT** coordinates, slightly offset with respect to the passed card's position on the table.
 
 This method takes into account whether the table is two-sided, if the y coordinate is in the inverted area of the table, and the dimensions of the cards.
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| x | integer | **OPTIONAL** x coordinate to offset from |
-| y | integer | **OPTIONAL** y coordinate to offset from |
+| x | float | **OPTIONAL** x coordinate to offset from |
+| y | float | **OPTIONAL** y coordinate to offset from |
 
 An **OPTIONAL** set of x and y coordinates can be passed which will replace the x and y values pulled from the card's position.
 
