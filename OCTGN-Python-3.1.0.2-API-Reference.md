@@ -1989,7 +1989,7 @@ An **OPTIONAL** set of x and y coordinates can be passed which will replace the 
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| y | integer | **OPTIONAL** y-coordinate on the table|
+| y | float | **OPTIONAL** y-coordinate on the table|
 
 An **OPTIONAL** y coordinate argument can be passed.  The function will return **TRUE** if the card would be inverted at the specified y-coordinate.
 
