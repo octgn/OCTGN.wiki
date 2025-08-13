@@ -1948,7 +1948,7 @@ card.highlight = AttackColor
 
 ## card.position
 
-Returns a **TUPLE** representing the x and y coordinates (as **INTEGER**s) of the card's position on the table.
+Returns a **TUPLE** representing the x and y coordinates (as **FLOAT**s) of the card's position on the table.
 
 ```python
 position = card.position
@@ -2105,10 +2105,10 @@ print card.markers[damageMarker]
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| group | [Group Object](#groupClass) | The group where the card is moved to. |
+| group | [Pile object](#pileClass) | The pile where the card is moved to. |
 | index | Integer | **(OPTIONAL)** A position within the group that the card is moved to. |
 
-NOTE: Only [Pile object](#pileClass)s can be the targets of the group argument.  For the [Table object](#tableClass), use [moveToTable()](#cardmovetotable) instead.
+NOTE: Only [Pile object](#pileClass)s can be the targets of the pile argument.  For the [Table object](#tableClass), use [moveToTable()](#cardmovetotable) instead.
 
 Moves the card to the specified group.  If an index is included, then the card will be placed at that index, starting at the top of non-expanded piles or from the right side of expanded piles.
  
