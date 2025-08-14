@@ -2144,8 +2144,8 @@ card.moveToBottom(me.Deck)
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| x | Integer | The x-position to move the card to. |
-| y | Integer | The y-position to move the card to. |
+| x | float | The x-position to move the card to. |
+| y | float | The y-position to move the card to. |
 | forceFaceDown | Boolean | **(OPTIONAL)** Forces the card to move to the table face-down. |
 
 Moves the card to the table at the given (x, y) co-ordinates.  If the forceFaceDown argument is given as False, the card will be securely moved face-down, preventing players from knowing its identity.
