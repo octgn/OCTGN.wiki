@@ -76,7 +76,7 @@ OCTGN can call specific Python script functions when certain in-game events are 
 
 The events are associated with a specific Python API version, as declared in the `<game>`'s `scriptVersion`.  The events may behave differently depending on the API version.
 
-Each game event may pass specific parameters, such as the card objects, player triggering the event, or various properties of the card, to the assigned python function.  It is important that your python function includes the correct parameters for the given event, otherwise you will receive errors.  To view a list of all the available events for a given API version, as well as the required parameters, <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">CLICK HERE.</a>
+Each game event may pass specific parameters, such as the card objects, player triggering the event, or various properties of the card, to the assigned python function.  It is important that your python function includes the correct parameters for the given event, otherwise you will receive errors.  To view a list of all the available events for the current API (version 3.1.0.2), as well as the required parameters, <a href="https://github.com/octgn/OCTGN/wiki/OCTGN-Python-3.1.0.2-API-Reference#events">CLICK HERE.</a>
 
 Each event has its own ``<event>`` tag, and contains the following attributes: 
 
@@ -85,17 +85,17 @@ Each event has its own ``<event>`` tag, and contains the following attributes:
 
 NOTE: You may use the same event more than once, if you wish to pass the parameters to more than one python function.
 
-Here's a practical example of implementing an `OnChangeCounter` event into a game:
+Here's a practical example of implementing an `OnCounterChanged` event into a game:
 
 ```xml
 <events>
-    <event name="OnMoveCards" action="moveCardEvent"/>
-    <event name="OnMoveCards" action="anotherMoveCardEvent"/>
-    <event name="OnChangeCounter" action="counterChangeEvent"/>`
+    <event name="OnCardsMoved" action="moveCardEvent"/>
+    <event name="OnCardsMoved" action="anotherMoveCardEvent"/>
+    <event name="OnCounterChanged" action="counterChangeEvent"/>`
 </events>
 ```
 
-This is what the parameters for the OnChangeCounter event looks like (from <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Game Events Reference</a>):
+This is what the parameters for the OnChangeCounter event looks like when using API versions 3.1.0.0 or 3.1.0.1 (from <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Game Events Reference</a>):
 
 ```xml
 <event name="OnChangeCounter">
@@ -107,7 +107,7 @@ This is what the parameters for the OnChangeCounter event looks like (from <a hr
 
 When the event is triggered, OCTGN will will pass the (player, counter, oldValue) parameters to the `counterChangeEvent` function defined in your Python script file(s):
 
-**NOTE: If using Script version 3.1.0.2 or above, the arguments will be passed in a single table. That is to say, instead of it passing you player, counter, and oldValue, it'll pass you one object (args) and you can get the parameters by doing args.player, args.counter, and args.oldValue respectively.**
+**NOTE: If using Script version 3.1.0.2 or above, the arguments will be passed as a single object. That is to say, instead of it passing you player, counter, and oldValue, it'll pass you one object (args) and you can get the parameters by doing args.player, args.counter, and args.oldValue respectively.**
 
 ```python
 #script version 3.1.0.0 or 3.1.0.1
