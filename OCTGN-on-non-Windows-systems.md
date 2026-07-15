@@ -34,19 +34,19 @@ sudo port install samba3
 
 After install:<br>
 Do not install mono.
-Make sure you set it up as a 32 bit prefix:
+Make sure you set it up as a 64 bit prefix:
 ```bash
-WINEARCH=win32 winecfg
+WINEARCH=win64 winecfg
 ```
 Optionally (preferrably), put it in its own prefix:
 ```bash
-WINEARCH=win32 WINEPREFIX=~/.wine-octgn winecfg
+WINEARCH=win64 WINEPREFIX=~/.wine-octgn winecfg
 ```
 Select Windows 8
 
 Set up dependencies:  
 ```bash
-WINEPREFIX=~/.wine-octgn winetricks -q vcrun2010 dotnet472
+WINEPREFIX=~/.wine-octgn winetricks -q vcrun2010 dotnet48
 ```
 You may need to rerun winecfg at this point to ensure Windows 8 is selected:
 ```bash
