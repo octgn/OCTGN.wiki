@@ -188,6 +188,8 @@ The `<marker>` child elements must each contain the following attributes:
 * `name` - the name of the marker, which will appear when you hover the marker.  It will also be used as the label in the askMarker python API dialog window.
 * `id` - the unique identifier assigned to this marker.  Python scripts use this to reference the marker. (NOTE: This is the equivalent to the GUID identifier used for the old set markers format)
 * `src` - the relative file path to the image file for this marker
+* `showCount` - shows the quantity of the marker on the card.  Defaults to `True`.  The quantity can be double-clicked to change its value.
+* `canDrag` - allows the marker to be dragged off the card (to remove the marker or to move it to another card).  Defaults to `True`.  If `False`, the marker can only be removed through python scripting or by moving the card to a different group.
 
 
 ## <a name="proxygen">`<proxygen>`</a>
